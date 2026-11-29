@@ -1,0 +1,7 @@
+# chess.com
+
+> A personal chess hub — live stats, rivalries, and records against titled players, scraped from public chess.com data and served as a static site. Plus Chess Unlocked, a browser extension that unlocks Chess.com premium features via Lichess.
+
+- Repository: https://github.com/hieudoanm/chess.com
+- Site: https://hieudoanm.github.io/chess.com/
+- Profile: https://www.chess.com/member/RedEyesDarknessMetalDrago
