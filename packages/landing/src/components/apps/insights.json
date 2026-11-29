@@ -1,0 +1,2343 @@
+{
+  "username": "redeyesdarknessmetaldrago",
+  "player": {
+    "name": "Hieu Doan",
+    "country": "https://api.chess.com/pub/country/VN",
+    "joined": 1634110916,
+    "url": "https://www.chess.com/member/RedEyesDarknessMetalDrago",
+    "avatar": "https://images.chesscomfiles.com/uploads/v1/user/157862729.a9e5db29.200x200o.8b1ec1213e25.jpg"
+  },
+  "generated_at": "2026-11-29T11:29:50+00:00",
+  "ratings": {
+    "daily": 1273,
+    "rapid": 2006,
+    "bullet": 2078,
+    "blitz": 2046
+  },
+  "totals": {
+    "games": 40801,
+    "wins": 37601,
+    "draws": 3119,
+    "losses": 81,
+    "score": 0.9598
+  },
+  "by_class": {
+    "bullet": {
+      "games": 33254,
+      "wins": 30863,
+      "draws": 2356,
+      "losses": 35,
+      "score": 0.9635
+    },
+    "blitz": {
+      "games": 6652,
+      "wins": 5954,
+      "draws": 660,
+      "losses": 38,
+      "score": 0.9447
+    },
+    "rapid": {
+      "games": 825,
+      "wins": 722,
+      "draws": 95,
+      "losses": 8,
+      "score": 0.9327
+    },
+    "daily": {
+      "games": 70,
+      "wins": 62,
+      "draws": 8,
+      "losses": 0,
+      "score": 0.9429
+    }
+  },
+  "by_color": {
+    "white": {
+      "games": 20398,
+      "wins": 18704,
+      "draws": 1653,
+      "losses": 41,
+      "score": 0.9575
+    },
+    "black": {
+      "games": 20403,
+      "wins": 18897,
+      "draws": 1466,
+      "losses": 40,
+      "score": 0.9621
+    }
+  },
+  "by_opening": [
+    {
+      "name": "Modern Defense With 1 E4 2.d4 Bg7 3.nf3",
+      "games": 2360,
+      "wins": 2181,
+      "draws": 173,
+      "losses": 6,
+      "score": 0.9608
+    },
+    {
+      "name": "Nimzowitsch Larsen Attack Modern Variation 2.bb2 Nc6",
+      "games": 2031,
+      "wins": 1878,
+      "draws": 149,
+      "losses": 4,
+      "score": 0.9613
+    },
+    {
+      "name": "Modern Defense Standard Line",
+      "games": 1398,
+      "wins": 1303,
+      "draws": 93,
+      "losses": 2,
+      "score": 0.9653
+    },
+    {
+      "name": "Nimzowitsch Larsen Attack Classical Variation 2.bb2 C5",
+      "games": 1371,
+      "wins": 1269,
+      "draws": 100,
+      "losses": 2,
+      "score": 0.9621
+    },
+    {
+      "name": "Modern Defense With 1 D4 2.c4 Bg7 3.nc3",
+      "games": 1266,
+      "wins": 1161,
+      "draws": 104,
+      "losses": 1,
+      "score": 0.9581
+    },
+    {
+      "name": "Nimzowitsch Larsen Attack Classical Variation 2.bb2 E6",
+      "games": 1150,
+      "wins": 1043,
+      "draws": 105,
+      "losses": 2,
+      "score": 0.9526
+    },
+    {
+      "name": "Nimzowitsch Larsen Attack Classical Variation 2.bb2 Nf6",
+      "games": 1143,
+      "wins": 1032,
+      "draws": 110,
+      "losses": 1,
+      "score": 0.951
+    },
+    {
+      "name": "Nimzowitsch Larsen Attack Classical Variation 2.bb2",
+      "games": 1089,
+      "wins": 1016,
+      "draws": 72,
+      "losses": 1,
+      "score": 0.966
+    },
+    {
+      "name": "Nimzowitsch Larsen Attack Classical Variation 2.bb2 C6",
+      "games": 1044,
+      "wins": 941,
+      "draws": 103,
+      "losses": 0,
+      "score": 0.9507
+    },
+    {
+      "name": "Reti Opening Kingside Fianchetto Variation 2.e4 Bg7",
+      "games": 990,
+      "wins": 907,
+      "draws": 80,
+      "losses": 3,
+      "score": 0.9566
+    },
+    {
+      "name": "Modern Defense With 1 E4 2.nc3 Bg7",
+      "games": 742,
+      "wins": 689,
+      "draws": 52,
+      "losses": 1,
+      "score": 0.9636
+    },
+    {
+      "name": "Nimzowitsch Larsen Attack Modern Variation 2.bb2 D6 3.g3",
+      "games": 664,
+      "wins": 607,
+      "draws": 56,
+      "losses": 1,
+      "score": 0.9563
+    },
+    {
+      "name": "Nimzowitsch Larsen Attack English Variation 2.bb2 Nc6",
+      "games": 641,
+      "wins": 592,
+      "draws": 49,
+      "losses": 0,
+      "score": 0.9618
+    },
+    {
+      "name": "Nimzowitsch Larsen Attack English Variation 2.bb2",
+      "games": 623,
+      "wins": 570,
+      "draws": 52,
+      "losses": 1,
+      "score": 0.9567
+    },
+    {
+      "name": "Nimzowitsch Larsen Attack",
+      "games": 558,
+      "wins": 523,
+      "draws": 34,
+      "losses": 1,
+      "score": 0.9677
+    },
+    {
+      "name": "Modern Defense With 1 D4 2.c4 Bg7 3.nf3",
+      "games": 556,
+      "wins": 497,
+      "draws": 57,
+      "losses": 2,
+      "score": 0.9451
+    },
+    {
+      "name": "Nimzowitsch Larsen Attack Modern Variation 2.bb2",
+      "games": 532,
+      "wins": 506,
+      "draws": 26,
+      "losses": 0,
+      "score": 0.9756
+    },
+    {
+      "name": "Modern Defense With 1 D4",
+      "games": 528,
+      "wins": 494,
+      "draws": 32,
+      "losses": 2,
+      "score": 0.9659
+    },
+    {
+      "name": "Nimzowitsch Larsen Attack Indian Variation 2.bb2 E6",
+      "games": 524,
+      "wins": 467,
+      "draws": 55,
+      "losses": 2,
+      "score": 0.9437
+    },
+    {
+      "name": "Modern Defense With 1 E4 2.d4 Bg7 3.c3",
+      "games": 520,
+      "wins": 487,
+      "draws": 31,
+      "losses": 2,
+      "score": 0.9663
+    },
+    {
+      "name": "Nimzowitsch Larsen Attack 1...e6 2.bb2",
+      "games": 518,
+      "wins": 489,
+      "draws": 28,
+      "losses": 1,
+      "score": 0.971
+    },
+    {
+      "name": "Modern Defense With 1 E4 2.d4 Bg7 3.be3",
+      "games": 457,
+      "wins": 429,
+      "draws": 27,
+      "losses": 1,
+      "score": 0.9683
+    },
+    {
+      "name": "Van T Kruijs Opening 1...g6",
+      "games": 420,
+      "wins": 393,
+      "draws": 26,
+      "losses": 1,
+      "score": 0.9667
+    },
+    {
+      "name": "Modern Defense With 1 D4 2.nf3 Bg7 3.e3",
+      "games": 386,
+      "wins": 345,
+      "draws": 41,
+      "losses": 0,
+      "score": 0.9469
+    },
+    {
+      "name": "Nimzowitsch Larsen Attack 1...g6 2.bb2",
+      "games": 383,
+      "wins": 369,
+      "draws": 14,
+      "losses": 0,
+      "score": 0.9817
+    },
+    {
+      "name": "Modern Defense Three Pawns Attack",
+      "games": 376,
+      "wins": 353,
+      "draws": 22,
+      "losses": 1,
+      "score": 0.9681
+    },
+    {
+      "name": "Modern Defense With 1 E4 2.d4 Bg7",
+      "games": 348,
+      "wins": 328,
+      "draws": 18,
+      "losses": 2,
+      "score": 0.9684
+    },
+    {
+      "name": "Nimzowitsch Larsen Attack Indian Variation 2.bb2 D6",
+      "games": 328,
+      "wins": 299,
+      "draws": 29,
+      "losses": 0,
+      "score": 0.9558
+    },
+    {
+      "name": "Modern Defense With 1 E4 2.d3 Bg7",
+      "games": 324,
+      "wins": 293,
+      "draws": 31,
+      "losses": 0,
+      "score": 0.9522
+    },
+    {
+      "name": "Nimzowitsch Larsen Attack 1...d6 2.bb2",
+      "games": 314,
+      "wins": 298,
+      "draws": 16,
+      "losses": 0,
+      "score": 0.9745
+    },
+    {
+      "name": "Modern Defense Three Pawns Attack With 2 F4...bg7 3.nf3",
+      "games": 302,
+      "wins": 285,
+      "draws": 17,
+      "losses": 0,
+      "score": 0.9719
+    },
+    {
+      "name": "Reti Opening Kingside Fianchetto Variation 2.g3 Bg7 3.bg2",
+      "games": 289,
+      "wins": 266,
+      "draws": 23,
+      "losses": 0,
+      "score": 0.9602
+    },
+    {
+      "name": "Nimzowitsch Larsen Attack Indian Variation 2.bb2 G6 3.g3 Bg7 4.bg2",
+      "games": 270,
+      "wins": 247,
+      "draws": 23,
+      "losses": 0,
+      "score": 0.9574
+    },
+    {
+      "name": "Nimzowitsch Larsen Attack Symmetrical Variation 2.bb2 Bb7 3.nf3",
+      "games": 264,
+      "wins": 246,
+      "draws": 18,
+      "losses": 0,
+      "score": 0.9659
+    },
+    {
+      "name": "Nimzowitsch Larsen Attack Modern Variation 2.bb2 D6 3.g3 Nf6 4.bg2",
+      "games": 256,
+      "wins": 234,
+      "draws": 21,
+      "losses": 1,
+      "score": 0.9551
+    },
+    {
+      "name": "Reti Opening Nimzo Larsen Double Fianchetto Attack",
+      "games": 249,
+      "wins": 232,
+      "draws": 17,
+      "losses": 0,
+      "score": 0.9659
+    },
+    {
+      "name": "Modern Defense With 1 D4 2.nf3 Bg7",
+      "games": 244,
+      "wins": 226,
+      "draws": 17,
+      "losses": 1,
+      "score": 0.9611
+    },
+    {
+      "name": "Modern Defense With 1 E4",
+      "games": 239,
+      "wins": 224,
+      "draws": 15,
+      "losses": 0,
+      "score": 0.9686
+    },
+    {
+      "name": "Modern Defense With 1 D4 2.nf3 Bg7 3.bf4",
+      "games": 237,
+      "wins": 216,
+      "draws": 21,
+      "losses": 0,
+      "score": 0.9557
+    },
+    {
+      "name": "Modern Defense With 1 E4 2.bc4 Bg7",
+      "games": 231,
+      "wins": 222,
+      "draws": 8,
+      "losses": 1,
+      "score": 0.9784
+    },
+    {
+      "name": "Modern Defense With 1 D4 2.c4 Bg7 3.e4",
+      "games": 215,
+      "wins": 204,
+      "draws": 11,
+      "losses": 0,
+      "score": 0.9744
+    },
+    {
+      "name": "Nimzowitsch Larsen Attack 1...g6 2.bb2 Nf6",
+      "games": 210,
+      "wins": 184,
+      "draws": 26,
+      "losses": 0,
+      "score": 0.9381
+    },
+    {
+      "name": "Nimzowitsch Larsen Attack Indian Variation...3.g3 Bg7 4.bg2 O O",
+      "games": 199,
+      "wins": 180,
+      "draws": 18,
+      "losses": 1,
+      "score": 0.9497
+    },
+    {
+      "name": "Kings Fianchetto Opening Symmetrical Variation 2.bg2 Bg7",
+      "games": 197,
+      "wins": 182,
+      "draws": 15,
+      "losses": 0,
+      "score": 0.9619
+    },
+    {
+      "name": "Reti Opening Nimzowitsch Larsen Attack...4.g3 Be7 5.bg2 O O",
+      "games": 184,
+      "wins": 162,
+      "draws": 22,
+      "losses": 0,
+      "score": 0.9402
+    },
+    {
+      "name": "Modern Defense With 1 D4 2.bf4 Bg7",
+      "games": 177,
+      "wins": 165,
+      "draws": 11,
+      "losses": 1,
+      "score": 0.9633
+    },
+    {
+      "name": "Nimzowitsch Larsen Attack Classical Variation 2.bb2 Bf5",
+      "games": 175,
+      "wins": 160,
+      "draws": 15,
+      "losses": 0,
+      "score": 0.9571
+    },
+    {
+      "name": "Owens Defense...3.bd3 G6 4.nf3 Bg7",
+      "games": 175,
+      "wins": 168,
+      "draws": 7,
+      "losses": 0,
+      "score": 0.98
+    },
+    {
+      "name": "Modern Defense With 1 E4 2.nc3 Bg7 3.f4",
+      "games": 172,
+      "wins": 164,
+      "draws": 8,
+      "losses": 0,
+      "score": 0.9767
+    },
+    {
+      "name": "Mieses Opening 1...g6",
+      "games": 168,
+      "wins": 151,
+      "draws": 17,
+      "losses": 0,
+      "score": 0.9494
+    }
+  ],
+  "accuracy": {
+    "games": 937,
+    "mean": 74.2,
+    "by_outcome": {
+      "win": 73.4,
+      "draw": 83.4,
+      "loss": 81.3
+    },
+    "sloppy": 291,
+    "worst": [
+      {
+        "date": "2025.11.21",
+        "opponent": "GothamSub2009",
+        "color": "black",
+        "outcome": "win",
+        "result": "",
+        "opening": "Nimzowitsch Larsen Attack 1...g6 2.bb2",
+        "time_class": "bullet",
+        "time_control": "60",
+        "rated": true,
+        "my_rating": 2104,
+        "opp_rating": 2104,
+        "accuracy": 15.65,
+        "opp_accuracy": 100
+      },
+      {
+        "date": "2023.12.12",
+        "opponent": "Jacampaz",
+        "color": "black",
+        "outcome": "win",
+        "result": "",
+        "opening": "Modern Defense Three Pawns Attack",
+        "time_class": "blitz",
+        "time_control": "180",
+        "rated": true,
+        "my_rating": 1843,
+        "opp_rating": 1851,
+        "accuracy": 39.23,
+        "opp_accuracy": 52.7
+      },
+      {
+        "date": "2023.06.27",
+        "opponent": "Artemgumennyi",
+        "color": "black",
+        "outcome": "win",
+        "result": "",
+        "opening": "Modern Defense With 1 D4 2.nf3 Bg7 3.bf4",
+        "time_class": "bullet",
+        "time_control": "60+1",
+        "rated": true,
+        "my_rating": 1662,
+        "opp_rating": 1705,
+        "accuracy": 41.15,
+        "opp_accuracy": 51.91
+      },
+      {
+        "date": "2026.03.02",
+        "opponent": "FriksonE",
+        "color": "black",
+        "outcome": "win",
+        "result": "",
+        "opening": "Modern Defense With 1 D4 2.bf4 Bg7",
+        "time_class": "bullet",
+        "time_control": "60",
+        "rated": true,
+        "my_rating": 2052,
+        "opp_rating": 2005,
+        "accuracy": 42.16,
+        "opp_accuracy": 92.84
+      },
+      {
+        "date": "2024.01.04",
+        "opponent": "Ivan_m_chas",
+        "color": "black",
+        "outcome": "win",
+        "result": "",
+        "opening": "Modern Defense With 1 E4 2.bc4 Bg7",
+        "time_class": "bullet",
+        "time_control": "60",
+        "rated": true,
+        "my_rating": 1944,
+        "opp_rating": 1947,
+        "accuracy": 42.71,
+        "opp_accuracy": 85.82
+      },
+      {
+        "date": "2022.10.04",
+        "opponent": "Dim_C",
+        "color": "white",
+        "outcome": "win",
+        "result": "",
+        "opening": "Nimzowitsch Larsen Attack",
+        "time_class": "bullet",
+        "time_control": "60+1",
+        "rated": true,
+        "my_rating": 1685,
+        "opp_rating": 1697,
+        "accuracy": 45.68,
+        "opp_accuracy": 51.42
+      },
+      {
+        "date": "2021.10.19",
+        "opponent": "AsianLogic",
+        "color": "black",
+        "outcome": "win",
+        "result": "",
+        "opening": "Danish Gambit",
+        "time_class": "bullet",
+        "time_control": "120+1",
+        "rated": true,
+        "my_rating": 1383,
+        "opp_rating": 1565,
+        "accuracy": 46.02,
+        "opp_accuracy": 97.99
+      },
+      {
+        "date": "2025.08.28",
+        "opponent": "RudraBro123",
+        "color": "white",
+        "outcome": "win",
+        "result": "",
+        "opening": "Nimzowitsch Larsen Attack",
+        "time_class": "bullet",
+        "time_control": "60",
+        "rated": true,
+        "my_rating": 1978,
+        "opp_rating": 1988,
+        "accuracy": 46.23,
+        "opp_accuracy": 50.53
+      },
+      {
+        "date": "2023.01.11",
+        "opponent": "zachdavis34",
+        "color": "black",
+        "outcome": "win",
+        "result": "",
+        "opening": "Modern Defense With 1 D4 2.c4 Bg7 3.nf3",
+        "time_class": "bullet",
+        "time_control": "60+1",
+        "rated": true,
+        "my_rating": 1690,
+        "opp_rating": 1262,
+        "accuracy": 46.64,
+        "opp_accuracy": 64.63
+      },
+      {
+        "date": "2022.02.18",
+        "opponent": "Kautschuk999",
+        "color": "black",
+        "outcome": "win",
+        "result": "",
+        "opening": "Kings Gambit Declined Falkbeer Countergambit Accepted",
+        "time_class": "bullet",
+        "time_control": "60+1",
+        "rated": true,
+        "my_rating": 1582,
+        "opp_rating": 1570,
+        "accuracy": 49.11,
+        "opp_accuracy": 65.18
+      }
+    ]
+  },
+  "rating_monthly": {
+    "bullet": [
+      {
+        "month": "2021.10",
+        "rating": 1467
+      },
+      {
+        "month": "2021.11",
+        "rating": 1559
+      },
+      {
+        "month": "2021.12",
+        "rating": 1541
+      },
+      {
+        "month": "2022.01",
+        "rating": 1467
+      },
+      {
+        "month": "2022.02",
+        "rating": 1491
+      },
+      {
+        "month": "2022.03",
+        "rating": 1520
+      },
+      {
+        "month": "2022.04",
+        "rating": 1648
+      },
+      {
+        "month": "2022.05",
+        "rating": 1515
+      },
+      {
+        "month": "2022.06",
+        "rating": 1559
+      },
+      {
+        "month": "2022.07",
+        "rating": 1555
+      },
+      {
+        "month": "2022.08",
+        "rating": 1532
+      },
+      {
+        "month": "2022.09",
+        "rating": 1714
+      },
+      {
+        "month": "2022.10",
+        "rating": 1709
+      },
+      {
+        "month": "2022.11",
+        "rating": 1559
+      },
+      {
+        "month": "2022.12",
+        "rating": 1701
+      },
+      {
+        "month": "2023.01",
+        "rating": 1638
+      },
+      {
+        "month": "2023.02",
+        "rating": 1714
+      },
+      {
+        "month": "2023.03",
+        "rating": 1805
+      },
+      {
+        "month": "2023.04",
+        "rating": 1807
+      },
+      {
+        "month": "2023.05",
+        "rating": 1740
+      },
+      {
+        "month": "2023.06",
+        "rating": 1717
+      },
+      {
+        "month": "2023.07",
+        "rating": 1743
+      },
+      {
+        "month": "2023.08",
+        "rating": 1803
+      },
+      {
+        "month": "2023.09",
+        "rating": 1731
+      },
+      {
+        "month": "2023.10",
+        "rating": 1723
+      },
+      {
+        "month": "2023.11",
+        "rating": 1717
+      },
+      {
+        "month": "2023.12",
+        "rating": 1905
+      },
+      {
+        "month": "2024.01",
+        "rating": 2000
+      },
+      {
+        "month": "2024.07",
+        "rating": 1956
+      },
+      {
+        "month": "2024.08",
+        "rating": 1929
+      },
+      {
+        "month": "2024.09",
+        "rating": 1947
+      },
+      {
+        "month": "2024.10",
+        "rating": 1987
+      },
+      {
+        "month": "2025.02",
+        "rating": 2002
+      },
+      {
+        "month": "2025.03",
+        "rating": 2001
+      },
+      {
+        "month": "2025.04",
+        "rating": 2100
+      },
+      {
+        "month": "2025.07",
+        "rating": 2102
+      },
+      {
+        "month": "2025.08",
+        "rating": 1929
+      },
+      {
+        "month": "2025.09",
+        "rating": 1908
+      },
+      {
+        "month": "2025.10",
+        "rating": 2033
+      },
+      {
+        "month": "2025.11",
+        "rating": 2025
+      },
+      {
+        "month": "2025.12",
+        "rating": 2011
+      },
+      {
+        "month": "2026.01",
+        "rating": 2000
+      },
+      {
+        "month": "2026.02",
+        "rating": 2092
+      },
+      {
+        "month": "2026.03",
+        "rating": 2030
+      },
+      {
+        "month": "2026.04",
+        "rating": 2101
+      },
+      {
+        "month": "2026.05",
+        "rating": 2005
+      },
+      {
+        "month": "2026.06",
+        "rating": 2078
+      },
+      {
+        "month": "2026.07",
+        "rating": 2111
+      },
+      {
+        "month": "2026.08",
+        "rating": 2060
+      },
+      {
+        "month": "2026.09",
+        "rating": 2001
+      },
+      {
+        "month": "2026.10",
+        "rating": 2007
+      },
+      {
+        "month": "2026.11",
+        "rating": 2078
+      }
+    ],
+    "blitz": [
+      {
+        "month": "2021.10",
+        "rating": 1744
+      },
+      {
+        "month": "2021.11",
+        "rating": 1642
+      },
+      {
+        "month": "2021.12",
+        "rating": 1696
+      },
+      {
+        "month": "2022.01",
+        "rating": 1663
+      },
+      {
+        "month": "2022.05",
+        "rating": 1646
+      },
+      {
+        "month": "2022.08",
+        "rating": 1658
+      },
+      {
+        "month": "2022.09",
+        "rating": 1832
+      },
+      {
+        "month": "2022.10",
+        "rating": 1763
+      },
+      {
+        "month": "2022.11",
+        "rating": 1704
+      },
+      {
+        "month": "2022.12",
+        "rating": 1547
+      },
+      {
+        "month": "2023.01",
+        "rating": 1900
+      },
+      {
+        "month": "2023.04",
+        "rating": 2003
+      },
+      {
+        "month": "2023.07",
+        "rating": 1960
+      },
+      {
+        "month": "2023.08",
+        "rating": 1933
+      },
+      {
+        "month": "2023.09",
+        "rating": 1939
+      },
+      {
+        "month": "2023.11",
+        "rating": 1907
+      },
+      {
+        "month": "2023.12",
+        "rating": 2001
+      },
+      {
+        "month": "2024.01",
+        "rating": 2003
+      },
+      {
+        "month": "2024.07",
+        "rating": 2003
+      },
+      {
+        "month": "2024.09",
+        "rating": 2020
+      },
+      {
+        "month": "2025.02",
+        "rating": 2077
+      },
+      {
+        "month": "2025.03",
+        "rating": 2048
+      },
+      {
+        "month": "2025.04",
+        "rating": 2032
+      },
+      {
+        "month": "2025.05",
+        "rating": 2002
+      },
+      {
+        "month": "2025.06",
+        "rating": 2009
+      },
+      {
+        "month": "2025.07",
+        "rating": 2049
+      },
+      {
+        "month": "2025.08",
+        "rating": 2057
+      },
+      {
+        "month": "2025.09",
+        "rating": 2010
+      },
+      {
+        "month": "2025.10",
+        "rating": 2009
+      },
+      {
+        "month": "2025.11",
+        "rating": 2001
+      },
+      {
+        "month": "2025.12",
+        "rating": 2160
+      },
+      {
+        "month": "2026.01",
+        "rating": 2033
+      },
+      {
+        "month": "2026.02",
+        "rating": 2009
+      },
+      {
+        "month": "2026.05",
+        "rating": 2047
+      },
+      {
+        "month": "2026.10",
+        "rating": 2046
+      }
+    ],
+    "rapid": [
+      {
+        "month": "2021.10",
+        "rating": 1061
+      },
+      {
+        "month": "2022.01",
+        "rating": 1464
+      },
+      {
+        "month": "2022.02",
+        "rating": 1454
+      },
+      {
+        "month": "2022.03",
+        "rating": 1460
+      },
+      {
+        "month": "2022.07",
+        "rating": 1442
+      },
+      {
+        "month": "2022.10",
+        "rating": 1556
+      },
+      {
+        "month": "2023.01",
+        "rating": 1522
+      },
+      {
+        "month": "2023.02",
+        "rating": 1551
+      },
+      {
+        "month": "2023.03",
+        "rating": 1887
+      },
+      {
+        "month": "2023.04",
+        "rating": 1839
+      },
+      {
+        "month": "2023.05",
+        "rating": 1831
+      },
+      {
+        "month": "2023.06",
+        "rating": 1908
+      },
+      {
+        "month": "2023.07",
+        "rating": 1923
+      },
+      {
+        "month": "2023.09",
+        "rating": 1923
+      },
+      {
+        "month": "2024.01",
+        "rating": 1905
+      },
+      {
+        "month": "2024.09",
+        "rating": 1928
+      },
+      {
+        "month": "2024.10",
+        "rating": 1922
+      },
+      {
+        "month": "2025.02",
+        "rating": 2013
+      },
+      {
+        "month": "2025.04",
+        "rating": 2021
+      },
+      {
+        "month": "2025.05",
+        "rating": 1979
+      },
+      {
+        "month": "2025.09",
+        "rating": 1963
+      },
+      {
+        "month": "2025.10",
+        "rating": 1981
+      },
+      {
+        "month": "2026.07",
+        "rating": 1981
+      },
+      {
+        "month": "2026.10",
+        "rating": 2008
+      },
+      {
+        "month": "2026.11",
+        "rating": 2006
+      }
+    ],
+    "daily": [
+      {
+        "month": "2022.01",
+        "rating": 1179
+      },
+      {
+        "month": "2022.02",
+        "rating": 1179
+      },
+      {
+        "month": "2022.03",
+        "rating": 1136
+      },
+      {
+        "month": "2022.08",
+        "rating": 1130
+      },
+      {
+        "month": "2022.09",
+        "rating": 1168
+      },
+      {
+        "month": "2022.10",
+        "rating": 1188
+      },
+      {
+        "month": "2022.11",
+        "rating": 1147
+      },
+      {
+        "month": "2022.12",
+        "rating": 1117
+      },
+      {
+        "month": "2023.01",
+        "rating": 1150
+      },
+      {
+        "month": "2023.02",
+        "rating": 1271
+      },
+      {
+        "month": "2023.03",
+        "rating": 1287
+      },
+      {
+        "month": "2023.04",
+        "rating": 745
+      },
+      {
+        "month": "2023.05",
+        "rating": 1292
+      },
+      {
+        "month": "2023.06",
+        "rating": 1277
+      },
+      {
+        "month": "2023.07",
+        "rating": 1273
+      }
+    ]
+  },
+  "form": [
+    {
+      "month": "2021.10",
+      "games": 503,
+      "wins": 479,
+      "draws": 23,
+      "losses": 1,
+      "score": 0.9751
+    },
+    {
+      "month": "2021.11",
+      "games": 381,
+      "wins": 351,
+      "draws": 26,
+      "losses": 4,
+      "score": 0.9554
+    },
+    {
+      "month": "2021.12",
+      "games": 1004,
+      "wins": 929,
+      "draws": 72,
+      "losses": 3,
+      "score": 0.9612
+    },
+    {
+      "month": "2022.01",
+      "games": 1058,
+      "wins": 951,
+      "draws": 92,
+      "losses": 15,
+      "score": 0.9423
+    },
+    {
+      "month": "2022.02",
+      "games": 443,
+      "wins": 429,
+      "draws": 14,
+      "losses": 0,
+      "score": 0.9842
+    },
+    {
+      "month": "2022.03",
+      "games": 377,
+      "wins": 356,
+      "draws": 21,
+      "losses": 0,
+      "score": 0.9721
+    },
+    {
+      "month": "2022.04",
+      "games": 760,
+      "wins": 725,
+      "draws": 35,
+      "losses": 0,
+      "score": 0.977
+    },
+    {
+      "month": "2022.05",
+      "games": 781,
+      "wins": 742,
+      "draws": 38,
+      "losses": 1,
+      "score": 0.9744
+    },
+    {
+      "month": "2022.06",
+      "games": 1580,
+      "wins": 1486,
+      "draws": 94,
+      "losses": 0,
+      "score": 0.9703
+    },
+    {
+      "month": "2022.07",
+      "games": 487,
+      "wins": 459,
+      "draws": 28,
+      "losses": 0,
+      "score": 0.9713
+    },
+    {
+      "month": "2022.08",
+      "games": 882,
+      "wins": 834,
+      "draws": 42,
+      "losses": 6,
+      "score": 0.9694
+    },
+    {
+      "month": "2022.09",
+      "games": 1017,
+      "wins": 947,
+      "draws": 65,
+      "losses": 5,
+      "score": 0.9631
+    },
+    {
+      "month": "2022.10",
+      "games": 861,
+      "wins": 804,
+      "draws": 53,
+      "losses": 4,
+      "score": 0.9646
+    },
+    {
+      "month": "2022.11",
+      "games": 242,
+      "wins": 232,
+      "draws": 10,
+      "losses": 0,
+      "score": 0.9793
+    },
+    {
+      "month": "2022.12",
+      "games": 457,
+      "wins": 434,
+      "draws": 21,
+      "losses": 2,
+      "score": 0.9726
+    },
+    {
+      "month": "2023.01",
+      "games": 1115,
+      "wins": 1043,
+      "draws": 70,
+      "losses": 2,
+      "score": 0.9668
+    },
+    {
+      "month": "2023.02",
+      "games": 614,
+      "wins": 574,
+      "draws": 40,
+      "losses": 0,
+      "score": 0.9674
+    },
+    {
+      "month": "2023.03",
+      "games": 383,
+      "wins": 339,
+      "draws": 42,
+      "losses": 2,
+      "score": 0.9399
+    },
+    {
+      "month": "2023.04",
+      "games": 579,
+      "wins": 526,
+      "draws": 51,
+      "losses": 2,
+      "score": 0.9525
+    },
+    {
+      "month": "2023.05",
+      "games": 493,
+      "wins": 463,
+      "draws": 30,
+      "losses": 0,
+      "score": 0.9696
+    },
+    {
+      "month": "2023.06",
+      "games": 350,
+      "wins": 317,
+      "draws": 33,
+      "losses": 0,
+      "score": 0.9529
+    },
+    {
+      "month": "2023.07",
+      "games": 743,
+      "wins": 683,
+      "draws": 59,
+      "losses": 1,
+      "score": 0.959
+    },
+    {
+      "month": "2023.08",
+      "games": 1038,
+      "wins": 956,
+      "draws": 80,
+      "losses": 2,
+      "score": 0.9595
+    },
+    {
+      "month": "2023.09",
+      "games": 515,
+      "wins": 477,
+      "draws": 38,
+      "losses": 0,
+      "score": 0.9631
+    },
+    {
+      "month": "2023.10",
+      "games": 1,
+      "wins": 1,
+      "draws": 0,
+      "losses": 0,
+      "score": 1.0
+    },
+    {
+      "month": "2023.11",
+      "games": 77,
+      "wins": 73,
+      "draws": 4,
+      "losses": 0,
+      "score": 0.974
+    },
+    {
+      "month": "2023.12",
+      "games": 1444,
+      "wins": 1314,
+      "draws": 128,
+      "losses": 2,
+      "score": 0.9543
+    },
+    {
+      "month": "2024.01",
+      "games": 1216,
+      "wins": 1125,
+      "draws": 91,
+      "losses": 0,
+      "score": 0.9626
+    },
+    {
+      "month": "2024.07",
+      "games": 11,
+      "wins": 11,
+      "draws": 0,
+      "losses": 0,
+      "score": 1.0
+    },
+    {
+      "month": "2024.08",
+      "games": 33,
+      "wins": 32,
+      "draws": 1,
+      "losses": 0,
+      "score": 0.9848
+    },
+    {
+      "month": "2024.09",
+      "games": 110,
+      "wins": 100,
+      "draws": 10,
+      "losses": 0,
+      "score": 0.9545
+    },
+    {
+      "month": "2024.10",
+      "games": 25,
+      "wins": 24,
+      "draws": 1,
+      "losses": 0,
+      "score": 0.98
+    },
+    {
+      "month": "2025.02",
+      "games": 347,
+      "wins": 311,
+      "draws": 35,
+      "losses": 1,
+      "score": 0.9467
+    },
+    {
+      "month": "2025.03",
+      "games": 849,
+      "wins": 768,
+      "draws": 80,
+      "losses": 1,
+      "score": 0.9517
+    },
+    {
+      "month": "2025.04",
+      "games": 835,
+      "wins": 750,
+      "draws": 83,
+      "losses": 2,
+      "score": 0.9479
+    },
+    {
+      "month": "2025.05",
+      "games": 404,
+      "wins": 359,
+      "draws": 44,
+      "losses": 1,
+      "score": 0.9431
+    },
+    {
+      "month": "2025.06",
+      "games": 121,
+      "wins": 105,
+      "draws": 15,
+      "losses": 1,
+      "score": 0.9298
+    },
+    {
+      "month": "2025.07",
+      "games": 250,
+      "wins": 218,
+      "draws": 32,
+      "losses": 0,
+      "score": 0.936
+    },
+    {
+      "month": "2025.08",
+      "games": 791,
+      "wins": 696,
+      "draws": 92,
+      "losses": 3,
+      "score": 0.9381
+    },
+    {
+      "month": "2025.09",
+      "games": 1370,
+      "wins": 1244,
+      "draws": 124,
+      "losses": 2,
+      "score": 0.9533
+    },
+    {
+      "month": "2025.10",
+      "games": 703,
+      "wins": 631,
+      "draws": 71,
+      "losses": 1,
+      "score": 0.9481
+    },
+    {
+      "month": "2025.11",
+      "games": 800,
+      "wins": 739,
+      "draws": 58,
+      "losses": 3,
+      "score": 0.96
+    },
+    {
+      "month": "2025.12",
+      "games": 1210,
+      "wins": 1112,
+      "draws": 95,
+      "losses": 3,
+      "score": 0.9583
+    },
+    {
+      "month": "2026.01",
+      "games": 609,
+      "wins": 565,
+      "draws": 44,
+      "losses": 0,
+      "score": 0.9639
+    },
+    {
+      "month": "2026.02",
+      "games": 1270,
+      "wins": 1167,
+      "draws": 102,
+      "losses": 1,
+      "score": 0.9591
+    },
+    {
+      "month": "2026.03",
+      "games": 421,
+      "wins": 398,
+      "draws": 23,
+      "losses": 0,
+      "score": 0.9727
+    },
+    {
+      "month": "2026.04",
+      "games": 1058,
+      "wins": 975,
+      "draws": 83,
+      "losses": 0,
+      "score": 0.9608
+    },
+    {
+      "month": "2026.05",
+      "games": 829,
+      "wins": 764,
+      "draws": 65,
+      "losses": 0,
+      "score": 0.9608
+    },
+    {
+      "month": "2026.06",
+      "games": 2578,
+      "wins": 2379,
+      "draws": 199,
+      "losses": 0,
+      "score": 0.9614
+    },
+    {
+      "month": "2026.07",
+      "games": 1789,
+      "wins": 1635,
+      "draws": 151,
+      "losses": 3,
+      "score": 0.9561
+    },
+    {
+      "month": "2026.08",
+      "games": 1273,
+      "wins": 1172,
+      "draws": 98,
+      "losses": 3,
+      "score": 0.9592
+    },
+    {
+      "month": "2026.09",
+      "games": 984,
+      "wins": 900,
+      "draws": 83,
+      "losses": 1,
+      "score": 0.9568
+    },
+    {
+      "month": "2026.10",
+      "games": 1722,
+      "wins": 1572,
+      "draws": 148,
+      "losses": 2,
+      "score": 0.9559
+    },
+    {
+      "month": "2026.11",
+      "games": 1008,
+      "wins": 925,
+      "draws": 82,
+      "losses": 1,
+      "score": 0.9583
+    }
+  ],
+  "streaks": {
+    "unbeaten": 5531,
+    "wins_between_defeats": 5116,
+    "worst_skid": 2
+  },
+  "recent": [
+    {
+      "date": "2026.11.28",
+      "opponent": "abdulrahmanghnim",
+      "color": "white",
+      "outcome": "win",
+      "result": "",
+      "opening": "Nimzowitsch Larsen Attack Classical Variation 2.bb2 C6",
+      "time_class": "bullet",
+      "time_control": "60",
+      "rated": true,
+      "my_rating": 2078,
+      "opp_rating": 2143,
+      "accuracy": null,
+      "opp_accuracy": null
+    },
+    {
+      "date": "2026.11.28",
+      "opponent": "jakeemas",
+      "color": "black",
+      "outcome": "win",
+      "result": "",
+      "opening": "Modern Defense With 1 D4 2.c4 Bg7 3.nf3",
+      "time_class": "bullet",
+      "time_control": "60",
+      "rated": true,
+      "my_rating": 2085,
+      "opp_rating": 2111,
+      "accuracy": null,
+      "opp_accuracy": null
+    },
+    {
+      "date": "2026.11.28",
+      "opponent": "Ilko2023",
+      "color": "black",
+      "outcome": "draw",
+      "result": "",
+      "opening": "Modern Defense Standard Line",
+      "time_class": "bullet",
+      "time_control": "60",
+      "rated": true,
+      "my_rating": 2076,
+      "opp_rating": 1989,
+      "accuracy": null,
+      "opp_accuracy": null
+    },
+    {
+      "date": "2026.11.28",
+      "opponent": "RICKYCHESS-02",
+      "color": "white",
+      "outcome": "win",
+      "result": "",
+      "opening": "Kings Indian Attack...4.b3 Nd7 5.bb2 Ngf6 6.o O",
+      "time_class": "bullet",
+      "time_control": "60",
+      "rated": true,
+      "my_rating": 2078,
+      "opp_rating": 2062,
+      "accuracy": null,
+      "opp_accuracy": null
+    },
+    {
+      "date": "2026.11.28",
+      "opponent": "rasimahmetaj",
+      "color": "black",
+      "outcome": "win",
+      "result": "",
+      "opening": "Modern Defense Standard Line",
+      "time_class": "bullet",
+      "time_control": "60",
+      "rated": true,
+      "my_rating": 2070,
+      "opp_rating": 2064,
+      "accuracy": null,
+      "opp_accuracy": null
+    },
+    {
+      "date": "2026.11.28",
+      "opponent": "AaronJohn1023",
+      "color": "black",
+      "outcome": "win",
+      "result": "",
+      "opening": "Reti Opening Kingside Fianchetto Variation 2.g3 Bg7 3.bg2",
+      "time_class": "bullet",
+      "time_control": "60",
+      "rated": true,
+      "my_rating": 2079,
+      "opp_rating": 2063,
+      "accuracy": null,
+      "opp_accuracy": null
+    },
+    {
+      "date": "2026.11.28",
+      "opponent": "llvvll7",
+      "color": "white",
+      "outcome": "win",
+      "result": "",
+      "opening": "Nimzowitsch Larsen Attack Classical Variation 2.bb2 E6",
+      "time_class": "bullet",
+      "time_control": "60",
+      "rated": true,
+      "my_rating": 2071,
+      "opp_rating": 2061,
+      "accuracy": null,
+      "opp_accuracy": null
+    },
+    {
+      "date": "2026.11.28",
+      "opponent": "porsidepronto",
+      "color": "white",
+      "outcome": "win",
+      "result": "",
+      "opening": "Nimzowitsch Larsen Attack 1...e6 2.bb2",
+      "time_class": "bullet",
+      "time_control": "60",
+      "rated": true,
+      "my_rating": 2063,
+      "opp_rating": 2099,
+      "accuracy": null,
+      "opp_accuracy": null
+    },
+    {
+      "date": "2026.11.28",
+      "opponent": "kranthikumar1993",
+      "color": "white",
+      "outcome": "win",
+      "result": "",
+      "opening": "Nimzowitsch Larsen Attack Classical Variation 2.bb2 C6",
+      "time_class": "bullet",
+      "time_control": "60",
+      "rated": true,
+      "my_rating": 2070,
+      "opp_rating": 2124,
+      "accuracy": null,
+      "opp_accuracy": null
+    },
+    {
+      "date": "2026.11.28",
+      "opponent": "Azizha",
+      "color": "black",
+      "outcome": "win",
+      "result": "",
+      "opening": "Modern Defense With 1 D4 2.c4 Bg7 3.nc3",
+      "time_class": "bullet",
+      "time_control": "60",
+      "rated": true,
+      "my_rating": 2077,
+      "opp_rating": 2080,
+      "accuracy": null,
+      "opp_accuracy": null
+    },
+    {
+      "date": "2026.11.28",
+      "opponent": "Dynamik21",
+      "color": "white",
+      "outcome": "win",
+      "result": "",
+      "opening": "Nimzowitsch Larsen Attack Modern Variation 2.bb2 Nc6",
+      "time_class": "bullet",
+      "time_control": "60",
+      "rated": true,
+      "my_rating": 2069,
+      "opp_rating": 2066,
+      "accuracy": 66.3,
+      "opp_accuracy": 78.17
+    },
+    {
+      "date": "2026.11.28",
+      "opponent": "eylonhapro",
+      "color": "black",
+      "outcome": "draw",
+      "result": "",
+      "opening": "Modern Defense With 1 D4 2.nf3 Bg7 3.bf4 D6 4.e3",
+      "time_class": "bullet",
+      "time_control": "60",
+      "rated": true,
+      "my_rating": 2077,
+      "opp_rating": 2080,
+      "accuracy": null,
+      "opp_accuracy": null
+    },
+    {
+      "date": "2026.11.28",
+      "opponent": "LittleDogChess",
+      "color": "white",
+      "outcome": "win",
+      "result": "",
+      "opening": "Reti Opening Nimzo Larsen Variation 2...b6 3.bb2 Bb7",
+      "time_class": "bullet",
+      "time_control": "60",
+      "rated": true,
+      "my_rating": 2077,
+      "opp_rating": 2066,
+      "accuracy": null,
+      "opp_accuracy": null
+    },
+    {
+      "date": "2026.11.28",
+      "opponent": "GaithT",
+      "color": "black",
+      "outcome": "win",
+      "result": "",
+      "opening": "Modern Defense With 1 E4 2.d4 Bg7 3.nf3",
+      "time_class": "bullet",
+      "time_control": "60",
+      "rated": true,
+      "my_rating": 2069,
+      "opp_rating": 2092,
+      "accuracy": null,
+      "opp_accuracy": null
+    },
+    {
+      "date": "2026.11.28",
+      "opponent": "UralKevin",
+      "color": "black",
+      "outcome": "win",
+      "result": "",
+      "opening": "Modern Defense With 1 E4",
+      "time_class": "bullet",
+      "time_control": "60",
+      "rated": true,
+      "my_rating": 2060,
+      "opp_rating": 2057,
+      "accuracy": null,
+      "opp_accuracy": null
+    },
+    {
+      "date": "2026.11.28",
+      "opponent": "x_yoshiHD_x",
+      "color": "white",
+      "outcome": "win",
+      "result": "",
+      "opening": "Reti Opening Nimzowitsch Larsen Attack...4.g3 E6 5.bg2 Be7",
+      "time_class": "bullet",
+      "time_control": "60",
+      "rated": true,
+      "my_rating": 2052,
+      "opp_rating": 2009,
+      "accuracy": null,
+      "opp_accuracy": null
+    },
+    {
+      "date": "2026.11.28",
+      "opponent": "Triel1971",
+      "color": "white",
+      "outcome": "win",
+      "result": "",
+      "opening": "Reti Opening Nimzo Larsen Variation...3.bb2 B6 4.g3 Bb7 5.bg2",
+      "time_class": "bullet",
+      "time_control": "60",
+      "rated": true,
+      "my_rating": 2045,
+      "opp_rating": 1946,
+      "accuracy": null,
+      "opp_accuracy": null
+    },
+    {
+      "date": "2026.11.28",
+      "opponent": "GoodbyeTilt",
+      "color": "black",
+      "outcome": "win",
+      "result": "",
+      "opening": "Modern Defense With 1 D4 2.c4 Bg7 3.nc3",
+      "time_class": "bullet",
+      "time_control": "60",
+      "rated": true,
+      "my_rating": 2039,
+      "opp_rating": 2001,
+      "accuracy": null,
+      "opp_accuracy": null
+    },
+    {
+      "date": "2026.11.28",
+      "opponent": "tonightthenightd",
+      "color": "black",
+      "outcome": "win",
+      "result": "",
+      "opening": "Modern Defense With 1 E4 2.d4 Bg7 3.nf3",
+      "time_class": "bullet",
+      "time_control": "60",
+      "rated": true,
+      "my_rating": 2032,
+      "opp_rating": 2046,
+      "accuracy": null,
+      "opp_accuracy": null
+    },
+    {
+      "date": "2026.11.28",
+      "opponent": "cvchessmaster",
+      "color": "white",
+      "outcome": "win",
+      "result": "",
+      "opening": "Reti Opening Nimzowitsch Larsen Attack...3.bb2 E6 4.g3 Be7 5.bg2",
+      "time_class": "bullet",
+      "time_control": "60",
+      "rated": true,
+      "my_rating": 2040,
+      "opp_rating": 2044,
+      "accuracy": null,
+      "opp_accuracy": null
+    },
+    {
+      "date": "2026.11.28",
+      "opponent": "gloukorea",
+      "color": "black",
+      "outcome": "win",
+      "result": "",
+      "opening": "Modern Defense With 1 E4 2.d4 Bg7 3.c3",
+      "time_class": "bullet",
+      "time_control": "60",
+      "rated": true,
+      "my_rating": 2031,
+      "opp_rating": 2003,
+      "accuracy": null,
+      "opp_accuracy": null
+    },
+    {
+      "date": "2026.11.28",
+      "opponent": "Alpxow7",
+      "color": "white",
+      "outcome": "win",
+      "result": "",
+      "opening": "Nimzowitsch Larsen Attack Classical Variation 2.bb2",
+      "time_class": "bullet",
+      "time_control": "60",
+      "rated": true,
+      "my_rating": 2023,
+      "opp_rating": 2016,
+      "accuracy": null,
+      "opp_accuracy": null
+    },
+    {
+      "date": "2026.11.28",
+      "opponent": "Siddio",
+      "color": "black",
+      "outcome": "win",
+      "result": "",
+      "opening": "Modern Defense With 1 D4 2.c4 Bg7 3.nf3",
+      "time_class": "bullet",
+      "time_control": "60",
+      "rated": true,
+      "my_rating": 2032,
+      "opp_rating": 2055,
+      "accuracy": null,
+      "opp_accuracy": null
+    },
+    {
+      "date": "2026.11.28",
+      "opponent": "plan1964",
+      "color": "white",
+      "outcome": "win",
+      "result": "",
+      "opening": "Reti Opening Kings Indian Attack Symmetrical Defense...5.bg2 D5 6.o O C5",
+      "time_class": "bullet",
+      "time_control": "60",
+      "rated": true,
+      "my_rating": 2040,
+      "opp_rating": 1990,
+      "accuracy": null,
+      "opp_accuracy": null
+    },
+    {
+      "date": "2026.11.28",
+      "opponent": "Aksh147",
+      "color": "white",
+      "outcome": "win",
+      "result": "",
+      "opening": "Reti Opening Nimzo Larsen Variation...4.g3 O O 5.bg2 D6",
+      "time_class": "bullet",
+      "time_control": "60",
+      "rated": true,
+      "my_rating": 2050,
+      "opp_rating": 1986,
+      "accuracy": null,
+      "opp_accuracy": null
+    },
+    {
+      "date": "2026.11.28",
+      "opponent": "janez34",
+      "color": "black",
+      "outcome": "win",
+      "result": "",
+      "opening": "Reti Opening Kingside Fianchetto Variation 2.e4 Bg7",
+      "time_class": "bullet",
+      "time_control": "60",
+      "rated": true,
+      "my_rating": 2043,
+      "opp_rating": 2009,
+      "accuracy": null,
+      "opp_accuracy": null
+    },
+    {
+      "date": "2026.11.28",
+      "opponent": "WILSONJAVIE",
+      "color": "white",
+      "outcome": "win",
+      "result": "",
+      "opening": "Nimzowitsch Larsen Attack English Variation 2.bb2",
+      "time_class": "bullet",
+      "time_control": "60",
+      "rated": true,
+      "my_rating": 2052,
+      "opp_rating": 2061,
+      "accuracy": null,
+      "opp_accuracy": null
+    },
+    {
+      "date": "2026.11.28",
+      "opponent": "kiansarafpoor",
+      "color": "black",
+      "outcome": "win",
+      "result": "",
+      "opening": "Modern Defense With 1 E4 2.d4 Bg7 3.nf3",
+      "time_class": "bullet",
+      "time_control": "60",
+      "rated": true,
+      "my_rating": 2043,
+      "opp_rating": 2053,
+      "accuracy": 62.27,
+      "opp_accuracy": 74.5
+    },
+    {
+      "date": "2026.11.28",
+      "opponent": "Phiro4241",
+      "color": "black",
+      "outcome": "win",
+      "result": "",
+      "opening": "Modern Defense With 1 E4 2.d4 Bg7 3.nf3",
+      "time_class": "bullet",
+      "time_control": "60",
+      "rated": true,
+      "my_rating": 2051,
+      "opp_rating": 2076,
+      "accuracy": null,
+      "opp_accuracy": null
+    },
+    {
+      "date": "2026.11.28",
+      "opponent": "josechandor",
+      "color": "white",
+      "outcome": "win",
+      "result": "",
+      "opening": "Nimzowitsch Larsen Attack English Variation 2.bb2 Nc6",
+      "time_class": "bullet",
+      "time_control": "60",
+      "rated": true,
+      "my_rating": 2059,
+      "opp_rating": 2096,
+      "accuracy": null,
+      "opp_accuracy": null
+    },
+    {
+      "date": "2026.11.28",
+      "opponent": "Majidpn81",
+      "color": "white",
+      "outcome": "win",
+      "result": "",
+      "opening": "Nimzowitsch Larsen Attack Classical Variation 2.bb2 Nf6",
+      "time_class": "bullet",
+      "time_control": "60",
+      "rated": true,
+      "my_rating": 2067,
+      "opp_rating": 2086,
+      "accuracy": null,
+      "opp_accuracy": null
+    },
+    {
+      "date": "2026.11.28",
+      "opponent": "Nxtchess06",
+      "color": "black",
+      "outcome": "draw",
+      "result": "",
+      "opening": "Modern Defense With 1 D4 2.nc3 Bg7",
+      "time_class": "bullet",
+      "time_control": "60",
+      "rated": true,
+      "my_rating": 2075,
+      "opp_rating": 1996,
+      "accuracy": null,
+      "opp_accuracy": null
+    },
+    {
+      "date": "2026.11.28",
+      "opponent": "lucaz92",
+      "color": "black",
+      "outcome": "win",
+      "result": "",
+      "opening": "Modern Defense With 1 E4 2.d3 Bg7",
+      "time_class": "bullet",
+      "time_control": "60",
+      "rated": true,
+      "my_rating": 2077,
+      "opp_rating": 2004,
+      "accuracy": null,
+      "opp_accuracy": null
+    },
+    {
+      "date": "2026.11.28",
+      "opponent": "Hunter98232",
+      "color": "black",
+      "outcome": "win",
+      "result": "",
+      "opening": "Modern Defense With 1 E4 2.d4 Bg7 3.c3",
+      "time_class": "bullet",
+      "time_control": "60",
+      "rated": true,
+      "my_rating": 2070,
+      "opp_rating": 2092,
+      "accuracy": null,
+      "opp_accuracy": null
+    },
+    {
+      "date": "2026.11.28",
+      "opponent": "miguelgm09",
+      "color": "white",
+      "outcome": "win",
+      "result": "",
+      "opening": "Nimzowitsch Larsen Attack Modern Variation 2.bb2 D6 3.g3 Nf6 4.bg2",
+      "time_class": "bullet",
+      "time_control": "60",
+      "rated": true,
+      "my_rating": 2078,
+      "opp_rating": 2062,
+      "accuracy": null,
+      "opp_accuracy": null
+    },
+    {
+      "date": "2026.11.28",
+      "opponent": "chacha52chacha52",
+      "color": "white",
+      "outcome": "win",
+      "result": "",
+      "opening": "Reti Opening Kings Indian Attack Symmetrical Defense...4.bb2 O O 5.bg2 D5 6.o O",
+      "time_class": "bullet",
+      "time_control": "60",
+      "rated": true,
+      "my_rating": 2070,
+      "opp_rating": 2019,
+      "accuracy": null,
+      "opp_accuracy": null
+    },
+    {
+      "date": "2026.11.28",
+      "opponent": "soymaloalchess",
+      "color": "white",
+      "outcome": "win",
+      "result": "",
+      "opening": "Nimzowitsch Larsen Attack 1...e6 2.bb2",
+      "time_class": "bullet",
+      "time_control": "60",
+      "rated": true,
+      "my_rating": 2080,
+      "opp_rating": 2083,
+      "accuracy": null,
+      "opp_accuracy": null
+    },
+    {
+      "date": "2026.11.28",
+      "opponent": "Tavendor",
+      "color": "black",
+      "outcome": "win",
+      "result": "",
+      "opening": "English Opening Great Snake Variation 2.nc3 Bg7 3.g3",
+      "time_class": "bullet",
+      "time_control": "60",
+      "rated": true,
+      "my_rating": 2088,
+      "opp_rating": 2073,
+      "accuracy": null,
+      "opp_accuracy": null
+    },
+    {
+      "date": "2026.11.28",
+      "opponent": "gh0st23341",
+      "color": "white",
+      "outcome": "win",
+      "result": "",
+      "opening": "Nimzowitsch Larsen Attack Modern Variation 2.bb2 Nc6",
+      "time_class": "bullet",
+      "time_control": "60",
+      "rated": true,
+      "my_rating": 2080,
+      "opp_rating": 2087,
+      "accuracy": null,
+      "opp_accuracy": null
+    },
+    {
+      "date": "2026.11.28",
+      "opponent": "MaratAkss",
+      "color": "black",
+      "outcome": "win",
+      "result": "",
+      "opening": "Modern Defense With 1 E4 2.bc4 Bg7 3.qf3 E6",
+      "time_class": "bullet",
+      "time_control": "60",
+      "rated": true,
+      "my_rating": 2071,
+      "opp_rating": 2046,
+      "accuracy": null,
+      "opp_accuracy": null
+    },
+    {
+      "date": "2026.11.28",
+      "opponent": "Joseluislicona",
+      "color": "black",
+      "outcome": "win",
+      "result": "",
+      "opening": "Modern Defense Standard Line",
+      "time_class": "bullet",
+      "time_control": "60",
+      "rated": true,
+      "my_rating": 2063,
+      "opp_rating": 2027,
+      "accuracy": null,
+      "opp_accuracy": null
+    },
+    {
+      "date": "2026.11.28",
+      "opponent": "SemSentido123",
+      "color": "white",
+      "outcome": "win",
+      "result": "",
+      "opening": "Nimzowitsch Larsen Attack Modern Variation 2.bb2 D6 3.g3",
+      "time_class": "bullet",
+      "time_control": "60",
+      "rated": true,
+      "my_rating": 2056,
+      "opp_rating": 2061,
+      "accuracy": null,
+      "opp_accuracy": null
+    },
+    {
+      "date": "2026.11.28",
+      "opponent": "kleut",
+      "color": "white",
+      "outcome": "win",
+      "result": "",
+      "opening": "Nimzowitsch Larsen Attack Classical Variation 2.bb2 C6",
+      "time_class": "bullet",
+      "time_control": "60",
+      "rated": true,
+      "my_rating": 2047,
+      "opp_rating": 2035,
+      "accuracy": null,
+      "opp_accuracy": null
+    },
+    {
+      "date": "2026.11.28",
+      "opponent": "nesticorzgz",
+      "color": "black",
+      "outcome": "win",
+      "result": "",
+      "opening": "Modern Defense With 1 E4 2.d4 Bg7 3.nf3",
+      "time_class": "bullet",
+      "time_control": "60",
+      "rated": true,
+      "my_rating": 2039,
+      "opp_rating": 2078,
+      "accuracy": null,
+      "opp_accuracy": null
+    },
+    {
+      "date": "2026.11.28",
+      "opponent": "miguelgm09",
+      "color": "black",
+      "outcome": "draw",
+      "result": "",
+      "opening": "Modern Defense With 1 E4 2.d4 Bg7 3.c3",
+      "time_class": "bullet",
+      "time_control": "60",
+      "rated": true,
+      "my_rating": 2046,
+      "opp_rating": 2066,
+      "accuracy": 82.42,
+      "opp_accuracy": 85.3
+    },
+    {
+      "date": "2026.11.28",
+      "opponent": "riosua27",
+      "color": "white",
+      "outcome": "win",
+      "result": "",
+      "opening": "Reti Opening Kings Indian Attack Symmetrical Defense...4.bb2 O O 5.bg2 D5",
+      "time_class": "bullet",
+      "time_control": "60",
+      "rated": true,
+      "my_rating": 2045,
+      "opp_rating": 2042,
+      "accuracy": null,
+      "opp_accuracy": null
+    },
+    {
+      "date": "2026.11.28",
+      "opponent": "Groschal",
+      "color": "black",
+      "outcome": "win",
+      "result": "",
+      "opening": "English Opening Great Snake Variation 2.nc3 Bg7 3.g3",
+      "time_class": "bullet",
+      "time_control": "60",
+      "rated": true,
+      "my_rating": 2053,
+      "opp_rating": 2060,
+      "accuracy": null,
+      "opp_accuracy": null
+    },
+    {
+      "date": "2026.11.28",
+      "opponent": "Esaciel",
+      "color": "white",
+      "outcome": "draw",
+      "result": "",
+      "opening": "Nimzowitsch Larsen Attack 1...g6 2.bb2 Nf6",
+      "time_class": "bullet",
+      "time_control": "60",
+      "rated": true,
+      "my_rating": 2061,
+      "opp_rating": 2053,
+      "accuracy": null,
+      "opp_accuracy": null
+    },
+    {
+      "date": "2026.11.28",
+      "opponent": "GMLifante",
+      "color": "white",
+      "outcome": "win",
+      "result": "",
+      "opening": "Nimzowitsch Larsen Attack Modern Variation 2.bb2 Nc6",
+      "time_class": "bullet",
+      "time_control": "60",
+      "rated": true,
+      "my_rating": 2061,
+      "opp_rating": 2016,
+      "accuracy": null,
+      "opp_accuracy": null
+    },
+    {
+      "date": "2026.11.28",
+      "opponent": "Laureniu84",
+      "color": "black",
+      "outcome": "win",
+      "result": "",
+      "opening": "Kings Fianchetto Opening Symmetrical Variation",
+      "time_class": "bullet",
+      "time_control": "60",
+      "rated": true,
+      "my_rating": 2070,
+      "opp_rating": 2107,
+      "accuracy": null,
+      "opp_accuracy": null
+    }
+  ]
+}
