@@ -9,31 +9,48 @@ date: '2026-11-29'
 order: 3
 tags: ['chess', 'mini-apps', 'mars', 'python', 'chess.com', 'lichess']
 ---
-# chess.con Insights
 
-What do the **Insights** dashboards of chess.com and lichess.org actually
-measure — and how much of it can be rebuilt from public data? This notebook
-reimplements the core of both products' insights features on top of the
-chess.com public API alone:
+# chess.com Insights
 
-- **chess.com Insights / Game Review** — accuracy, W/D/L splits by time
-  control, opening performance, and recent form.
-- **lichess.org Insights / performance** — score by opening, time control
-  and colour, plus a ratings-over-time graph built from per-game rating
-  snapshots.
+Chess.com's 2021 **Insights** launch promised three things: identify your
+strengths, pinpoint your weaknesses, and discover whimsical stats. This notebook
+rebuilds as much of that as the public API allows, alongside the
+lichess.org-style performance dashboard:
 
-Set `USER` in the setup cell, then run the cells top to bottom. The
-aggregated payload is written to `data/` as JSON.
+- **Strengths / weaknesses** — score by time control, colour, opening, time of
+  day (UTC), a wild-vs-solid proxy, and frequent opponents' countries.
+- **Whimsical stats** — daypart splits, streaks, and best/worst buckets.
+- **lichess.org Insights analogue** — accuracy, rating history and monthly form
+  (accuracy is sparse: chess.com publishes it for few games).
 
-What is *not* replicated, honestly: per-move engine evaluations, blunder /
-mistake / inaccuracy counts (chess.com does not expose evals publicly),
-lichess puzzle ratings and puzzle-theme accuracy (that data lives on
-lichess.org accounts, not chess.com), and most accuracy values — chess.com
-only publishes per-game accuracies for a small share of games.
+Set `USER` in the setup cell, then run the cells top to bottom. The aggregated
+payload is written to `data/` as JSON.
+
+Honest gaps: no engine evals, no blunder / mistake / inaccuracy counts, no
+official sharp-vs-solid or piece-hanging stats, and opponent country is enriched
+only for the most frequent opponents (`COUNTRY_TOP_OPPONENTS`).
+
+## Setup
+
+Imports and shared helpers. `USER` is the Chess.com username; `DATA_DIR` is
+where payloads land. Beyond the usual `get_json` fetch wrapper, this notebook
+needs two extras:
+
+- `pgn_wildness` — a wild-vs-solid _proxy_: it strips PGN headers and comments
+  from the movetext, then measures capture/check density (`x`, `+`, `#` tokens
+  per move). Chess.com's official style stats are not public, so this is an
+  approximation, documented as such.
+- `daypart` / `fmt_date` / `opening_name` — bucket an epoch hour into
+  night/morning/afternoon/evening (UTC), format dates, and decode ECO URL slugs
+  into opening names.
+
+`outcome_for` maps a single side's `result` string to win/draw/loss — note this
+notebook uses the _player's own_ result field (the newer notebooks use both
+sides; see the How-it-works cell for the semantics).
 
 ```python
-
 import json
+import re
 from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
@@ -45,14 +62,30 @@ BASE = "https://api.chess.com/pub"
 MAX_WORKERS = 8
 DATA_DIR = Path.cwd() / "data"
 DATA_DIR.mkdir(exist_ok=True)
+```
 
+### `get_json`
 
+Thin GET wrapper — every API call in the notebook goes through here so the
+User-Agent header (which chess.com requires) and the JSON decoding live in
+exactly one place.
+
+```python
 def get_json(url):
     req = Request(url, headers={"User-Agent": "chess-insights-notebook/0.1"})
     with urlopen(req, timeout=30) as r:
         return json.loads(r.read())
+```
 
+### `outcome_for`
 
+Map a player's own `result` string to win/draw/loss. Note the one-sided
+semantics this relies on: the winner's result is `"win"` while the loser's names
+the method (`"resigned"`, `"checkmated"`, `"timeout"`). This helper is applied
+to the user's side only — the newer notebooks in this folder classify from
+_both_ sides' result fields instead, which is more robust.
+
+```python
 def outcome_for(player_result):
     """Map a chess.com player result string to win/draw/loss."""
     if player_result in ("win", "checkmated", "resigned", "timeout",
@@ -62,22 +95,76 @@ def outcome_for(player_result):
                          "stalemate", "timevsinsufficient"):
         return "draw"
     return "loss"
+```
 
+### `fmt_date`
 
+Convert epoch seconds to a `YYYY.MM.DD` label — the format used for monthly
+grouping and display throughout.
+
+```python
 def fmt_date(seconds):
     return datetime.fromtimestamp(
         seconds, tz=timezone.utc).strftime("%Y.%m.%d")
+```
 
+### `opening_name`
 
+Decode an ECO URL slug such as `Nimzowitsch-Larsen-Attack-Classical-Variation`
+into a readable opening title by splitting on dashes and capitalising.
+
+```python
 def opening_name(eco_url):
     """Turn a chess.com openings URL into a readable name."""
     slug = eco_url.rstrip("/").rsplit("/", 1)[-1]
     return " ".join(w.capitalize() for w in slug.split("-") if w)
-
 ```
 
-```python
+### `pgn_wildness`
 
+Wild-vs-solid _proxy_: strip PGN headers and comments from the movetext, then
+measure capture/check density (`x`, `+`, `#` tokens per move). Chess.com's
+official sharp-vs-solid classification is not public, so this token-density
+measure stands in for it — treat the split as approximate.
+
+```python
+def pgn_wildness(pgn):
+    """Capture/check density in the PGN movetext — a wild-vs-solid proxy."""
+    lines = [ln for ln in pgn.replace("\r\n", "\n").splitlines()
+             if not ln.startswith("[")]
+    movetext = "\n".join(lines)
+    movetext = re.sub(r"\{[^}]*\}", "", movetext)
+    movetext = re.sub(r"\d+\.+", " ", movetext)
+    tokens = [t for t in movetext.split()
+              if t not in ("1-0", "0-1", "1/2-1/2", "*")]
+    if not tokens:
+        return 0.0
+    tactical = sum(("x" in t) + ("+" in t or "#" in t) for t in tokens)
+    return round(tactical / len(tokens), 4)
+```
+
+### `daypart`
+
+Bucket a UTC hour into night/morning/afternoon/evening — the time-of-day
+dimension used by the whimsical stats.
+
+```python
+def daypart(hour):
+    if 6 <= hour < 12:
+        return "morning"
+    if 12 <= hour < 18:
+        return "afternoon"
+    if 18 <= hour < 22:
+        return "evening"
+    return "night"
+```
+
+## Fetch profile, ratings and archives
+
+`GET /player/{user}` + `/stats` give the profile card and current rating per
+time control. The archives endpoint lists the monthly game archives to scan.
+
+```python
 profile = get_json(f"{BASE}/player/{USER}")
 canonical = profile.get("username", USER)
 player_info = {
@@ -101,18 +188,49 @@ archives = sorted(
     .get("archives", [])
 )
 print(f"Archives to scan: {len(archives)}")
+```
 
+```text
+Player: redeyesdarknessmetaldrago (Hieu Doan)
+Ratings: {'daily': 1273, 'rapid': 2006, 'bullet': 2101, 'blitz': 2046}
+Archives to scan: 54
+```
+
+## Normalise each game
+
+`fetch_archive` wraps one archive call with error tolerance. `normalize`
+flattens a game JSON into an insight record: date, UTC hour (for daypart
+splits), `wildness` from the PGN, opponent, colour, outcome, opening, time
+class/control, rating snapshots for both sides, and accuracies where published.
+Games not involving `USER` return `None`.
+
+```python
 user_lower = canonical.lower()
+```
 
+### `fetch_archive`
 
+Fetch one monthly archive's game list, returning an empty list on failure so a
+single bad archive can't abort the whole scan.
+
+```python
 def fetch_archive(url):
     try:
         return get_json(url).get("games", [])
     except Exception as e:
         print(f"  archive failed {url}: {e}")
         return []
+```
 
+### `normalize`
 
+Flatten one game JSON into an insight record: date, UTC hour (for daypart
+splits), `wildness` from the PGN, opponent, colour, outcome, opening name, time
+class/control, rating snapshots for both sides, and accuracies where published.
+Returns `None` for games that don't involve `USER` — the caller filters those
+out.
+
+```python
 def normalize(g):
     """Flatten one chess.com JSON game into an insight record."""
     white = g.get("white", {})
@@ -126,6 +244,10 @@ def normalize(g):
     acc = g.get("accuracies") or {}
     return {
         "date": fmt_date(g.get("end_time", 0)),
+        "end_time": g.get("end_time"),
+        "hour_utc": datetime.fromtimestamp(
+            g.get("end_time") or 0, tz=timezone.utc).hour,
+        "wildness": pgn_wildness(g.get("pgn", "")),
         "opponent": opp.get("username", ""),
         "color": color,
         "outcome": outcome_for(me.get("result", "")),
@@ -139,8 +261,15 @@ def normalize(g):
         "accuracy": acc.get(color),
         "opp_accuracy": acc.get("black" if color == "white" else "white"),
     }
+```
 
+## Scan all archives
 
+Fan the archive requests out over `MAX_WORKERS` threads, normalise every game,
+drop non-matches, and sort by date — the ordering the streak and form analyses
+rely on.
+
+```python
 games = []
 with ThreadPoolExecutor(max_workers=MAX_WORKERS) as ex:
     for chunk in ex.map(fetch_archive, archives):
@@ -148,20 +277,24 @@ with ThreadPoolExecutor(max_workers=MAX_WORKERS) as ex:
 
 games.sort(key=lambda g: g["date"])
 print(f"Games analysed: {len(games)}")
-
 ```
 
 ```text
-
-Player: redeyesdarknessmetaldrago (Hieu Doan)
-Ratings: {'daily': 1273, 'rapid': 2006, 'bullet': 2078, 'blitz': 2046}
-Archives to scan: 54
-Games analysed: 40801
-
+Games analysed: 40867
 ```
 
-```python
+## Core W/D/L splits
 
+`wdl` is the standard rollup; `mean` is its numeric cousin for accuracies. The
+first aggregates are the bread-and-butter splits every insights dashboard leads
+with: `totals`, `by_class` (time control) and `by_color`.
+
+### `wdl`
+
+The standard rollup used everywhere below: games / wins / draws / losses plus
+`score` (wins + half draws, over games) — the chess.com scoring convention.
+
+```python
 def wdl(rows):
     w = sum(g["outcome"] == "win" for g in rows)
     d = sum(g["outcome"] == "draw" for g in rows)
@@ -171,19 +304,39 @@ def wdl(rows):
         "games": n, "wins": w, "draws": d, "losses": l,
         "score": round((w + 0.5 * d) / n, 4) if n else 0.0,
     }
+```
 
+### `mean`
 
+Numeric mean that skips `None` values — needed because accuracies exist for only
+a small share of games.
+
+```python
 def mean(xs):
     xs = [x for x in xs if x is not None]
     return round(sum(xs) / len(xs), 1) if xs else None
+```
 
+## Apply the core splits
 
+Roll the classified games up three ways: `totals` overall, `by_class` per time
+control, and `by_color` as White vs Black — the splits every insights dashboard
+leads with.
+
+```python
 totals = wdl(games)
 by_class = {c: wdl([g for g in games if g["time_class"] == c])
             for c in ("bullet", "blitz", "rapid", "daily")}
 by_color = {c: wdl([g for g in games if g["color"] == c])
             for c in ("white", "black")}
+```
 
+## Opening performance
+
+Aggregate W/D/L per ECO opening, sorted by volume — the "score by opening" table
+lichess Insights is known for.
+
+```python
 # Opening performance — lichess Insights style: score per opening.
 opening_agg = {}
 for g in games:
@@ -200,7 +353,15 @@ by_opening = sorted(
      for e in opening_agg.values()),
     key=lambda x: (-x["games"], x["name"]),
 )
+```
 
+## Accuracy profile
+
+chess.com publishes per-game accuracies for only a small share of games. Where
+present: overall mean, mean per outcome, and the count of sloppy games (<70) —
+plus the ten worst for inspection.
+
+```python
 # Accuracy profile — chess.com Insights style. chess.com only publishes
 # accuracies for a small share of games.
 acc_games = [g for g in games if g["accuracy"] is not None]
@@ -214,7 +375,15 @@ accuracy = {
     "sloppy": sum(1 for g in acc_games if g["accuracy"] < 70),
     "worst": sorted(acc_games, key=lambda g: g["accuracy"])[:10],
 }
+```
 
+## Rating history
+
+Each game's `rating` field is the player's rating _for that time class_ after
+the game, so the per-game series is a genuine rating history — the analogue of
+the lichess Insights graph. Series are kept per `time_class` and sorted by date.
+
+```python
 # Ratings over time — the lichess Insights graph analogue. Each game's
 # `rating` field is the player's rating *for that time class* at that
 # moment, so the per-game series is a real rating history.
@@ -227,7 +396,15 @@ for g in games:
          "opponent": g["opp_rating"]})
 for rows in rating_history.values():
     rows.sort(key=lambda r: r["date"])
+```
 
+## Monthly form and streaks
+
+`form` rolls W/D/L up per calendar month for the form table. `streaks` tracks
+the longest unbeaten run, longest win streak and worst losing skid across the
+whole chronology.
+
+```python
 # Monthly form — score and volume per month.
 monthly = {}
 for g in games:
@@ -260,7 +437,16 @@ for g in games:
     best_unbeaten = max(best_unbeaten, cu)
 streaks = {"unbeaten": best_unbeaten, "wins_between_defeats": best_wins,
            "worst_skid": best_skid}
+```
 
+## Write the payloads
+
+`insights` assembles the full document (including the raw `games` array) into
+`*_insights.json`; `summary` is the slim version — aggregates, the
+monthly-thinned rating history and the 50 most recent games — that feeds the
+static `/apps/insights/` page.
+
+```python
 insights = {
     "username": canonical,
     "player": player_info,
@@ -310,29 +496,394 @@ summary = {
 (DATA_DIR / f"{slug}_insights_summary.json").write_text(
     json.dumps(summary, indent=2) + "\n")
 (len(games), totals)
-
 ```
 
 ```text
+(40867, {'games': 40867, 'wins': 37665, 'draws': 3121, 'losses': 81, 'score': 0.9598})
+```
 
-(40801, {'games': 40801, 'wins': 37601, 'draws': 3119, 'losses': 81, 'score': 0.9598})
+## Strengths, weaknesses and whimsical stats
 
+The article-inspired layer on top of the raw splits. Constants at the top tune
+the callouts: `MIN_GROUP_GAMES` is the minimum bucket size before it can be
+named a strength/weakness, `OPENING_MIN_GAMES` gates the opening callouts, and
+the `COUNTRY_*` knobs bound the extra API calls for opponent-country enrichment.
+
+`best_row`/`worst_row` pick the extreme buckets; `by_time_of_day` and `by_style`
+(wild vs solid, split at the median `wildness`) are computed purely from data
+already fetched.
+
+```python
+# Article-inspired profile: strengths, weaknesses and whimsical stats.
+# Everything below is derived from the public game JSON already fetched —
+# except opponent country, which needs one profile call per frequent opponent.
+
+DAYPARTS = ("night", "morning", "afternoon", "evening")
+CLASS_LABELS = {"bullet": "Bullet", "blitz": "Blitz",
+                "rapid": "Rapid", "daily": "Daily"}
+CLASS_ORDER = ["bullet", "blitz", "rapid", "daily"]
+MIN_GROUP_GAMES = 20          # min games before a bucket can be a callout
+OPENING_MIN_GAMES = 20
+COUNTRY_TOP_OPPONENTS = 200
+COUNTRY_MIN_GAMES = 3
+COUNTRY_MIN_SCORE_GAMES = 5
+```
+
+### `wdl_named`
+
+Attach a display `name` to a WDL bucket so result tables can label each row
+(e.g. `Bullet`, `White`).
+
+```python
+def wdl_named(name, s):
+    return {"name": name, **s}
+```
+
+### `best_row`
+
+Pick the highest-score bucket among rows with at least `min_games` games — the
+"strength" callout. Ties break toward the larger sample.
+
+```python
+def best_row(rows, min_games=MIN_GROUP_GAMES):
+    rows = [r for r in rows if r["games"] >= min_games]
+    return max(rows, key=lambda r: (r["score"], r["games"]), default=None)
+```
+
+### `worst_row`
+
+Pick the lowest-score bucket among rows with at least `min_games` games — the
+"weakness" callout.
+
+```python
+def worst_row(rows, min_games=MIN_GROUP_GAMES):
+    rows = [r for r in rows if r["games"] >= min_games]
+    return min(rows, key=lambda r: (r["score"], -r["games"]), default=None)
+```
+
+## Time-of-day and style splits
+
+Using the helpers above: `by_time_of_day` buckets games by UTC daypart, and
+`by_style` splits at the median `wildness` into wild vs solid halves.
+
+```python
+by_time_of_day = {
+    p: wdl([g for g in games if daypart(g["hour_utc"]) == p])
+    for p in DAYPARTS
+}
+
+wild_scores = sorted(g["wildness"] for g in games)
+wild_median = wild_scores[len(wild_scores) // 2] if wild_scores else 0.0
+by_style = {
+    "wild": wdl([g for g in games if g["wildness"] > wild_median]),
+    "solid": wdl([g for g in games if g["wildness"] <= wild_median]),
+}
+```
+
+## Opponent country enrichment
+
+The one section needing extra API calls: for the `COUNTRY_TOP_OPPONENTS` most
+frequent opponents (min `COUNTRY_MIN_GAMES` games each), fetch
+`GET /player/{opp}` for the country URL and `GET /country/{code}` for its name,
+then aggregate the user's record by opponent country. `country_coverage` records
+how many games that represents, since coverage is partial by design.
+
+```python
+# Opponent country — only for the most frequent opponents, to keep the
+# extra profile calls bounded. Coverage is reported alongside the stats.
+opp_counts = {}
+for g in games:
+    key = g["opponent"].lower()
+    opp_counts[key] = opp_counts.get(key, 0) + 1
+eligible = [(u, c) for u, c in opp_counts.items() if c >= COUNTRY_MIN_GAMES]
+top_opponents = sorted(eligible, key=lambda kv: (-kv[1], kv[0]))[
+    :COUNTRY_TOP_OPPONENTS]
+```
+
+### `fetch_country_code`
+
+One `GET /player/{opp}` call → the opponent's uppercase country code, or `None`
+when the profile has no country set or the call fails.
+
+```python
+def fetch_country_code(username):
+    try:
+        p = get_json(f"{BASE}/player/{username}")
+        url = p.get("country") or ""
+        code = url.rstrip("/").rsplit("/", 1)[-1].upper()
+        return username.lower(), code or None
+    except Exception:
+        return username.lower(), None
+```
+
+## Fetch country codes
+
+For each eligible opponent, `fetch_country_code` makes one profile call; the
+results are collected in parallel into `opp_country`.
+
+```python
+with ThreadPoolExecutor(max_workers=MAX_WORKERS) as ex:
+    opp_country = dict(ex.map(
+        lambda u: fetch_country_code(u), [u for u, _ in top_opponents]))
+
+codes = sorted({c for c in opp_country.values() if c})
+```
+
+### `fetch_country_name`
+
+One `GET /country/{code}` call → the country's display name, falling back to the
+raw code.
+
+```python
+def fetch_country_name(code):
+    try:
+        return code, get_json(f"{BASE}/country/{code}").get("name") or code
+    except Exception:
+        return code, code
+```
+
+## Aggregate by opponent country
+
+Games are folded into per-country W/D/L buckets (skipping opponents with no
+country data), then `country_coverage` records how many games the enrichment
+actually represents.
+
+```python
+with ThreadPoolExecutor(max_workers=MAX_WORKERS) as ex:
+    country_names = dict(ex.map(fetch_country_name, codes))
+
+by_country_map = {}
+for g in games:
+    code = opp_country.get(g["opponent"].lower())
+    if not code:
+        continue
+    e = by_country_map.setdefault(code, {
+        "country": country_names.get(code, code), "code": code,
+        "games": 0, "wins": 0, "draws": 0, "losses": 0,
+    })
+    e["games"] += 1
+    e[{"win": "wins", "draw": "draws", "loss": "losses"}[g["outcome"]]] += 1
+by_country = sorted(
+    ({"country": e["country"], "code": e["code"], "games": e["games"],
+      "wins": e["wins"], "draws": e["draws"], "losses": e["losses"],
+      "score": round((e["wins"] + 0.5 * e["draws"]) / e["games"], 4)}
+     for e in by_country_map.values()),
+    key=lambda x: (-x["games"], x["country"]),
+)
+country_coverage = {
+    "opponents": sum(1 for c in opp_country.values() if c),
+    "games": sum(e["games"] for e in by_country),
+}
+```
+
+## Callouts and profile
+
+Named rows are built for every dimension, then `insights_profile` selects the
+single best/worst bucket per dimension for the strengths and weaknesses
+callouts, plus the whimsical extras (best/worst/most-active time of day,
+wild-vs-solid split, best/worst country, most-played opening, streaks). Both
+payloads are updated and rewritten, and the strengths/weaknesses are printed for
+a quick look.
+
+```python
+class_rows = [wdl_named(CLASS_LABELS.get(c, c), by_class[c])
+              for c in CLASS_ORDER if by_class[c]["games"]]
+color_rows = [wdl_named(c.capitalize(), by_color[c])
+              for c in ("white", "black") if by_color[c]["games"]]
+daypart_rows = [wdl_named(p.capitalize(), by_time_of_day[p])
+                for p in DAYPARTS if by_time_of_day[p]["games"]]
+style_rows = [wdl_named("Wild games" if k == "wild" else "Solid games", v)
+              for k, v in by_style.items()]
+country_rows = [{"name": e["country"], "code": e["code"],
+                 "games": e["games"], "wins": e["wins"],
+                 "draws": e["draws"], "losses": e["losses"],
+                 "score": e["score"]} for e in by_country]
+
+insights_profile = {
+    "strengths": {
+        "time_control": best_row(class_rows),
+        "colour": best_row(color_rows),
+        "opening": best_row(by_opening, OPENING_MIN_GAMES),
+        "time_of_day_utc": best_row(daypart_rows),
+        "style": best_row(style_rows),
+        "country": best_row(country_rows, COUNTRY_MIN_SCORE_GAMES),
+    },
+    "weaknesses": {
+        "time_control": worst_row(class_rows),
+        "colour": worst_row(color_rows),
+        "opening": worst_row(by_opening, OPENING_MIN_GAMES),
+        "time_of_day_utc": worst_row(daypart_rows),
+        "style": worst_row(style_rows),
+        "country": worst_row(country_rows, COUNTRY_MIN_SCORE_GAMES),
+    },
+    "whimsical": {
+        "best_time_of_day": best_row(daypart_rows),
+        "worst_time_of_day": worst_row(daypart_rows),
+        "most_active_time_of_day": max(
+            daypart_rows, key=lambda r: r["games"], default=None),
+        "wild_vs_solid": by_style,
+        "wildness_median": wild_median,
+        "best_country": best_row(country_rows, COUNTRY_MIN_SCORE_GAMES),
+        "worst_country": worst_row(country_rows, COUNTRY_MIN_SCORE_GAMES),
+        "most_played_opening": by_opening[0] if by_opening else None,
+        "streaks": streaks,
+    },
+}
+
+insights.update({
+    "by_time_of_day": by_time_of_day,
+    "by_style": by_style,
+    "by_country": by_country,
+    "country_coverage": country_coverage,
+    "insights_profile": insights_profile,
+})
+summary.update({
+    "by_time_of_day": by_time_of_day,
+    "by_style": by_style,
+    "by_country": by_country[:20],
+    "country_coverage": country_coverage,
+    "insights_profile": insights_profile,
+})
+(DATA_DIR / f"{canonical.lower()}_insights.json").write_text(
+    json.dumps(insights, indent=2) + "\n")
+(DATA_DIR / f"{slug}_insights_summary.json").write_text(
+    json.dumps(summary, indent=2) + "\n")
+
+print("Strengths:", json.dumps(insights_profile["strengths"], indent=2))
+print("Weaknesses:", json.dumps(insights_profile["weaknesses"], indent=2))
+country_coverage
+```
+
+```text
+Strengths: {
+  "time_control": {
+    "name": "Bullet",
+    "games": 33320,
+    "wins": 30927,
+    "draws": 2358,
+    "losses": 35,
+    "score": 0.9636
+  },
+  "colour": {
+    "name": "Black",
+    "games": 20436,
+    "wins": 18929,
+    "draws": 1467,
+    "losses": 40,
+    "score": 0.9622
+  },
+  "opening": {
+    "name": "Philidor Defense 3.bc4",
+    "games": 79,
+    "wins": 79,
+    "draws": 0,
+    "losses": 0,
+    "score": 1.0
+  },
+  "time_of_day_utc": {
+    "name": "Morning",
+    "games": 18326,
+    "wins": 16934,
+    "draws": 1355,
+    "losses": 37,
+    "score": 0.961
+  },
+  "style": {
+    "name": "Wild games",
+    "games": 20432,
+    "wins": 18833,
+    "draws": 1583,
+    "losses": 16,
+    "score": 0.9605
+  },
+  "country": {
+    "name": "ZA",
+    "code": "ZA",
+    "games": 39,
+    "wins": 39,
+    "draws": 0,
+    "losses": 0,
+    "score": 1.0
+  }
+}
+Weaknesses: {
+  "time_control": {
+    "name": "Rapid",
+    "games": 825,
+    "wins": 722,
+    "draws": 95,
+    "losses": 8,
+    "score": 0.9327
+  },
+  "colour": {
+    "name": "White",
+    "games": 20431,
+    "wins": 18736,
+    "draws": 1654,
+    "losses": 41,
+    "score": 0.9575
+  },
+  "opening": {
+    "name": "Kings Indian Attack Yugoslav Variation...5.b3 E6 6.bb2 Be7 7.d3",
+    "games": 20,
+    "wins": 13,
+    "draws": 7,
+    "losses": 0,
+    "score": 0.825
+  },
+  "time_of_day_utc": {
+    "name": "Evening",
+    "games": 1582,
+    "wins": 1420,
+    "draws": 162,
+    "losses": 0,
+    "score": 0.9488
+  },
+  "style": {
+    "name": "Solid games",
+    "games": 20435,
+    "wins": 18832,
+    "draws": 1538,
+    "losses": 65,
+    "score": 0.9592
+  },
+  "country": {
+    "name": "Nigeria",
+    "code": "NG",
+    "games": 21,
+    "wins": 16,
+    "draws": 5,
+    "losses": 0,
+    "score": 0.881
+  }
+}
+```
+
+```text
+{'opponents': 200, 'games': 3008}
 ```
 
 ## How it works
 
-- `GET /player/{user}` supplies the profile; `GET /player/{user}/stats`
-  supplies the current rating per time control.
+- `GET /player/{user}` supplies the profile; `GET /player/{user}/stats` supplies
+  the current rating per time control.
 - `GET /player/{user}/games/archives` lists monthly archives; fetching an
   archive URL directly returns every game as JSON with per-side `result`,
-  `rating` snapshots, `time_class`, `time_control`, an `eco` openings URL,
-  and — for a minority of games — an `accuracies` object.
+  `rating` snapshots, `time_class`, `time_control`, an `eco` openings URL, an
+  `end_time` epoch, a `pgn` movetext, and — for a minority of games — an
+  `accuracies` object.
 - W/D/L comes from the player's `result` field on their side of the game;
   opening names are recovered from the ECO URL slug.
+- Time-of-day buckets use the game's UTC `end_time`. `wildness` is a
+  capture/check density proxy parsed from the PGN movetext — not Chess.com's
+  official sharp-vs-solid classification.
+- Opponent country is enriched only for the `COUNTRY_TOP_OPPONENTS` most
+  frequent opponents via `GET /player/{opponent}` + `GET /country/{code}`;
+  `country_coverage` records how many games that represents.
 - Two payloads are written: the full `*_insights.json` and a slim
-  `*_insights_summary.json` (aggregates + monthly rating history) that
-  feeds the interactive `/apps/insights/` page on this site.
+  `*_insights_summary.json` (aggregates + monthly rating history + the insights
+  profile) that feeds the interactive `/apps/insights/` page.
 
-The same insights power the static pages on this site where they overlap —
-see [/versus-masters/](/apps/versus-masters/) for the titled-opponent breakdown
-and [/rivalries/](/apps/rivalries/) for the opponent-frequency view.
+The same insights power the static pages on this site where they overlap — see
+[/versus-masters/](/apps/versus-masters/) for the titled-opponent breakdown and
+[/rivalries/](/apps/rivalries/) for the opponent-frequency view.

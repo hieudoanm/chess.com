@@ -111,6 +111,48 @@ export interface InsightGame {
   opp_accuracy: number | null;
 }
 
+export interface NamedWdlStats extends WdlStats {
+  name: string;
+  code?: string;
+}
+
+export interface CountryStats extends WdlStats {
+  country: string;
+  code: string;
+}
+
+export interface WildSolidStats {
+  wild: WdlStats;
+  solid: WdlStats;
+}
+
+export interface InsightsProfileDimensions {
+  time_control: NamedWdlStats | null;
+  colour: NamedWdlStats | null;
+  opening: NamedWdlStats | null;
+  time_of_day_utc: NamedWdlStats | null;
+  style: NamedWdlStats | null;
+  country: NamedWdlStats | null;
+}
+
+export interface InsightsWhimsical {
+  best_time_of_day: NamedWdlStats | null;
+  worst_time_of_day: NamedWdlStats | null;
+  most_active_time_of_day: NamedWdlStats | null;
+  wild_vs_solid: WildSolidStats;
+  wildness_median: number;
+  best_country: NamedWdlStats | null;
+  worst_country: NamedWdlStats | null;
+  most_played_opening: OpeningStats | null;
+  streaks: Streaks;
+}
+
+export interface InsightsProfile {
+  strengths: InsightsProfileDimensions;
+  weaknesses: InsightsProfileDimensions;
+  whimsical: InsightsWhimsical;
+}
+
 export interface InsightsData extends GeneratedData {
   ratings: Record<string, number>;
   totals: WdlStats;
@@ -122,6 +164,11 @@ export interface InsightsData extends GeneratedData {
   form: FormRow[];
   streaks: Streaks;
   recent: InsightGame[];
+  by_time_of_day: Record<string, WdlStats>;
+  by_style: WildSolidStats;
+  by_country: CountryStats[];
+  country_coverage: { opponents: number; games: number };
+  insights_profile: InsightsProfile;
 }
 
 export interface StalkerOpening extends WdlStats {

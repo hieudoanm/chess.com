@@ -14,31 +14,319 @@
     },
     {
       "id": "cell-2",
-      "cell_type": "code",
-      "source": "import json\nimport re\nfrom collections import defaultdict\nfrom concurrent.futures import ThreadPoolExecutor\nfrom datetime import datetime, timezone\nfrom pathlib import Path\nfrom urllib.request import Request, urlopen\n\nUSER = \"RedEyesDarknessMetalDrago\"\nBASE = \"https://api.chess.com/pub\"\nMAX_WORKERS = 8\nDATA_DIR = Path.cwd() / \"data\"\nDATA_DIR.mkdir(exist_ok=True)\n\n\ndef get_json(url):\n    req = Request(url, headers={\"User-Agent\": \"chess-insights-notebook/0.1\"})\n    with urlopen(req, timeout=30) as r:\n        return json.loads(r.read())\n\n\ndef outcome_for(player_result):\n    \"\"\"Map a chess.com player result string to win/draw/loss.\"\"\"\n    if player_result in (\"win\", \"checkmated\", \"resigned\", \"timeout\",\n                         \"won\"):\n        return \"win\"\n    if player_result in (\"draw\", \"agreed\", \"repetition\", \"insufficient\",\n                         \"stalemate\", \"timevsinsufficient\"):\n        return \"draw\"\n    return \"loss\"\n\n\ndef fmt_date(seconds):\n    return datetime.fromtimestamp(\n        seconds, tz=timezone.utc).strftime(\"%Y.%m.%d\")\n\n\ndef opening_name(eco_url):\n    \"\"\"Turn a chess.com openings URL into a readable name.\"\"\"\n    slug = eco_url.rstrip(\"/\").rsplit(\"/\", 1)[-1]\n    return \" \".join(w.capitalize() for w in slug.split(\"-\") if w)\n\n\ndef pgn_wildness(pgn):\n    \"\"\"Capture/check density in the PGN movetext — a wild-vs-solid proxy.\"\"\"\n    lines = [ln for ln in pgn.replace(\"\\r\\n\", \"\\n\").splitlines()\n             if not ln.startswith(\"[\")]\n    movetext = \"\\n\".join(lines)\n    movetext = re.sub(r\"\\{[^}]*\\}\", \"\", movetext)\n    movetext = re.sub(r\"\\d+\\.+\", \" \", movetext)\n    tokens = [t for t in movetext.split()\n              if t not in (\"1-0\", \"0-1\", \"1/2-1/2\", \"*\")]\n    if not tokens:\n        return 0.0\n    tactical = sum((\"x\" in t) + (\"+\" in t or \"#\" in t) for t in tokens)\n    return round(tactical / len(tokens), 4)\n\n\ndef daypart(hour):\n    if 6 <= hour < 12:\n        return \"morning\"\n    if 12 <= hour < 18:\n        return \"afternoon\"\n    if 18 <= hour < 22:\n        return \"evening\"\n    return \"night\"",
+      "cell_type": "markdown",
+      "source": "## Setup\n\nImports and shared helpers. `USER` is the Chess.com username; `DATA_DIR`\nis where payloads land. Beyond the usual `get_json` fetch wrapper, this\nnotebook needs two extras:\n\n- `pgn_wildness` — a wild-vs-solid *proxy*: it strips PGN headers and\n  comments from the movetext, then measures capture/check density\n  (`x`, `+`, `#` tokens per move). Chess.com's official style stats are\n  not public, so this is an approximation, documented as such.\n- `daypart` / `fmt_date` / `opening_name` — bucket an epoch hour into\n  night/morning/afternoon/evening (UTC), format dates, and decode ECO\n  URL slugs into opening names.\n\n`outcome_for` maps a single side's `result` string to win/draw/loss —\nnote this notebook uses the *player's own* result field (the newer\nnotebooks use both sides; see the How-it-works cell for the semantics).",
       "metadata": {},
-      "execution_count": 1,
       "outputs": []
     },
     {
       "id": "cell-3",
       "cell_type": "code",
-      "source": "profile = get_json(f\"{BASE}/player/{USER}\")\ncanonical = profile.get(\"username\", USER)\nplayer_info = {\n    \"name\": profile.get(\"name\", \"\"),\n    \"country\": profile.get(\"country\", \"\"),\n    \"joined\": profile.get(\"joined\", 0),\n    \"url\": profile.get(\"url\", \"\"),\n    \"avatar\": profile.get(\"avatar\", \"\"),\n}\nstats = get_json(f\"{BASE}/player/{canonical}/stats\")\nratings = {}\nfor key, section in stats.items():\n    last = (section or {}).get(\"last\") or {}\n    if key.startswith(\"chess_\") and last.get(\"rating\"):\n        ratings[key.removeprefix(\"chess_\")] = last[\"rating\"]\nprint(f\"Player: {canonical} ({player_info['name']})\")\nprint(f\"Ratings: {ratings}\")\n\narchives = sorted(\n    get_json(f\"{BASE}/player/{canonical}/games/archives\")\n    .get(\"archives\", [])\n)\nprint(f\"Archives to scan: {len(archives)}\")\n\nuser_lower = canonical.lower()\n\n\ndef fetch_archive(url):\n    try:\n        return get_json(url).get(\"games\", [])\n    except Exception as e:\n        print(f\"  archive failed {url}: {e}\")\n        return []\n\n\ndef normalize(g):\n    \"\"\"Flatten one chess.com JSON game into an insight record.\"\"\"\n    white = g.get(\"white\", {})\n    black = g.get(\"black\", {})\n    if white.get(\"username\", \"\").lower() == user_lower:\n        me, opp, color = white, black, \"white\"\n    elif black.get(\"username\", \"\").lower() == user_lower:\n        me, opp, color = black, white, \"black\"\n    else:\n        return None\n    acc = g.get(\"accuracies\") or {}\n    return {\n        \"date\": fmt_date(g.get(\"end_time\", 0)),\n        \"end_time\": g.get(\"end_time\"),\n        \"hour_utc\": datetime.fromtimestamp(\n            g.get(\"end_time\") or 0, tz=timezone.utc).hour,\n        \"wildness\": pgn_wildness(g.get(\"pgn\", \"\")),\n        \"opponent\": opp.get(\"username\", \"\"),\n        \"color\": color,\n        \"outcome\": outcome_for(me.get(\"result\", \"\")),\n        \"result\": g.get(\"result\", \"\"),\n        \"opening\": opening_name(g.get(\"eco\", \"\")),\n        \"time_class\": g.get(\"time_class\", \"-\"),\n        \"time_control\": g.get(\"time_control\", \"-\"),\n        \"rated\": bool(g.get(\"rated\")),\n        \"my_rating\": me.get(\"rating\"),\n        \"opp_rating\": opp.get(\"rating\"),\n        \"accuracy\": acc.get(color),\n        \"opp_accuracy\": acc.get(\"black\" if color == \"white\" else \"white\"),\n    }\n\n\ngames = []\nwith ThreadPoolExecutor(max_workers=MAX_WORKERS) as ex:\n    for chunk in ex.map(fetch_archive, archives):\n        games.extend(r for g in chunk if (r := normalize(g)))\n\ngames.sort(key=lambda g: g[\"date\"])\nprint(f\"Games analysed: {len(games)}\")",
+      "source": "import json\nimport re\nfrom collections import defaultdict\nfrom concurrent.futures import ThreadPoolExecutor\nfrom datetime import datetime, timezone\nfrom pathlib import Path\nfrom urllib.request import Request, urlopen\n\nUSER = \"RedEyesDarknessMetalDrago\"\nBASE = \"https://api.chess.com/pub\"\nMAX_WORKERS = 8\nDATA_DIR = Path.cwd() / \"data\"\nDATA_DIR.mkdir(exist_ok=True)",
+      "metadata": {},
+      "execution_count": 1,
+      "outputs": []
+    },
+    {
+      "id": "cell-4",
+      "cell_type": "markdown",
+      "source": "### `get_json`\n\nThin GET wrapper — every API call in the\nnotebook goes through here so the User-Agent header (which chess.com\nrequires) and the JSON decoding live in exactly one place.",
+      "metadata": {},
+      "outputs": []
+    },
+    {
+      "id": "cell-5",
+      "cell_type": "code",
+      "source": "def get_json(url):\n    req = Request(url, headers={\"User-Agent\": \"chess-insights-notebook/0.1\"})\n    with urlopen(req, timeout=30) as r:\n        return json.loads(r.read())",
       "metadata": {},
       "execution_count": 2,
+      "outputs": []
+    },
+    {
+      "id": "cell-6",
+      "cell_type": "markdown",
+      "source": "### `outcome_for`\n\nMap a player's own `result` string to\nwin/draw/loss. Note the one-sided semantics this relies on: the winner's\nresult is `\"win\"` while the loser's names the method (`\"resigned\"`,\n`\"checkmated\"`, `\"timeout\"`). This helper is applied to the user's side\nonly — the newer notebooks in this folder classify from *both* sides'\nresult fields instead, which is more robust.",
+      "metadata": {},
+      "outputs": []
+    },
+    {
+      "id": "cell-7",
+      "cell_type": "code",
+      "source": "def outcome_for(player_result):\n    \"\"\"Map a chess.com player result string to win/draw/loss.\"\"\"\n    if player_result in (\"win\", \"checkmated\", \"resigned\", \"timeout\",\n                         \"won\"):\n        return \"win\"\n    if player_result in (\"draw\", \"agreed\", \"repetition\", \"insufficient\",\n                         \"stalemate\", \"timevsinsufficient\"):\n        return \"draw\"\n    return \"loss\"",
+      "metadata": {},
+      "execution_count": 3,
+      "outputs": []
+    },
+    {
+      "id": "cell-8",
+      "cell_type": "markdown",
+      "source": "### `fmt_date`\n\nConvert epoch seconds to a `YYYY.MM.DD`\nlabel — the format used for monthly grouping and display throughout.",
+      "metadata": {},
+      "outputs": []
+    },
+    {
+      "id": "cell-9",
+      "cell_type": "code",
+      "source": "def fmt_date(seconds):\n    return datetime.fromtimestamp(\n        seconds, tz=timezone.utc).strftime(\"%Y.%m.%d\")",
+      "metadata": {},
+      "execution_count": 4,
+      "outputs": []
+    },
+    {
+      "id": "cell-10",
+      "cell_type": "markdown",
+      "source": "### `opening_name`\n\nDecode an ECO URL slug such as\n`Nimzowitsch-Larsen-Attack-Classical-Variation` into a readable opening\ntitle by splitting on dashes and capitalising.",
+      "metadata": {},
+      "outputs": []
+    },
+    {
+      "id": "cell-11",
+      "cell_type": "code",
+      "source": "def opening_name(eco_url):\n    \"\"\"Turn a chess.com openings URL into a readable name.\"\"\"\n    slug = eco_url.rstrip(\"/\").rsplit(\"/\", 1)[-1]\n    return \" \".join(w.capitalize() for w in slug.split(\"-\") if w)",
+      "metadata": {},
+      "execution_count": 5,
+      "outputs": []
+    },
+    {
+      "id": "cell-12",
+      "cell_type": "markdown",
+      "source": "### `pgn_wildness`\n\nWild-vs-solid *proxy*: strip PGN\nheaders and comments from the movetext, then measure capture/check\ndensity (`x`, `+`, `#` tokens per move). Chess.com's official\nsharp-vs-solid classification is not public, so this token-density\nmeasure stands in for it — treat the split as approximate.",
+      "metadata": {},
+      "outputs": []
+    },
+    {
+      "id": "cell-13",
+      "cell_type": "code",
+      "source": "def pgn_wildness(pgn):\n    \"\"\"Capture/check density in the PGN movetext — a wild-vs-solid proxy.\"\"\"\n    lines = [ln for ln in pgn.replace(\"\\r\\n\", \"\\n\").splitlines()\n             if not ln.startswith(\"[\")]\n    movetext = \"\\n\".join(lines)\n    movetext = re.sub(r\"\\{[^}]*\\}\", \"\", movetext)\n    movetext = re.sub(r\"\\d+\\.+\", \" \", movetext)\n    tokens = [t for t in movetext.split()\n              if t not in (\"1-0\", \"0-1\", \"1/2-1/2\", \"*\")]\n    if not tokens:\n        return 0.0\n    tactical = sum((\"x\" in t) + (\"+\" in t or \"#\" in t) for t in tokens)\n    return round(tactical / len(tokens), 4)",
+      "metadata": {},
+      "execution_count": 6,
+      "outputs": []
+    },
+    {
+      "id": "cell-14",
+      "cell_type": "markdown",
+      "source": "### `daypart`\n\nBucket a UTC hour into\nnight/morning/afternoon/evening — the time-of-day dimension used by the\nwhimsical stats.",
+      "metadata": {},
+      "outputs": []
+    },
+    {
+      "id": "cell-15",
+      "cell_type": "code",
+      "source": "def daypart(hour):\n    if 6 <= hour < 12:\n        return \"morning\"\n    if 12 <= hour < 18:\n        return \"afternoon\"\n    if 18 <= hour < 22:\n        return \"evening\"\n    return \"night\"",
+      "metadata": {},
+      "execution_count": 7,
+      "outputs": []
+    },
+    {
+      "id": "cell-16",
+      "cell_type": "markdown",
+      "source": "## Fetch profile, ratings and archives\n\n`GET /player/{user}` + `/stats` give the profile card and current rating\nper time control. The archives endpoint lists the monthly game archives\nto scan.",
+      "metadata": {},
+      "outputs": []
+    },
+    {
+      "id": "cell-17",
+      "cell_type": "code",
+      "source": "profile = get_json(f\"{BASE}/player/{USER}\")\ncanonical = profile.get(\"username\", USER)\nplayer_info = {\n    \"name\": profile.get(\"name\", \"\"),\n    \"country\": profile.get(\"country\", \"\"),\n    \"joined\": profile.get(\"joined\", 0),\n    \"url\": profile.get(\"url\", \"\"),\n    \"avatar\": profile.get(\"avatar\", \"\"),\n}\nstats = get_json(f\"{BASE}/player/{canonical}/stats\")\nratings = {}\nfor key, section in stats.items():\n    last = (section or {}).get(\"last\") or {}\n    if key.startswith(\"chess_\") and last.get(\"rating\"):\n        ratings[key.removeprefix(\"chess_\")] = last[\"rating\"]\nprint(f\"Player: {canonical} ({player_info['name']})\")\nprint(f\"Ratings: {ratings}\")\n\narchives = sorted(\n    get_json(f\"{BASE}/player/{canonical}/games/archives\")\n    .get(\"archives\", [])\n)\nprint(f\"Archives to scan: {len(archives)}\")",
+      "metadata": {},
+      "execution_count": 8,
       "outputs": [
         {
           "type": "text",
-          "text": "Player: redeyesdarknessmetaldrago (Hieu Doan)\nRatings: {'daily': 1273, 'rapid': 2006, 'bullet': 2101, 'blitz': 2046}\nArchives to scan: 54\nGames analysed: 40867\n"
+          "text": "Player: redeyesdarknessmetaldrago (Hieu Doan)\nRatings: {'daily': 1273, 'rapid': 2006, 'bullet': 2101, 'blitz': 2046}\nArchives to scan: 54\n"
         }
       ]
     },
     {
-      "id": "cell-4",
-      "cell_type": "code",
-      "source": "def wdl(rows):\n    w = sum(g[\"outcome\"] == \"win\" for g in rows)\n    d = sum(g[\"outcome\"] == \"draw\" for g in rows)\n    l = sum(g[\"outcome\"] == \"loss\" for g in rows)\n    n = len(rows)\n    return {\n        \"games\": n, \"wins\": w, \"draws\": d, \"losses\": l,\n        \"score\": round((w + 0.5 * d) / n, 4) if n else 0.0,\n    }\n\n\ndef mean(xs):\n    xs = [x for x in xs if x is not None]\n    return round(sum(xs) / len(xs), 1) if xs else None\n\n\ntotals = wdl(games)\nby_class = {c: wdl([g for g in games if g[\"time_class\"] == c])\n            for c in (\"bullet\", \"blitz\", \"rapid\", \"daily\")}\nby_color = {c: wdl([g for g in games if g[\"color\"] == c])\n            for c in (\"white\", \"black\")}\n\n# Opening performance — lichess Insights style: score per opening.\nopening_agg = {}\nfor g in games:\n    e = opening_agg.setdefault(g[\"opening\"] or \"?\", {\n        \"name\": g[\"opening\"], \"games\": 0, \"wins\": 0, \"draws\": 0,\n        \"losses\": 0,\n    })\n    e[\"games\"] += 1\n    e[{\"win\": \"wins\", \"draw\": \"draws\", \"loss\": \"losses\"}[g[\"outcome\"]]] += 1\nby_opening = sorted(\n    ({\"name\": e[\"name\"], \"games\": e[\"games\"], \"wins\": e[\"wins\"],\n      \"draws\": e[\"draws\"], \"losses\": e[\"losses\"],\n      \"score\": round((e[\"wins\"] + 0.5 * e[\"draws\"]) / e[\"games\"], 4)}\n     for e in opening_agg.values()),\n    key=lambda x: (-x[\"games\"], x[\"name\"]),\n)\n\n# Accuracy profile — chess.com Insights style. chess.com only publishes\n# accuracies for a small share of games.\nacc_games = [g for g in games if g[\"accuracy\"] is not None]\naccuracy = {\n    \"games\": len(acc_games),\n    \"mean\": mean([g[\"accuracy\"] for g in acc_games]),\n    \"by_outcome\": {\n        o: mean([g[\"accuracy\"] for g in acc_games if g[\"outcome\"] == o])\n        for o in (\"win\", \"draw\", \"loss\")\n    },\n    \"sloppy\": sum(1 for g in acc_games if g[\"accuracy\"] < 70),\n    \"worst\": sorted(acc_games, key=lambda g: g[\"accuracy\"])[:10],\n}\n\n# Ratings over time — the lichess Insights graph analogue. Each game's\n# `rating` field is the player's rating *for that time class* at that\n# moment, so the per-game series is a real rating history.\nrating_history = {}\nfor g in games:\n    if g[\"my_rating\"] is None:\n        continue\n    rating_history.setdefault(g[\"time_class\"], []).append(\n        {\"date\": g[\"date\"], \"rating\": g[\"my_rating\"],\n         \"opponent\": g[\"opp_rating\"]})\nfor rows in rating_history.values():\n    rows.sort(key=lambda r: r[\"date\"])\n\n# Monthly form — score and volume per month.\nmonthly = {}\nfor g in games:\n    m = g[\"date\"][:7]\n    e = monthly.setdefault(m, {\"games\": 0, \"wins\": 0, \"draws\": 0,\n                               \"losses\": 0})\n    e[\"games\"] += 1\n    e[{\"win\": \"wins\", \"draw\": \"draws\", \"loss\": \"losses\"}[g[\"outcome\"]]] += 1\nform = [{\"month\": m, **e,\n         \"score\": round((e[\"wins\"] + 0.5 * e[\"draws\"]) / e[\"games\"], 4)}\n        for m, e in sorted(monthly.items())]\n\n# Streaks.\nbest_unbeaten = best_wins = best_skid = 0\ncu = cw = cs = 0\nfor g in games:\n    o = g[\"outcome\"]\n    if o == \"loss\":\n        cu = cw = 0\n        cs += 1\n        best_skid = max(best_skid, cs)\n    elif o == \"win\":\n        cu += 1\n        cw += 1\n        cs = 0\n        best_wins = max(best_wins, cw)\n    else:\n        cu += 1\n        cs = 0\n    best_unbeaten = max(best_unbeaten, cu)\nstreaks = {\"unbeaten\": best_unbeaten, \"wins_between_defeats\": best_wins,\n           \"worst_skid\": best_skid}\n\ninsights = {\n    \"username\": canonical,\n    \"player\": player_info,\n    \"generated_at\": datetime.now(timezone.utc).isoformat(\n        timespec=\"seconds\"),\n    \"ratings\": ratings,\n    \"totals\": totals,\n    \"by_class\": by_class,\n    \"by_color\": by_color,\n    \"by_opening\": by_opening,\n    \"accuracy\": accuracy,\n    \"rating_history\": rating_history,\n    \"form\": form,\n    \"streaks\": streaks,\n    \"games\": games,\n}\n(DATA_DIR / f\"{canonical.lower()}_insights.json\").write_text(\n    json.dumps(insights, indent=2) + \"\\n\")\n\n# Slim payload for the static /posts/insights/ page on this site —\n# aggregates only, with rating history thinned to last rating per month.\nslug = canonical.lower()\nrating_monthly = {}\nfor cls, rows in rating_history.items():\n    by_month = {}\n    for r in rows:\n        by_month[r[\"date\"][:7]] = r[\"rating\"]\n    rating_monthly[cls] = [\n        {\"month\": m, \"rating\": by_month[m]}\n        for m in sorted(by_month)\n    ]\nsummary = {\n    \"username\": canonical,\n    \"player\": player_info,\n    \"generated_at\": insights[\"generated_at\"],\n    \"ratings\": ratings,\n    \"totals\": totals,\n    \"by_class\": by_class,\n    \"by_color\": by_color,\n    \"by_opening\": by_opening[:50],\n    \"accuracy\": accuracy,\n    \"rating_monthly\": rating_monthly,\n    \"form\": form,\n    \"streaks\": streaks,\n    \"recent\": list(reversed(games))[:50],\n}\n(DATA_DIR / f\"{slug}_insights_summary.json\").write_text(\n    json.dumps(summary, indent=2) + \"\\n\")\n(len(games), totals)",
+      "id": "cell-18",
+      "cell_type": "markdown",
+      "source": "## Normalise each game\n\n`fetch_archive` wraps one archive call with error tolerance.\n`normalize` flattens a game JSON into an insight record: date, UTC hour\n(for daypart splits), `wildness` from the PGN, opponent, colour, outcome,\nopening, time class/control, rating snapshots for both sides, and\naccuracies where published. Games not involving `USER` return `None`.",
       "metadata": {},
-      "execution_count": 3,
+      "outputs": []
+    },
+    {
+      "id": "cell-19",
+      "cell_type": "code",
+      "source": "user_lower = canonical.lower()",
+      "metadata": {},
+      "execution_count": 9,
+      "outputs": []
+    },
+    {
+      "id": "cell-20",
+      "cell_type": "markdown",
+      "source": "### `fetch_archive`\n\nFetch one monthly archive's game\nlist, returning an empty list on failure so a single bad archive can't\nabort the whole scan.",
+      "metadata": {},
+      "outputs": []
+    },
+    {
+      "id": "cell-21",
+      "cell_type": "code",
+      "source": "def fetch_archive(url):\n    try:\n        return get_json(url).get(\"games\", [])\n    except Exception as e:\n        print(f\"  archive failed {url}: {e}\")\n        return []",
+      "metadata": {},
+      "execution_count": 10,
+      "outputs": []
+    },
+    {
+      "id": "cell-22",
+      "cell_type": "markdown",
+      "source": "### `normalize`\n\nFlatten one game JSON into an insight\nrecord: date, UTC hour (for daypart splits), `wildness` from the PGN,\nopponent, colour, outcome, opening name, time class/control, rating\nsnapshots for both sides, and accuracies where published. Returns `None`\nfor games that don't involve `USER` — the caller filters those out.",
+      "metadata": {},
+      "outputs": []
+    },
+    {
+      "id": "cell-23",
+      "cell_type": "code",
+      "source": "def normalize(g):\n    \"\"\"Flatten one chess.com JSON game into an insight record.\"\"\"\n    white = g.get(\"white\", {})\n    black = g.get(\"black\", {})\n    if white.get(\"username\", \"\").lower() == user_lower:\n        me, opp, color = white, black, \"white\"\n    elif black.get(\"username\", \"\").lower() == user_lower:\n        me, opp, color = black, white, \"black\"\n    else:\n        return None\n    acc = g.get(\"accuracies\") or {}\n    return {\n        \"date\": fmt_date(g.get(\"end_time\", 0)),\n        \"end_time\": g.get(\"end_time\"),\n        \"hour_utc\": datetime.fromtimestamp(\n            g.get(\"end_time\") or 0, tz=timezone.utc).hour,\n        \"wildness\": pgn_wildness(g.get(\"pgn\", \"\")),\n        \"opponent\": opp.get(\"username\", \"\"),\n        \"color\": color,\n        \"outcome\": outcome_for(me.get(\"result\", \"\")),\n        \"result\": g.get(\"result\", \"\"),\n        \"opening\": opening_name(g.get(\"eco\", \"\")),\n        \"time_class\": g.get(\"time_class\", \"-\"),\n        \"time_control\": g.get(\"time_control\", \"-\"),\n        \"rated\": bool(g.get(\"rated\")),\n        \"my_rating\": me.get(\"rating\"),\n        \"opp_rating\": opp.get(\"rating\"),\n        \"accuracy\": acc.get(color),\n        \"opp_accuracy\": acc.get(\"black\" if color == \"white\" else \"white\"),\n    }",
+      "metadata": {},
+      "execution_count": 11,
+      "outputs": []
+    },
+    {
+      "id": "cell-24",
+      "cell_type": "markdown",
+      "source": "## Scan all archives\n\nFan the archive requests out over `MAX_WORKERS` threads, normalise every\ngame, drop non-matches, and sort by date — the ordering the streak and\nform analyses rely on.",
+      "metadata": {},
+      "outputs": []
+    },
+    {
+      "id": "cell-25",
+      "cell_type": "code",
+      "source": "games = []\nwith ThreadPoolExecutor(max_workers=MAX_WORKERS) as ex:\n    for chunk in ex.map(fetch_archive, archives):\n        games.extend(r for g in chunk if (r := normalize(g)))\n\ngames.sort(key=lambda g: g[\"date\"])\nprint(f\"Games analysed: {len(games)}\")",
+      "metadata": {},
+      "execution_count": 12,
+      "outputs": [
+        {
+          "type": "text",
+          "text": "Games analysed: 40867\n"
+        }
+      ]
+    },
+    {
+      "id": "cell-26",
+      "cell_type": "markdown",
+      "source": "## Core W/D/L splits\n\n`wdl` is the standard rollup; `mean` is its numeric cousin for accuracies.\nThe first aggregates are the bread-and-butter splits every insights\ndashboard leads with: `totals`, `by_class` (time control) and `by_color`.",
+      "metadata": {},
+      "outputs": []
+    },
+    {
+      "id": "cell-27",
+      "cell_type": "markdown",
+      "source": "### `wdl`\n\nThe standard rollup used everywhere below:\ngames / wins / draws / losses plus `score` (wins + half draws, over\ngames) — the chess.com scoring convention.",
+      "metadata": {},
+      "outputs": []
+    },
+    {
+      "id": "cell-28",
+      "cell_type": "code",
+      "source": "def wdl(rows):\n    w = sum(g[\"outcome\"] == \"win\" for g in rows)\n    d = sum(g[\"outcome\"] == \"draw\" for g in rows)\n    l = sum(g[\"outcome\"] == \"loss\" for g in rows)\n    n = len(rows)\n    return {\n        \"games\": n, \"wins\": w, \"draws\": d, \"losses\": l,\n        \"score\": round((w + 0.5 * d) / n, 4) if n else 0.0,\n    }",
+      "metadata": {},
+      "execution_count": 13,
+      "outputs": []
+    },
+    {
+      "id": "cell-29",
+      "cell_type": "markdown",
+      "source": "### `mean`\n\nNumeric mean that skips `None` values —\nneeded because accuracies exist for only a small share of games.",
+      "metadata": {},
+      "outputs": []
+    },
+    {
+      "id": "cell-30",
+      "cell_type": "code",
+      "source": "def mean(xs):\n    xs = [x for x in xs if x is not None]\n    return round(sum(xs) / len(xs), 1) if xs else None",
+      "metadata": {},
+      "execution_count": 14,
+      "outputs": []
+    },
+    {
+      "id": "cell-31",
+      "cell_type": "markdown",
+      "source": "## Apply the core splits\n\nRoll the classified games up three ways: `totals` overall,\n`by_class` per time control, and `by_color` as White vs Black — the\nsplits every insights dashboard leads with.",
+      "metadata": {},
+      "outputs": []
+    },
+    {
+      "id": "cell-32",
+      "cell_type": "code",
+      "source": "totals = wdl(games)\nby_class = {c: wdl([g for g in games if g[\"time_class\"] == c])\n            for c in (\"bullet\", \"blitz\", \"rapid\", \"daily\")}\nby_color = {c: wdl([g for g in games if g[\"color\"] == c])\n            for c in (\"white\", \"black\")}",
+      "metadata": {},
+      "execution_count": 15,
+      "outputs": []
+    },
+    {
+      "id": "cell-33",
+      "cell_type": "markdown",
+      "source": "## Opening performance\n\nAggregate W/D/L per ECO opening, sorted by volume — the \"score by\nopening\" table lichess Insights is known for.",
+      "metadata": {},
+      "outputs": []
+    },
+    {
+      "id": "cell-34",
+      "cell_type": "code",
+      "source": "# Opening performance — lichess Insights style: score per opening.\nopening_agg = {}\nfor g in games:\n    e = opening_agg.setdefault(g[\"opening\"] or \"?\", {\n        \"name\": g[\"opening\"], \"games\": 0, \"wins\": 0, \"draws\": 0,\n        \"losses\": 0,\n    })\n    e[\"games\"] += 1\n    e[{\"win\": \"wins\", \"draw\": \"draws\", \"loss\": \"losses\"}[g[\"outcome\"]]] += 1\nby_opening = sorted(\n    ({\"name\": e[\"name\"], \"games\": e[\"games\"], \"wins\": e[\"wins\"],\n      \"draws\": e[\"draws\"], \"losses\": e[\"losses\"],\n      \"score\": round((e[\"wins\"] + 0.5 * e[\"draws\"]) / e[\"games\"], 4)}\n     for e in opening_agg.values()),\n    key=lambda x: (-x[\"games\"], x[\"name\"]),\n)",
+      "metadata": {},
+      "execution_count": 16,
+      "outputs": []
+    },
+    {
+      "id": "cell-35",
+      "cell_type": "markdown",
+      "source": "## Accuracy profile\n\nchess.com publishes per-game accuracies for only a small share of games.\nWhere present: overall mean, mean per outcome, and the count of sloppy\ngames (<70) — plus the ten worst for inspection.",
+      "metadata": {},
+      "outputs": []
+    },
+    {
+      "id": "cell-36",
+      "cell_type": "code",
+      "source": "# Accuracy profile — chess.com Insights style. chess.com only publishes\n# accuracies for a small share of games.\nacc_games = [g for g in games if g[\"accuracy\"] is not None]\naccuracy = {\n    \"games\": len(acc_games),\n    \"mean\": mean([g[\"accuracy\"] for g in acc_games]),\n    \"by_outcome\": {\n        o: mean([g[\"accuracy\"] for g in acc_games if g[\"outcome\"] == o])\n        for o in (\"win\", \"draw\", \"loss\")\n    },\n    \"sloppy\": sum(1 for g in acc_games if g[\"accuracy\"] < 70),\n    \"worst\": sorted(acc_games, key=lambda g: g[\"accuracy\"])[:10],\n}",
+      "metadata": {},
+      "execution_count": 17,
+      "outputs": []
+    },
+    {
+      "id": "cell-37",
+      "cell_type": "markdown",
+      "source": "## Rating history\n\nEach game's `rating` field is the player's rating *for that time class*\nafter the game, so the per-game series is a genuine rating history —\nthe analogue of the lichess Insights graph. Series are kept per\n`time_class` and sorted by date.",
+      "metadata": {},
+      "outputs": []
+    },
+    {
+      "id": "cell-38",
+      "cell_type": "code",
+      "source": "# Ratings over time — the lichess Insights graph analogue. Each game's\n# `rating` field is the player's rating *for that time class* at that\n# moment, so the per-game series is a real rating history.\nrating_history = {}\nfor g in games:\n    if g[\"my_rating\"] is None:\n        continue\n    rating_history.setdefault(g[\"time_class\"], []).append(\n        {\"date\": g[\"date\"], \"rating\": g[\"my_rating\"],\n         \"opponent\": g[\"opp_rating\"]})\nfor rows in rating_history.values():\n    rows.sort(key=lambda r: r[\"date\"])",
+      "metadata": {},
+      "execution_count": 18,
+      "outputs": []
+    },
+    {
+      "id": "cell-39",
+      "cell_type": "markdown",
+      "source": "## Monthly form and streaks\n\n`form` rolls W/D/L up per calendar month for the form table. `streaks`\ntracks the longest unbeaten run, longest win streak and worst losing\nskid across the whole chronology.",
+      "metadata": {},
+      "outputs": []
+    },
+    {
+      "id": "cell-40",
+      "cell_type": "code",
+      "source": "# Monthly form — score and volume per month.\nmonthly = {}\nfor g in games:\n    m = g[\"date\"][:7]\n    e = monthly.setdefault(m, {\"games\": 0, \"wins\": 0, \"draws\": 0,\n                               \"losses\": 0})\n    e[\"games\"] += 1\n    e[{\"win\": \"wins\", \"draw\": \"draws\", \"loss\": \"losses\"}[g[\"outcome\"]]] += 1\nform = [{\"month\": m, **e,\n         \"score\": round((e[\"wins\"] + 0.5 * e[\"draws\"]) / e[\"games\"], 4)}\n        for m, e in sorted(monthly.items())]\n\n# Streaks.\nbest_unbeaten = best_wins = best_skid = 0\ncu = cw = cs = 0\nfor g in games:\n    o = g[\"outcome\"]\n    if o == \"loss\":\n        cu = cw = 0\n        cs += 1\n        best_skid = max(best_skid, cs)\n    elif o == \"win\":\n        cu += 1\n        cw += 1\n        cs = 0\n        best_wins = max(best_wins, cw)\n    else:\n        cu += 1\n        cs = 0\n    best_unbeaten = max(best_unbeaten, cu)\nstreaks = {\"unbeaten\": best_unbeaten, \"wins_between_defeats\": best_wins,\n           \"worst_skid\": best_skid}",
+      "metadata": {},
+      "execution_count": 19,
+      "outputs": []
+    },
+    {
+      "id": "cell-41",
+      "cell_type": "markdown",
+      "source": "## Write the payloads\n\n`insights` assembles the full document (including the raw `games` array)\ninto `*_insights.json`; `summary` is the slim version — aggregates, the\nmonthly-thinned rating history and the 50 most recent games — that feeds\nthe static `/apps/insights/` page.",
+      "metadata": {},
+      "outputs": []
+    },
+    {
+      "id": "cell-42",
+      "cell_type": "code",
+      "source": "insights = {\n    \"username\": canonical,\n    \"player\": player_info,\n    \"generated_at\": datetime.now(timezone.utc).isoformat(\n        timespec=\"seconds\"),\n    \"ratings\": ratings,\n    \"totals\": totals,\n    \"by_class\": by_class,\n    \"by_color\": by_color,\n    \"by_opening\": by_opening,\n    \"accuracy\": accuracy,\n    \"rating_history\": rating_history,\n    \"form\": form,\n    \"streaks\": streaks,\n    \"games\": games,\n}\n(DATA_DIR / f\"{canonical.lower()}_insights.json\").write_text(\n    json.dumps(insights, indent=2) + \"\\n\")\n\n# Slim payload for the static /posts/insights/ page on this site —\n# aggregates only, with rating history thinned to last rating per month.\nslug = canonical.lower()\nrating_monthly = {}\nfor cls, rows in rating_history.items():\n    by_month = {}\n    for r in rows:\n        by_month[r[\"date\"][:7]] = r[\"rating\"]\n    rating_monthly[cls] = [\n        {\"month\": m, \"rating\": by_month[m]}\n        for m in sorted(by_month)\n    ]\nsummary = {\n    \"username\": canonical,\n    \"player\": player_info,\n    \"generated_at\": insights[\"generated_at\"],\n    \"ratings\": ratings,\n    \"totals\": totals,\n    \"by_class\": by_class,\n    \"by_color\": by_color,\n    \"by_opening\": by_opening[:50],\n    \"accuracy\": accuracy,\n    \"rating_monthly\": rating_monthly,\n    \"form\": form,\n    \"streaks\": streaks,\n    \"recent\": list(reversed(games))[:50],\n}\n(DATA_DIR / f\"{slug}_insights_summary.json\").write_text(\n    json.dumps(summary, indent=2) + \"\\n\")\n(len(games), totals)",
+      "metadata": {},
+      "execution_count": 20,
       "outputs": [
         {
           "type": "text",
@@ -47,15 +335,172 @@
       ]
     },
     {
-      "id": "cell-5",
-      "cell_type": "code",
-      "source": "# Article-inspired profile: strengths, weaknesses and whimsical stats.\n# Everything below is derived from the public game JSON already fetched —\n# except opponent country, which needs one profile call per frequent opponent.\n\nDAYPARTS = (\"night\", \"morning\", \"afternoon\", \"evening\")\nCLASS_LABELS = {\"bullet\": \"Bullet\", \"blitz\": \"Blitz\",\n                \"rapid\": \"Rapid\", \"daily\": \"Daily\"}\nCLASS_ORDER = [\"bullet\", \"blitz\", \"rapid\", \"daily\"]\nMIN_GROUP_GAMES = 20          # min games before a bucket can be a callout\nOPENING_MIN_GAMES = 20\nCOUNTRY_TOP_OPPONENTS = 200\nCOUNTRY_MIN_GAMES = 3\nCOUNTRY_MIN_SCORE_GAMES = 5\n\n\ndef wdl_named(name, s):\n    return {\"name\": name, **s}\n\n\ndef best_row(rows, min_games=MIN_GROUP_GAMES):\n    rows = [r for r in rows if r[\"games\"] >= min_games]\n    return max(rows, key=lambda r: (r[\"score\"], r[\"games\"]), default=None)\n\n\ndef worst_row(rows, min_games=MIN_GROUP_GAMES):\n    rows = [r for r in rows if r[\"games\"] >= min_games]\n    return min(rows, key=lambda r: (r[\"score\"], -r[\"games\"]), default=None)\n\n\nby_time_of_day = {\n    p: wdl([g for g in games if daypart(g[\"hour_utc\"]) == p])\n    for p in DAYPARTS\n}\n\nwild_scores = sorted(g[\"wildness\"] for g in games)\nwild_median = wild_scores[len(wild_scores) // 2] if wild_scores else 0.0\nby_style = {\n    \"wild\": wdl([g for g in games if g[\"wildness\"] > wild_median]),\n    \"solid\": wdl([g for g in games if g[\"wildness\"] <= wild_median]),\n}\n\n# Opponent country — only for the most frequent opponents, to keep the\n# extra profile calls bounded. Coverage is reported alongside the stats.\nopp_counts = {}\nfor g in games:\n    key = g[\"opponent\"].lower()\n    opp_counts[key] = opp_counts.get(key, 0) + 1\neligible = [(u, c) for u, c in opp_counts.items() if c >= COUNTRY_MIN_GAMES]\ntop_opponents = sorted(eligible, key=lambda kv: (-kv[1], kv[0]))[\n    :COUNTRY_TOP_OPPONENTS]\n\n\ndef fetch_country_code(username):\n    try:\n        p = get_json(f\"{BASE}/player/{username}\")\n        url = p.get(\"country\") or \"\"\n        code = url.rstrip(\"/\").rsplit(\"/\", 1)[-1].upper()\n        return username.lower(), code or None\n    except Exception:\n        return username.lower(), None\n\n\nwith ThreadPoolExecutor(max_workers=MAX_WORKERS) as ex:\n    opp_country = dict(ex.map(\n        lambda u: fetch_country_code(u), [u for u, _ in top_opponents]))\n\ncodes = sorted({c for c in opp_country.values() if c})\n\n\ndef fetch_country_name(code):\n    try:\n        return code, get_json(f\"{BASE}/country/{code}\").get(\"name\") or code\n    except Exception:\n        return code, code\n\n\nwith ThreadPoolExecutor(max_workers=MAX_WORKERS) as ex:\n    country_names = dict(ex.map(fetch_country_name, codes))\n\nby_country_map = {}\nfor g in games:\n    code = opp_country.get(g[\"opponent\"].lower())\n    if not code:\n        continue\n    e = by_country_map.setdefault(code, {\n        \"country\": country_names.get(code, code), \"code\": code,\n        \"games\": 0, \"wins\": 0, \"draws\": 0, \"losses\": 0,\n    })\n    e[\"games\"] += 1\n    e[{\"win\": \"wins\", \"draw\": \"draws\", \"loss\": \"losses\"}[g[\"outcome\"]]] += 1\nby_country = sorted(\n    ({\"country\": e[\"country\"], \"code\": e[\"code\"], \"games\": e[\"games\"],\n      \"wins\": e[\"wins\"], \"draws\": e[\"draws\"], \"losses\": e[\"losses\"],\n      \"score\": round((e[\"wins\"] + 0.5 * e[\"draws\"]) / e[\"games\"], 4)}\n     for e in by_country_map.values()),\n    key=lambda x: (-x[\"games\"], x[\"country\"]),\n)\ncountry_coverage = {\n    \"opponents\": sum(1 for c in opp_country.values() if c),\n    \"games\": sum(e[\"games\"] for e in by_country),\n}\n\nclass_rows = [wdl_named(CLASS_LABELS.get(c, c), by_class[c])\n              for c in CLASS_ORDER if by_class[c][\"games\"]]\ncolor_rows = [wdl_named(c.capitalize(), by_color[c])\n              for c in (\"white\", \"black\") if by_color[c][\"games\"]]\ndaypart_rows = [wdl_named(p.capitalize(), by_time_of_day[p])\n                for p in DAYPARTS if by_time_of_day[p][\"games\"]]\nstyle_rows = [wdl_named(\"Wild games\" if k == \"wild\" else \"Solid games\", v)\n              for k, v in by_style.items()]\ncountry_rows = [{\"name\": e[\"country\"], \"code\": e[\"code\"],\n                 \"games\": e[\"games\"], \"wins\": e[\"wins\"],\n                 \"draws\": e[\"draws\"], \"losses\": e[\"losses\"],\n                 \"score\": e[\"score\"]} for e in by_country]\n\ninsights_profile = {\n    \"strengths\": {\n        \"time_control\": best_row(class_rows),\n        \"colour\": best_row(color_rows),\n        \"opening\": best_row(by_opening, OPENING_MIN_GAMES),\n        \"time_of_day_utc\": best_row(daypart_rows),\n        \"style\": best_row(style_rows),\n        \"country\": best_row(country_rows, COUNTRY_MIN_SCORE_GAMES),\n    },\n    \"weaknesses\": {\n        \"time_control\": worst_row(class_rows),\n        \"colour\": worst_row(color_rows),\n        \"opening\": worst_row(by_opening, OPENING_MIN_GAMES),\n        \"time_of_day_utc\": worst_row(daypart_rows),\n        \"style\": worst_row(style_rows),\n        \"country\": worst_row(country_rows, COUNTRY_MIN_SCORE_GAMES),\n    },\n    \"whimsical\": {\n        \"best_time_of_day\": best_row(daypart_rows),\n        \"worst_time_of_day\": worst_row(daypart_rows),\n        \"most_active_time_of_day\": max(\n            daypart_rows, key=lambda r: r[\"games\"], default=None),\n        \"wild_vs_solid\": by_style,\n        \"wildness_median\": wild_median,\n        \"best_country\": best_row(country_rows, COUNTRY_MIN_SCORE_GAMES),\n        \"worst_country\": worst_row(country_rows, COUNTRY_MIN_SCORE_GAMES),\n        \"most_played_opening\": by_opening[0] if by_opening else None,\n        \"streaks\": streaks,\n    },\n}\n\ninsights.update({\n    \"by_time_of_day\": by_time_of_day,\n    \"by_style\": by_style,\n    \"by_country\": by_country,\n    \"country_coverage\": country_coverage,\n    \"insights_profile\": insights_profile,\n})\nsummary.update({\n    \"by_time_of_day\": by_time_of_day,\n    \"by_style\": by_style,\n    \"by_country\": by_country[:20],\n    \"country_coverage\": country_coverage,\n    \"insights_profile\": insights_profile,\n})\n(DATA_DIR / f\"{canonical.lower()}_insights.json\").write_text(\n    json.dumps(insights, indent=2) + \"\\n\")\n(DATA_DIR / f\"{slug}_insights_summary.json\").write_text(\n    json.dumps(summary, indent=2) + \"\\n\")\n\nprint(\"Strengths:\", json.dumps(insights_profile[\"strengths\"], indent=2))\nprint(\"Weaknesses:\", json.dumps(insights_profile[\"weaknesses\"], indent=2))\ncountry_coverage",
+      "id": "cell-43",
+      "cell_type": "markdown",
+      "source": "## Strengths, weaknesses and whimsical stats\n\nThe article-inspired layer on top of the raw splits. Constants at the\ntop tune the callouts: `MIN_GROUP_GAMES` is the minimum bucket size\nbefore it can be named a strength/weakness, `OPENING_MIN_GAMES` gates\nthe opening callouts, and the `COUNTRY_*` knobs bound the extra API\ncalls for opponent-country enrichment.\n\n`best_row`/`worst_row` pick the extreme buckets; `by_time_of_day` and\n`by_style` (wild vs solid, split at the median `wildness`) are computed\npurely from data already fetched.",
       "metadata": {},
-      "execution_count": 4,
+      "outputs": []
+    },
+    {
+      "id": "cell-44",
+      "cell_type": "code",
+      "source": "# Article-inspired profile: strengths, weaknesses and whimsical stats.\n# Everything below is derived from the public game JSON already fetched —\n# except opponent country, which needs one profile call per frequent opponent.\n\nDAYPARTS = (\"night\", \"morning\", \"afternoon\", \"evening\")\nCLASS_LABELS = {\"bullet\": \"Bullet\", \"blitz\": \"Blitz\",\n                \"rapid\": \"Rapid\", \"daily\": \"Daily\"}\nCLASS_ORDER = [\"bullet\", \"blitz\", \"rapid\", \"daily\"]\nMIN_GROUP_GAMES = 20          # min games before a bucket can be a callout\nOPENING_MIN_GAMES = 20\nCOUNTRY_TOP_OPPONENTS = 200\nCOUNTRY_MIN_GAMES = 3\nCOUNTRY_MIN_SCORE_GAMES = 5",
+      "metadata": {},
+      "execution_count": 21,
+      "outputs": []
+    },
+    {
+      "id": "cell-45",
+      "cell_type": "markdown",
+      "source": "### `wdl_named`\n\nAttach a display `name` to a WDL\nbucket so result tables can label each row (e.g. `Bullet`, `White`).",
+      "metadata": {},
+      "outputs": []
+    },
+    {
+      "id": "cell-46",
+      "cell_type": "code",
+      "source": "def wdl_named(name, s):\n    return {\"name\": name, **s}",
+      "metadata": {},
+      "execution_count": 22,
+      "outputs": []
+    },
+    {
+      "id": "cell-47",
+      "cell_type": "markdown",
+      "source": "### `best_row`\n\nPick the highest-score bucket among\nrows with at least `min_games` games — the \"strength\" callout. Ties\nbreak toward the larger sample.",
+      "metadata": {},
+      "outputs": []
+    },
+    {
+      "id": "cell-48",
+      "cell_type": "code",
+      "source": "def best_row(rows, min_games=MIN_GROUP_GAMES):\n    rows = [r for r in rows if r[\"games\"] >= min_games]\n    return max(rows, key=lambda r: (r[\"score\"], r[\"games\"]), default=None)",
+      "metadata": {},
+      "execution_count": 23,
+      "outputs": []
+    },
+    {
+      "id": "cell-49",
+      "cell_type": "markdown",
+      "source": "### `worst_row`\n\nPick the lowest-score bucket among\nrows with at least `min_games` games — the \"weakness\" callout.",
+      "metadata": {},
+      "outputs": []
+    },
+    {
+      "id": "cell-50",
+      "cell_type": "code",
+      "source": "def worst_row(rows, min_games=MIN_GROUP_GAMES):\n    rows = [r for r in rows if r[\"games\"] >= min_games]\n    return min(rows, key=lambda r: (r[\"score\"], -r[\"games\"]), default=None)",
+      "metadata": {},
+      "execution_count": 24,
+      "outputs": []
+    },
+    {
+      "id": "cell-51",
+      "cell_type": "markdown",
+      "source": "## Time-of-day and style splits\n\nUsing the helpers above: `by_time_of_day` buckets games by UTC daypart,\nand `by_style` splits at the median `wildness` into wild vs solid\nhalves.",
+      "metadata": {},
+      "outputs": []
+    },
+    {
+      "id": "cell-52",
+      "cell_type": "code",
+      "source": "by_time_of_day = {\n    p: wdl([g for g in games if daypart(g[\"hour_utc\"]) == p])\n    for p in DAYPARTS\n}\n\nwild_scores = sorted(g[\"wildness\"] for g in games)\nwild_median = wild_scores[len(wild_scores) // 2] if wild_scores else 0.0\nby_style = {\n    \"wild\": wdl([g for g in games if g[\"wildness\"] > wild_median]),\n    \"solid\": wdl([g for g in games if g[\"wildness\"] <= wild_median]),\n}",
+      "metadata": {},
+      "execution_count": 25,
+      "outputs": []
+    },
+    {
+      "id": "cell-53",
+      "cell_type": "markdown",
+      "source": "## Opponent country enrichment\n\nThe one section needing extra API calls: for the\n`COUNTRY_TOP_OPPONENTS` most frequent opponents (min `COUNTRY_MIN_GAMES`\ngames each), fetch `GET /player/{opp}` for the country URL and\n`GET /country/{code}` for its name, then aggregate the user's record by\nopponent country. `country_coverage` records how many games that\nrepresents, since coverage is partial by design.",
+      "metadata": {},
+      "outputs": []
+    },
+    {
+      "id": "cell-54",
+      "cell_type": "code",
+      "source": "# Opponent country — only for the most frequent opponents, to keep the\n# extra profile calls bounded. Coverage is reported alongside the stats.\nopp_counts = {}\nfor g in games:\n    key = g[\"opponent\"].lower()\n    opp_counts[key] = opp_counts.get(key, 0) + 1\neligible = [(u, c) for u, c in opp_counts.items() if c >= COUNTRY_MIN_GAMES]\ntop_opponents = sorted(eligible, key=lambda kv: (-kv[1], kv[0]))[\n    :COUNTRY_TOP_OPPONENTS]",
+      "metadata": {},
+      "execution_count": 26,
+      "outputs": []
+    },
+    {
+      "id": "cell-55",
+      "cell_type": "markdown",
+      "source": "### `fetch_country_code`\n\nOne `GET /player/{opp}` call\n→ the opponent's uppercase country code, or `None` when the profile\nhas no country set or the call fails.",
+      "metadata": {},
+      "outputs": []
+    },
+    {
+      "id": "cell-56",
+      "cell_type": "code",
+      "source": "def fetch_country_code(username):\n    try:\n        p = get_json(f\"{BASE}/player/{username}\")\n        url = p.get(\"country\") or \"\"\n        code = url.rstrip(\"/\").rsplit(\"/\", 1)[-1].upper()\n        return username.lower(), code or None\n    except Exception:\n        return username.lower(), None",
+      "metadata": {},
+      "execution_count": 27,
+      "outputs": []
+    },
+    {
+      "id": "cell-57",
+      "cell_type": "markdown",
+      "source": "## Fetch country codes\n\nFor each eligible opponent, `fetch_country_code` makes one profile\ncall; the results are collected in parallel into `opp_country`.",
+      "metadata": {},
+      "outputs": []
+    },
+    {
+      "id": "cell-58",
+      "cell_type": "code",
+      "source": "with ThreadPoolExecutor(max_workers=MAX_WORKERS) as ex:\n    opp_country = dict(ex.map(\n        lambda u: fetch_country_code(u), [u for u, _ in top_opponents]))\n\ncodes = sorted({c for c in opp_country.values() if c})",
+      "metadata": {},
+      "execution_count": 28,
+      "outputs": []
+    },
+    {
+      "id": "cell-59",
+      "cell_type": "markdown",
+      "source": "### `fetch_country_name`\n\nOne `GET /country/{code}`\ncall → the country's display name, falling back to the raw code.",
+      "metadata": {},
+      "outputs": []
+    },
+    {
+      "id": "cell-60",
+      "cell_type": "code",
+      "source": "def fetch_country_name(code):\n    try:\n        return code, get_json(f\"{BASE}/country/{code}\").get(\"name\") or code\n    except Exception:\n        return code, code",
+      "metadata": {},
+      "execution_count": 29,
+      "outputs": []
+    },
+    {
+      "id": "cell-61",
+      "cell_type": "markdown",
+      "source": "## Aggregate by opponent country\n\nGames are folded into per-country W/D/L buckets (skipping opponents\nwith no country data), then `country_coverage` records how many games\nthe enrichment actually represents.",
+      "metadata": {},
+      "outputs": []
+    },
+    {
+      "id": "cell-62",
+      "cell_type": "code",
+      "source": "with ThreadPoolExecutor(max_workers=MAX_WORKERS) as ex:\n    country_names = dict(ex.map(fetch_country_name, codes))\n\nby_country_map = {}\nfor g in games:\n    code = opp_country.get(g[\"opponent\"].lower())\n    if not code:\n        continue\n    e = by_country_map.setdefault(code, {\n        \"country\": country_names.get(code, code), \"code\": code,\n        \"games\": 0, \"wins\": 0, \"draws\": 0, \"losses\": 0,\n    })\n    e[\"games\"] += 1\n    e[{\"win\": \"wins\", \"draw\": \"draws\", \"loss\": \"losses\"}[g[\"outcome\"]]] += 1\nby_country = sorted(\n    ({\"country\": e[\"country\"], \"code\": e[\"code\"], \"games\": e[\"games\"],\n      \"wins\": e[\"wins\"], \"draws\": e[\"draws\"], \"losses\": e[\"losses\"],\n      \"score\": round((e[\"wins\"] + 0.5 * e[\"draws\"]) / e[\"games\"], 4)}\n     for e in by_country_map.values()),\n    key=lambda x: (-x[\"games\"], x[\"country\"]),\n)\ncountry_coverage = {\n    \"opponents\": sum(1 for c in opp_country.values() if c),\n    \"games\": sum(e[\"games\"] for e in by_country),\n}",
+      "metadata": {},
+      "execution_count": 30,
+      "outputs": []
+    },
+    {
+      "id": "cell-63",
+      "cell_type": "markdown",
+      "source": "## Callouts and profile\n\nNamed rows are built for every dimension, then `insights_profile`\nselects the single best/worst bucket per dimension for the strengths and\nweaknesses callouts, plus the whimsical extras (best/worst/most-active\ntime of day, wild-vs-solid split, best/worst country, most-played\nopening, streaks). Both payloads are updated and rewritten, and the\nstrengths/weaknesses are printed for a quick look.",
+      "metadata": {},
+      "outputs": []
+    },
+    {
+      "id": "cell-64",
+      "cell_type": "code",
+      "source": "class_rows = [wdl_named(CLASS_LABELS.get(c, c), by_class[c])\n              for c in CLASS_ORDER if by_class[c][\"games\"]]\ncolor_rows = [wdl_named(c.capitalize(), by_color[c])\n              for c in (\"white\", \"black\") if by_color[c][\"games\"]]\ndaypart_rows = [wdl_named(p.capitalize(), by_time_of_day[p])\n                for p in DAYPARTS if by_time_of_day[p][\"games\"]]\nstyle_rows = [wdl_named(\"Wild games\" if k == \"wild\" else \"Solid games\", v)\n              for k, v in by_style.items()]\ncountry_rows = [{\"name\": e[\"country\"], \"code\": e[\"code\"],\n                 \"games\": e[\"games\"], \"wins\": e[\"wins\"],\n                 \"draws\": e[\"draws\"], \"losses\": e[\"losses\"],\n                 \"score\": e[\"score\"]} for e in by_country]\n\ninsights_profile = {\n    \"strengths\": {\n        \"time_control\": best_row(class_rows),\n        \"colour\": best_row(color_rows),\n        \"opening\": best_row(by_opening, OPENING_MIN_GAMES),\n        \"time_of_day_utc\": best_row(daypart_rows),\n        \"style\": best_row(style_rows),\n        \"country\": best_row(country_rows, COUNTRY_MIN_SCORE_GAMES),\n    },\n    \"weaknesses\": {\n        \"time_control\": worst_row(class_rows),\n        \"colour\": worst_row(color_rows),\n        \"opening\": worst_row(by_opening, OPENING_MIN_GAMES),\n        \"time_of_day_utc\": worst_row(daypart_rows),\n        \"style\": worst_row(style_rows),\n        \"country\": worst_row(country_rows, COUNTRY_MIN_SCORE_GAMES),\n    },\n    \"whimsical\": {\n        \"best_time_of_day\": best_row(daypart_rows),\n        \"worst_time_of_day\": worst_row(daypart_rows),\n        \"most_active_time_of_day\": max(\n            daypart_rows, key=lambda r: r[\"games\"], default=None),\n        \"wild_vs_solid\": by_style,\n        \"wildness_median\": wild_median,\n        \"best_country\": best_row(country_rows, COUNTRY_MIN_SCORE_GAMES),\n        \"worst_country\": worst_row(country_rows, COUNTRY_MIN_SCORE_GAMES),\n        \"most_played_opening\": by_opening[0] if by_opening else None,\n        \"streaks\": streaks,\n    },\n}\n\ninsights.update({\n    \"by_time_of_day\": by_time_of_day,\n    \"by_style\": by_style,\n    \"by_country\": by_country,\n    \"country_coverage\": country_coverage,\n    \"insights_profile\": insights_profile,\n})\nsummary.update({\n    \"by_time_of_day\": by_time_of_day,\n    \"by_style\": by_style,\n    \"by_country\": by_country[:20],\n    \"country_coverage\": country_coverage,\n    \"insights_profile\": insights_profile,\n})\n(DATA_DIR / f\"{canonical.lower()}_insights.json\").write_text(\n    json.dumps(insights, indent=2) + \"\\n\")\n(DATA_DIR / f\"{slug}_insights_summary.json\").write_text(\n    json.dumps(summary, indent=2) + \"\\n\")\n\nprint(\"Strengths:\", json.dumps(insights_profile[\"strengths\"], indent=2))\nprint(\"Weaknesses:\", json.dumps(insights_profile[\"weaknesses\"], indent=2))\ncountry_coverage",
+      "metadata": {},
+      "execution_count": 31,
       "outputs": [
         {
           "type": "text",
-          "text": "Strengths: {\n  \"time_control\": {\n    \"name\": \"Bullet\",\n    \"games\": 33320,\n    \"wins\": 30927,\n    \"draws\": 2358,\n    \"losses\": 35,\n    \"score\": 0.9636\n  },\n  \"colour\": {\n    \"name\": \"Black\",\n    \"games\": 20436,\n    \"wins\": 18929,\n    \"draws\": 1467,\n    \"losses\": 40,\n    \"score\": 0.9622\n  },\n  \"opening\": {\n    \"name\": \"Philidor Defense 3.bc4\",\n    \"games\": 79,\n    \"wins\": 79,\n    \"draws\": 0,\n    \"losses\": 0,\n    \"score\": 1.0\n  },\n  \"time_of_day_utc\": {\n    \"name\": \"Morning\",\n    \"games\": 18326,\n    \"wins\": 16934,\n    \"draws\": 1355,\n    \"losses\": 37,\n    \"score\": 0.961\n  },\n  \"style\": {\n    \"name\": \"Wild games\",\n    \"games\": 20432,\n    \"wins\": 18833,\n    \"draws\": 1583,\n    \"losses\": 16,\n    \"score\": 0.9605\n  },\n  \"country\": {\n    \"name\": \"South Africa\",\n    \"code\": \"ZA\",\n    \"games\": 39,\n    \"wins\": 39,\n    \"draws\": 0,\n    \"losses\": 0,\n    \"score\": 1.0\n  }\n}\nWeaknesses: {\n  \"time_control\": {\n    \"name\": \"Rapid\",\n    \"games\": 825,\n    \"wins\": 722,\n    \"draws\": 95,\n    \"losses\": 8,\n    \"score\": 0.9327\n  },\n  \"colour\": {\n    \"name\": \"White\",\n    \"games\": 20431,\n    \"wins\": 18736,\n    \"draws\": 1654,\n    \"losses\": 41,\n    \"score\": 0.9575\n  },\n  \"opening\": {\n    \"name\": \"Kings Indian Attack Yugoslav Variation...5.b3 E6 6.bb2 Be7 7.d3\",\n    \"games\": 20,\n    \"wins\": 13,\n    \"draws\": 7,\n    \"losses\": 0,\n    \"score\": 0.825\n  },\n  \"time_of_day_utc\": {\n    \"name\": \"Evening\",\n    \"games\": 1582,\n    \"wins\": 1420,\n    \"draws\": 162,\n    \"losses\": 0,\n    \"score\": 0.9488\n  },\n  \"style\": {\n    \"name\": \"Solid games\",\n    \"games\": 20435,\n    \"wins\": 18832,\n    \"draws\": 1538,\n    \"losses\": 65,\n    \"score\": 0.9592\n  },\n  \"country\": {\n    \"name\": \"Nigeria\",\n    \"code\": \"NG\",\n    \"games\": 21,\n    \"wins\": 16,\n    \"draws\": 5,\n    \"losses\": 0,\n    \"score\": 0.881\n  }\n}\n"
+          "text": "Strengths: {\n  \"time_control\": {\n    \"name\": \"Bullet\",\n    \"games\": 33320,\n    \"wins\": 30927,\n    \"draws\": 2358,\n    \"losses\": 35,\n    \"score\": 0.9636\n  },\n  \"colour\": {\n    \"name\": \"Black\",\n    \"games\": 20436,\n    \"wins\": 18929,\n    \"draws\": 1467,\n    \"losses\": 40,\n    \"score\": 0.9622\n  },\n  \"opening\": {\n    \"name\": \"Philidor Defense 3.bc4\",\n    \"games\": 79,\n    \"wins\": 79,\n    \"draws\": 0,\n    \"losses\": 0,\n    \"score\": 1.0\n  },\n  \"time_of_day_utc\": {\n    \"name\": \"Morning\",\n    \"games\": 18326,\n    \"wins\": 16934,\n    \"draws\": 1355,\n    \"losses\": 37,\n    \"score\": 0.961\n  },\n  \"style\": {\n    \"name\": \"Wild games\",\n    \"games\": 20432,\n    \"wins\": 18833,\n    \"draws\": 1583,\n    \"losses\": 16,\n    \"score\": 0.9605\n  },\n  \"country\": {\n    \"name\": \"ZA\",\n    \"code\": \"ZA\",\n    \"games\": 39,\n    \"wins\": 39,\n    \"draws\": 0,\n    \"losses\": 0,\n    \"score\": 1.0\n  }\n}\nWeaknesses: {\n  \"time_control\": {\n    \"name\": \"Rapid\",\n    \"games\": 825,\n    \"wins\": 722,\n    \"draws\": 95,\n    \"losses\": 8,\n    \"score\": 0.9327\n  },\n  \"colour\": {\n    \"name\": \"White\",\n    \"games\": 20431,\n    \"wins\": 18736,\n    \"draws\": 1654,\n    \"losses\": 41,\n    \"score\": 0.9575\n  },\n  \"opening\": {\n    \"name\": \"Kings Indian Attack Yugoslav Variation...5.b3 E6 6.bb2 Be7 7.d3\",\n    \"games\": 20,\n    \"wins\": 13,\n    \"draws\": 7,\n    \"losses\": 0,\n    \"score\": 0.825\n  },\n  \"time_of_day_utc\": {\n    \"name\": \"Evening\",\n    \"games\": 1582,\n    \"wins\": 1420,\n    \"draws\": 162,\n    \"losses\": 0,\n    \"score\": 0.9488\n  },\n  \"style\": {\n    \"name\": \"Solid games\",\n    \"games\": 20435,\n    \"wins\": 18832,\n    \"draws\": 1538,\n    \"losses\": 65,\n    \"score\": 0.9592\n  },\n  \"country\": {\n    \"name\": \"Nigeria\",\n    \"code\": \"NG\",\n    \"games\": 21,\n    \"wins\": 16,\n    \"draws\": 5,\n    \"losses\": 0,\n    \"score\": 0.881\n  }\n}\n"
         },
         {
           "type": "text",
@@ -64,7 +509,7 @@
       ]
     },
     {
-      "id": "cell-6",
+      "id": "cell-65",
       "cell_type": "markdown",
       "source": "## How it works\n\n- `GET /player/{user}` supplies the profile; `GET /player/{user}/stats`\n  supplies the current rating per time control.\n- `GET /player/{user}/games/archives` lists monthly archives; fetching an\n  archive URL directly returns every game as JSON with per-side `result`,\n  `rating` snapshots, `time_class`, `time_control`, an `eco` openings URL,\n  an `end_time` epoch, a `pgn` movetext, and — for a minority of games — an\n  `accuracies` object.\n- W/D/L comes from the player's `result` field on their side of the game;\n  opening names are recovered from the ECO URL slug.\n- Time-of-day buckets use the game's UTC `end_time`. `wildness` is a\n  capture/check density proxy parsed from the PGN movetext — not Chess.com's\n  official sharp-vs-solid classification.\n- Opponent country is enriched only for the `COUNTRY_TOP_OPPONENTS` most\n  frequent opponents via `GET /player/{opponent}` + `GET /country/{code}`;\n  `country_coverage` records how many games that represents.\n- Two payloads are written: the full `*_insights.json` and a slim\n  `*_insights_summary.json` (aggregates + monthly rating history + the\n  insights profile) that feeds the interactive `/apps/insights/` page.\n\nThe same insights power the static pages on this site where they overlap —\nsee [/versus-masters/](/apps/versus-masters/) for the titled-opponent breakdown\nand [/rivalries/](/apps/rivalries/) for the opponent-frequency view.",
       "metadata": {},

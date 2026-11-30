@@ -4,12 +4,12 @@
     "name": "Hieu Doan",
     "country": "https://api.chess.com/pub/country/VN",
     "joined": 1634110916,
-    "last_online": 1795950149,
+    "last_online": 1796032124,
     "status": "basic",
     "url": "https://www.chess.com/member/RedEyesDarknessMetalDrago",
     "avatar": "https://images.chesscomfiles.com/uploads/v1/user/157862729.a9e5db29.200x200o.8b1ec1213e25.jpg"
   },
-  "generated_at": "2026-11-29T11:29:41+00:00",
+  "generated_at": "2026-11-30T10:21:34+00:00",
   "totals": {
     "games": 184,
     "wins": 93,
@@ -56,10 +56,7 @@
       "score": 0.0,
       "title": "GM",
       "players": 2,
-      "usernames": [
-        "homayoontofighi",
-        "vica56"
-      ],
+      "usernames": ["homayoontofighi", "vica56"],
       "by_speed": {
         "bullet": {
           "games": 0,
@@ -99,11 +96,7 @@
       "score": 0.75,
       "title": "IM",
       "players": 3,
-      "usernames": [
-        "dragonb70",
-        "roman_2112",
-        "vlad_akselrod"
-      ],
+      "usernames": ["dragonb70", "roman_2112", "vlad_akselrod"],
       "by_speed": {
         "bullet": {
           "games": 3,
@@ -404,12 +397,7 @@
       "score": 0.8,
       "title": "WIM",
       "players": 4,
-      "usernames": [
-        "koalazy_n",
-        "neri_gaite",
-        "regolita",
-        "sonnyzc"
-      ],
+      "usernames": ["koalazy_n", "neri_gaite", "regolita", "sonnyzc"],
       "by_speed": {
         "bullet": {
           "games": 4,
@@ -550,9 +538,7 @@
       "score": 0.0,
       "title": "WNM",
       "players": 1,
-      "usernames": [
-        "jehubner"
-      ],
+      "usernames": ["jehubner"],
       "by_speed": {
         "bullet": {
           "games": 0,

@@ -33,7 +33,7 @@ export const APPS: App[] = [
     slug: 'insights',
     title: 'chess.con Insights',
     description:
-      'A Chess.com player’s Insights dashboard rebuilt from the public API — accuracy, openings, time controls, colour splits, rating history, form and streaks.',
+      'A Chess.com player’s Insights dashboard rebuilt from the public API — strengths, weaknesses, whimsical stats, accuracy, openings, time-of-day, style and country splits, rating history, form and streaks.',
     tags: ['chess', 'stats'],
     Component: InsightsApp,
   },

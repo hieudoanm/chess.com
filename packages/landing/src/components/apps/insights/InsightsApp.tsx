@@ -9,6 +9,7 @@ import type { Column } from '@/components/apps/shared/table';
 import type {
   FormRow,
   InsightsData,
+  InsightsProfileDimensions,
   InsightGame,
   OpeningStats,
   WdlStats,
@@ -26,6 +27,31 @@ const CLASS_LABELS: Record<string, string> = {
   blitz: 'Blitz',
   rapid: 'Rapid',
   daily: 'Daily',
+};
+
+const DAYPART_ORDER = ['night', 'morning', 'afternoon', 'evening'];
+const DAYPART_LABELS: Record<string, string> = {
+  night: 'Night',
+  morning: 'Morning',
+  afternoon: 'Afternoon',
+  evening: 'Evening',
+};
+
+const DIMENSION_KEYS = [
+  'time_control',
+  'colour',
+  'opening',
+  'time_of_day_utc',
+  'style',
+  'country',
+] as const;
+const DIMENSION_LABELS: Record<(typeof DIMENSION_KEYS)[number], string> = {
+  time_control: 'Time control',
+  colour: 'Colour',
+  opening: 'Opening',
+  time_of_day_utc: 'Time of day (UTC)',
+  style: 'Style',
+  country: 'Opponent country',
 };
 
 const outcomeClass = (o: string): string =>
@@ -105,6 +131,26 @@ const colorRows: NamedWdl[] = ['white', 'black']
     name: c[0].toUpperCase() + c.slice(1),
     ...stats.by_color[c],
   }));
+const daypartRows: NamedWdl[] = DAYPART_ORDER.filter(
+  (p) => stats.by_time_of_day[p]?.games > 0
+).map((p) => ({
+  name: DAYPART_LABELS[p] ?? p,
+  ...stats.by_time_of_day[p],
+}));
+const styleRows: NamedWdl[] = (['wild', 'solid'] as const)
+  .filter((k) => stats.by_style[k]?.games > 0)
+  .map((k) => ({
+    name: k === 'wild' ? 'Wild games' : 'Solid games',
+    ...stats.by_style[k],
+  }));
+const countryRows: NamedWdl[] = stats.by_country.map((c) => ({
+  name: c.country,
+  games: c.games,
+  wins: c.wins,
+  draws: c.draws,
+  losses: c.losses,
+  score: c.score,
+}));
 
 const openingColumns: Column<OpeningStats>[] = [
   {
@@ -284,6 +330,85 @@ const Sparkline: FC<{ points: { month: string; rating: number }[] }> = ({
   );
 };
 
+const ProfileCard: FC<{ title: string; dims: InsightsProfileDimensions }> = ({
+  title,
+  dims,
+}) => (
+  <Card title={title}>
+    <dl className="space-y-2.5">
+      {DIMENSION_KEYS.map((key) => {
+        const pick = dims[key];
+        return (
+          <div key={key} className="flex items-baseline justify-between gap-4">
+            <dt className="text-base-content/60 shrink-0 text-xs">
+              {DIMENSION_LABELS[key]}
+            </dt>
+            <dd className="text-right text-sm">
+              <span className="font-semibold">{pick?.name ?? '—'}</span>
+              {pick != null && (
+                <span className="text-base-content/60 ml-2 text-xs">
+                  {(pick.score * 100).toFixed(1)}% · {pick.games} games
+                </span>
+              )}
+            </dd>
+          </div>
+        );
+      })}
+    </dl>
+  </Card>
+);
+
+const WhimsicalCard: FC = () => {
+  const w = stats.insights_profile.whimsical;
+  const picks = [
+    ['Best time of day (UTC)', w.best_time_of_day],
+    ['Worst time of day (UTC)', w.worst_time_of_day],
+    ['Most active', w.most_active_time_of_day],
+    ['Best country', w.best_country],
+    ['Worst country', w.worst_country],
+    ['Most played opening', w.most_played_opening],
+  ] as const;
+  return (
+    <Card title="Whimsical stats" className="lg:col-span-2">
+      <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
+        {picks.map(([label, pick]) => (
+          <div key={label} className="border-base-300 rounded-xl border p-4">
+            <div className="text-base-content/60 text-xs font-semibold tracking-wider uppercase">
+              {label}
+            </div>
+            <div className="mt-1 text-lg leading-snug font-bold">
+              {pick?.name ?? '—'}
+            </div>
+            {pick != null && (
+              <div className="text-base-content/60 mt-1.5 text-xs">
+                {(pick.score * 100).toFixed(1)}% · {pick.games} games
+              </div>
+            )}
+          </div>
+        ))}
+        <div className="border-base-300 rounded-xl border p-4">
+          <div className="text-base-content/60 text-xs font-semibold tracking-wider uppercase">
+            Wild vs solid
+          </div>
+          <div className="mt-1 text-lg font-bold">
+            {(w.wild_vs_solid.wild.score * 100).toFixed(1)}% /{' '}
+            {(w.wild_vs_solid.solid.score * 100).toFixed(1)}%
+          </div>
+          <div className="text-base-content/60 mt-1.5 text-xs">
+            wild / solid · wildness median {w.wildness_median}
+          </div>
+        </div>
+      </div>
+      <p className="text-base-content/60 mt-3 text-xs">
+        Country stats cover {stats.country_coverage.opponents} opponents across{' '}
+        {stats.country_coverage.games} games — frequent opponents only. Wildness
+        is a capture/check density proxy from the PGN, not Chess.com&apos;s
+        official classification.
+      </p>
+    </Card>
+  );
+};
+
 const InsightsApp: FC = () => {
   const ratingEntries = Object.entries(stats.ratings).sort(
     ([a], [b]) => CLASS_ORDER.indexOf(a) - CLASS_ORDER.indexOf(b)
@@ -326,6 +451,18 @@ const InsightsApp: FC = () => {
           ))}
         </div>
 
+        <div className="mb-6 grid grid-cols-1 gap-6 lg:grid-cols-2">
+          <ProfileCard
+            title="Strengths"
+            dims={stats.insights_profile.strengths}
+          />
+          <ProfileCard
+            title="Weaknesses"
+            dims={stats.insights_profile.weaknesses}
+          />
+          <WhimsicalCard />
+        </div>
+
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
           <Card title="By time control">
             <SortableTable
@@ -341,6 +478,20 @@ const InsightsApp: FC = () => {
               initialSort={{ key: 'games', dir: -1 }}
             />
           </Card>
+          <Card title="By time of day (UTC)">
+            <SortableTable
+              columns={wdlColumns}
+              rows={daypartRows}
+              initialSort={{ key: 'games', dir: -1 }}
+            />
+          </Card>
+          <Card title="By style">
+            <SortableTable
+              columns={wdlColumns}
+              rows={styleRows}
+              initialSort={{ key: 'games', dir: -1 }}
+            />
+          </Card>
           <Card title="Top openings" className="lg:col-span-2">
             <SortableTable
               columns={openingColumns}
@@ -348,6 +499,17 @@ const InsightsApp: FC = () => {
               initialSort={{ key: 'games', dir: -1 }}
               rowKey={(o) => o.name}
             />
+          </Card>
+          <Card title="By country" className="lg:col-span-2">
+            <SortableTable
+              columns={wdlColumns}
+              rows={countryRows}
+              initialSort={{ key: 'games', dir: -1 }}
+            />
+            <p className="text-base-content/60 mt-3 text-xs">
+              Covers {stats.country_coverage.opponents} frequent opponents
+              across {stats.country_coverage.games} games.
+            </p>
           </Card>
           <Card title="Accuracy" className="lg:col-span-2">
             <div className="mb-4 grid grid-cols-2 gap-4 sm:grid-cols-4">

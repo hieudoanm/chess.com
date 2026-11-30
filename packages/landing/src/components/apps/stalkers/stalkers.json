@@ -5,7 +5,7 @@
     "username": "redeyesdarknessmetaldrago",
     "country": "https://api.chess.com/pub/country/VN",
     "joined": 1634110916,
-    "last_online": 1796028097,
+    "last_online": 1796032124,
     "status": "basic",
     "url": "https://www.chess.com/member/RedEyesDarknessMetalDrago",
     "avatar": "https://images.chesscomfiles.com/uploads/v1/user/157862729.a9e5db29.200x200o.8b1ec1213e25.jpg"
@@ -13,15 +13,15 @@
   "ratings": {
     "daily": 1273,
     "rapid": 2006,
-    "bullet": 2109,
+    "bullet": 2101,
     "blitz": 2046
   },
-  "generated_at": "2026-11-30T08:58:39+00:00",
+  "generated_at": "2026-11-30T10:19:37+00:00",
   "totals": {
-    "games": 40866,
+    "games": 40867,
     "wins": 19897,
     "draws": 3121,
-    "losses": 17848,
+    "losses": 17849,
     "score": 0.5251
   },
   "predictability": {
@@ -478,11 +478,11 @@
   },
   "by_class": {
     "bullet": {
-      "games": 33319,
+      "games": 33320,
       "wins": 16229,
       "draws": 2358,
-      "losses": 14732,
-      "score": 0.5225
+      "losses": 14733,
+      "score": 0.5224
     },
     "blitz": {
       "games": 6652,
@@ -515,21 +515,21 @@
   },
   "loss_methods": {
     "resigned": 9477,
-    "timeout": 4692,
+    "timeout": 4693,
     "checkmated": 3598,
     "abandoned": 71,
     "other": 10
   },
   "psychology": {
     "after_loss": {
-      "games": 17847,
+      "games": 17848,
       "score": 0.4852,
       "wins": 8660,
       "draws": 1245,
-      "losses": 7942
+      "losses": 7943
     },
     "after_2plus_losses": {
-      "games": 7942,
+      "games": 7943,
       "score": 0.0
     },
     "best_win_streak": 16,
@@ -628,11 +628,11 @@
     },
     {
       "band": "2100-2200",
-      "games": 5527,
+      "games": 5528,
       "wins": 2131,
       "draws": 448,
-      "losses": 2948,
-      "score": 0.4261
+      "losses": 2949,
+      "score": 0.426
     },
     {
       "band": "2200+",
@@ -644,10 +644,10 @@
     }
   ],
   "upset_record": {
-    "games": 16260,
+    "games": 16261,
     "wins": 4570,
     "draws": 1263,
-    "losses": 10427,
+    "losses": 10428,
     "score": 0.3199,
     "avg_rating_gap": 43
   },
@@ -661,5 +661,5 @@
     },
     "sloppy": 291
   },
-  "games_count": 40866
+  "games_count": 40867
 }

@@ -6,8 +6,8 @@
     "avatar": "https://images.chesscomfiles.com/uploads/v1/user/157862729.a9e5db29.200x200o.8b1ec1213e25.jpg",
     "url": "https://www.chess.com/member/RedEyesDarknessMetalDrago"
   },
-  "generated_at": "2026-11-29T11:29:32+00:00",
-  "opponents": 24667,
+  "generated_at": "2026-11-30T10:19:46+00:00",
+  "opponents": 24696,
   "min_games": 5,
   "most_played": {
     "opponent": "wannabeeplayer",
@@ -167,6 +167,19 @@
       "name": ""
     },
     {
+      "opponent": "dagrakak10",
+      "games": 27,
+      "wins": 16,
+      "draws": 2,
+      "losses": 9,
+      "first_date": "2026-04-23",
+      "last_date": "2026-11-29",
+      "score": 0.6296,
+      "title": "",
+      "avatar": "",
+      "name": ""
+    },
+    {
       "opponent": "Glavatronic",
       "games": 27,
       "wins": 16,
@@ -201,19 +214,6 @@
       "first_date": "2023-12-14",
       "last_date": "2023-12-14",
       "score": 0.4231,
-      "title": "",
-      "avatar": "",
-      "name": ""
-    },
-    {
-      "opponent": "dagrakak10",
-      "games": 26,
-      "wins": 16,
-      "draws": 2,
-      "losses": 8,
-      "first_date": "2026-04-23",
-      "last_date": "2026-11-15",
-      "score": 0.6538,
       "title": "",
       "avatar": "",
       "name": ""
@@ -2217,10 +2217,7 @@
       "losses": 1,
       "first_date": "2022-06-06",
       "last_date": "2023-06-29",
-      "score": 0.8,
-      "title": "",
-      "avatar": "https://images.chesscomfiles.com/uploads/v1/user/67937586.75079c9c.200x200o.a4e28d037ba0.png",
-      "name": "Anthony"
+      "score": 0.8
     },
     {
       "opponent": "apsunil",
@@ -2282,10 +2279,7 @@
       "losses": 1,
       "first_date": "2025-08-22",
       "last_date": "2026-05-04",
-      "score": 0.8,
-      "title": "NM",
-      "avatar": "https://images.chesscomfiles.com/uploads/v1/user/16019576.5bd88791.200x200o.f6b2ebbc6dc1.png",
-      "name": "Ric Portugalera"
+      "score": 0.8
     },
     {
       "opponent": "covergaard",
@@ -2295,10 +2289,7 @@
       "losses": 1,
       "first_date": "2025-09-25",
       "last_date": "2026-08-24",
-      "score": 0.8,
-      "title": "",
-      "avatar": "",
-      "name": "Christian Monrad"
+      "score": 0.8
     },
     {
       "opponent": "Dayan324",
@@ -2308,10 +2299,7 @@
       "losses": 1,
       "first_date": "2025-02-20",
       "last_date": "2025-02-20",
-      "score": 0.8,
-      "title": "",
-      "avatar": "https://images.chesscomfiles.com/uploads/v1/user/20736878.9f9b1e3a.200x200o.2b0211827644.jpeg",
-      "name": "Diego Ni\u00f1o"
+      "score": 0.8
     },
     {
       "opponent": "Desiraju",
@@ -2321,10 +2309,7 @@
       "losses": 1,
       "first_date": "2022-04-13",
       "last_date": "2022-08-09",
-      "score": 0.8,
-      "title": "",
-      "avatar": "",
-      "name": "Kamaraju DVN"
+      "score": 0.8
     },
     {
       "opponent": "flutter180",
@@ -2334,10 +2319,7 @@
       "losses": 1,
       "first_date": "2022-06-09",
       "last_date": "2022-10-04",
-      "score": 0.8,
-      "title": "",
-      "avatar": "https://images.chesscomfiles.com/uploads/v1/user/63745226.7876354e.200x200o.821d9bf665e1.jpeg",
-      "name": ""
+      "score": 0.8
     },
     {
       "opponent": "FuKaraMurat",
@@ -2347,10 +2329,7 @@
       "losses": 1,
       "first_date": "2021-12-17",
       "last_date": "2022-09-03",
-      "score": 0.8,
-      "title": "",
-      "avatar": "",
-      "name": "Servet Aydemir"
+      "score": 0.8
     },
     {
       "opponent": "HB_UKR",
@@ -2360,10 +2339,7 @@
       "losses": 1,
       "first_date": "2023-12-25",
       "last_date": "2026-10-10",
-      "score": 0.8,
-      "title": "",
-      "avatar": "https://images.chesscomfiles.com/uploads/v1/user/8319078.981228a7.200x200o.799099cb45a2.jpeg",
-      "name": "H B"
+      "score": 0.8
     },
     {
       "opponent": "ironchip",
@@ -2373,10 +2349,7 @@
       "losses": 1,
       "first_date": "2025-10-19",
       "last_date": "2026-10-11",
-      "score": 0.8,
-      "title": "",
-      "avatar": "",
-      "name": ""
+      "score": 0.8
     },
     {
       "opponent": "jakeemas",
@@ -2386,10 +2359,7 @@
       "losses": 1,
       "first_date": "2025-09-20",
       "last_date": "2026-11-28",
-      "score": 0.8,
-      "title": "",
-      "avatar": "https://images.chesscomfiles.com/uploads/v1/user/6795819.15ad7bd9.200x200o.558c0fd12352.jpeg",
-      "name": "jake longworth"
+      "score": 0.8
     },
     {
       "opponent": "JeremiahJ1234567",
@@ -2399,10 +2369,7 @@
       "losses": 1,
       "first_date": "2026-06-18",
       "last_date": "2026-09-13",
-      "score": 0.8,
-      "title": "",
-      "avatar": "https://images.chesscomfiles.com/uploads/v1/user/162325401.2341f582.200x200o.3d4a29dbe31d.jpg",
-      "name": "Jeremiah 07"
+      "score": 0.8
     },
     {
       "opponent": "JosepthRomer25",
@@ -2412,10 +2379,7 @@
       "losses": 1,
       "first_date": "2023-01-06",
       "last_date": "2023-01-10",
-      "score": 0.8,
-      "title": "",
-      "avatar": "https://images.chesscomfiles.com/uploads/v1/user/209868163.fc96e3bd.200x200o.6283c707739d.jpg",
-      "name": ""
+      "score": 0.8
     },
     {
       "opponent": "kudasakti",
@@ -2425,10 +2389,7 @@
       "losses": 1,
       "first_date": "2022-01-14",
       "last_date": "2022-12-21",
-      "score": 0.8,
-      "title": "",
-      "avatar": "",
-      "name": "sabardi caniago"
+      "score": 0.8
     },
     {
       "opponent": "LatinoPeruano",
@@ -2438,10 +2399,7 @@
       "losses": 1,
       "first_date": "2026-05-04",
       "last_date": "2026-11-21",
-      "score": 0.8,
-      "title": "",
-      "avatar": "https://images.chesscomfiles.com/uploads/v1/user/383140171.4c4f3a61.200x200o.b6d9bbfbd705.jpg",
-      "name": ""
+      "score": 0.8
     },
     {
       "opponent": "LevLevLevLev",
@@ -2451,10 +2409,7 @@
       "losses": 1,
       "first_date": "2025-06-10",
       "last_date": "2026-10-10",
-      "score": 0.8,
-      "title": "",
-      "avatar": "",
-      "name": "Lev Feygelson"
+      "score": 0.8
     },
     {
       "opponent": "Licha990",
@@ -2464,10 +2419,7 @@
       "losses": 1,
       "first_date": "2022-04-19",
       "last_date": "2023-04-19",
-      "score": 0.8,
-      "title": "",
-      "avatar": "https://images.chesscomfiles.com/uploads/v1/user/52922658.be49759d.200x200o.3124cc265247.jpeg",
-      "name": "Lisandro Galliano"
+      "score": 0.8
     },
     {
       "opponent": "LightLegacy",
@@ -2477,10 +2429,7 @@
       "losses": 1,
       "first_date": "2026-06-18",
       "last_date": "2026-08-04",
-      "score": 0.8,
-      "title": "",
-      "avatar": "",
-      "name": ""
+      "score": 0.8
     },
     {
       "opponent": "Luis12131415",
@@ -2490,10 +2439,7 @@
       "losses": 1,
       "first_date": "2022-08-31",
       "last_date": "2022-09-06",
-      "score": 0.8,
-      "title": "",
-      "avatar": "",
-      "name": ""
+      "score": 0.8
     },
     {
       "opponent": "mahendra1",
@@ -2503,10 +2449,7 @@
       "losses": 1,
       "first_date": "2025-12-26",
       "last_date": "2026-04-18",
-      "score": 0.8,
-      "title": "",
-      "avatar": "",
-      "name": "mahendra manian"
+      "score": 0.8
     },
     {
       "opponent": "manoschania",
@@ -2516,10 +2459,7 @@
       "losses": 1,
       "first_date": "2021-12-07",
       "last_date": "2022-12-24",
-      "score": 0.8,
-      "title": "",
-      "avatar": "https://images.chesscomfiles.com/uploads/v1/user/87129942.38365101.200x200o.7dcff27f0bd4.jpeg",
-      "name": ""
+      "score": 0.8
     },
     {
       "opponent": "mbhambhani",
@@ -2529,10 +2469,7 @@
       "losses": 1,
       "first_date": "2022-06-14",
       "last_date": "2022-09-09",
-      "score": 0.8,
-      "title": "",
-      "avatar": "",
-      "name": "Mayur Bhambhani"
+      "score": 0.8
     },
     {
       "opponent": "Million-Move",
@@ -2542,10 +2479,7 @@
       "losses": 1,
       "first_date": "2025-10-01",
       "last_date": "2026-09-27",
-      "score": 0.8,
-      "title": "",
-      "avatar": "",
-      "name": ""
+      "score": 0.8
     },
     {
       "opponent": "MobileSpam",
@@ -2555,10 +2489,7 @@
       "losses": 1,
       "first_date": "2022-10-03",
       "last_date": "2023-05-20",
-      "score": 0.8,
-      "title": "",
-      "avatar": "https://images.chesscomfiles.com/uploads/v1/user/191569791.2bdfbd46.200x200o.3cf511574a6f.jpeg",
-      "name": ""
+      "score": 0.8
     },
     {
       "opponent": "mtk43",
@@ -2594,10 +2525,7 @@
       "losses": 1,
       "first_date": "2026-06-24",
       "last_date": "2026-08-16",
-      "score": 0.8,
-      "title": "",
-      "avatar": "",
-      "name": ""
+      "score": 0.8
     },
     {
       "opponent": "ology101",
@@ -2620,10 +2548,7 @@
       "losses": 1,
       "first_date": "2021-12-21",
       "last_date": "2021-12-23",
-      "score": 0.8,
-      "title": "",
-      "avatar": "https://images.chesscomfiles.com/uploads/v1/user/164794115.48abd2e8.200x200o.fc3709d3516c.jpeg",
-      "name": "Phung Anh Tu"
+      "score": 0.8
     },
     {
       "opponent": "PolWah",
@@ -2633,10 +2558,7 @@
       "losses": 1,
       "first_date": "2023-08-15",
       "last_date": "2026-11-21",
-      "score": 0.8,
-      "title": "",
-      "avatar": "https://images.chesscomfiles.com/uploads/v1/user/67422326.12aabaa7.200x200o.36bee3832a75.jpg",
-      "name": "Pol Wah Tse"
+      "score": 0.8
     },
     {
       "opponent": "Pruitt_Igoe",
@@ -2646,10 +2568,7 @@
       "losses": 1,
       "first_date": "2025-09-30",
       "last_date": "2026-11-25",
-      "score": 0.8,
-      "title": "",
-      "avatar": "",
-      "name": "Fabio"
+      "score": 0.8
     }
   ],
   "worst": [
@@ -2674,10 +2593,7 @@
       "losses": 8,
       "first_date": "2026-04-18",
       "last_date": "2026-09-14",
-      "score": 0.0,
-      "title": "",
-      "avatar": "https://images.chesscomfiles.com/uploads/v1/user/102090368.f13dbe68.200x200o.f95b957cb658.png",
-      "name": "Dayton Karr"
+      "score": 0.0
     },
     {
       "opponent": "davidammi",
@@ -2687,10 +2603,7 @@
       "losses": 7,
       "first_date": "2024-07-24",
       "last_date": "2026-11-24",
-      "score": 0.0,
-      "title": "",
-      "avatar": "",
-      "name": ""
+      "score": 0.0
     },
     {
       "opponent": "Alex_kot",
@@ -2700,10 +2613,7 @@
       "losses": 6,
       "first_date": "2025-08-23",
       "last_date": "2026-02-24",
-      "score": 0.0,
-      "title": "",
-      "avatar": "",
-      "name": "\u0410\u043b\u0435\u043a\u0441\u0435\u0439 \u0410\u043d\u0438\u043a\u0438\u043d"
+      "score": 0.0
     },
     {
       "opponent": "bekim009",
@@ -2713,10 +2623,7 @@
       "losses": 6,
       "first_date": "2025-04-27",
       "last_date": "2026-11-16",
-      "score": 0.0,
-      "title": "",
-      "avatar": "",
-      "name": ""
+      "score": 0.0
     },
     {
       "opponent": "studenteyasmin",
@@ -2726,10 +2633,7 @@
       "losses": 6,
       "first_date": "2022-04-21",
       "last_date": "2022-12-25",
-      "score": 0.0,
-      "title": "",
-      "avatar": "",
-      "name": "studente yasmin"
+      "score": 0.0
     },
     {
       "opponent": "Amnay86",
@@ -2739,10 +2643,7 @@
       "losses": 5,
       "first_date": "2026-06-03",
       "last_date": "2026-11-14",
-      "score": 0.0,
-      "title": "",
-      "avatar": "https://images.chesscomfiles.com/uploads/v1/user/35632466.51f03e85.200x200o.629a17901502.jpeg",
-      "name": "Younes Nanis"
+      "score": 0.0
     },
     {
       "opponent": "anandpaxon",
@@ -2752,10 +2653,7 @@
       "losses": 5,
       "first_date": "2024-01-22",
       "last_date": "2026-04-06",
-      "score": 0.0,
-      "title": "",
-      "avatar": "",
-      "name": ""
+      "score": 0.0
     },
     {
       "opponent": "denreyyyyy",
@@ -2765,10 +2663,7 @@
       "losses": 5,
       "first_date": "2026-07-06",
       "last_date": "2026-07-15",
-      "score": 0.0,
-      "title": "",
-      "avatar": "https://images.chesscomfiles.com/uploads/v1/user/201062015.10a4f260.200x200o.f96fc9012659.jpg",
-      "name": ""
+      "score": 0.0
     },
     {
       "opponent": "Dexo_Chess",
@@ -2778,10 +2673,7 @@
       "losses": 5,
       "first_date": "2026-03-06",
       "last_date": "2026-06-04",
-      "score": 0.0,
-      "title": "",
-      "avatar": "https://images.chesscomfiles.com/uploads/v1/user/194983779.e79d89e8.200x200o.737af2c7749c.jpg",
-      "name": ""
+      "score": 0.0
     },
     {
       "opponent": "dritjonhoxha",
@@ -2791,10 +2683,7 @@
       "losses": 5,
       "first_date": "2021-11-24",
       "last_date": "2026-11-25",
-      "score": 0.0,
-      "title": "",
-      "avatar": "https://images.chesscomfiles.com/uploads/v1/user/67017226.a3e688fd.200x200o.99f54cc9772b.jpeg",
-      "name": "Dritjon Hoxha"
+      "score": 0.0
     },
     {
       "opponent": "junyaaninja",
@@ -2804,10 +2693,7 @@
       "losses": 5,
       "first_date": "2025-08-20",
       "last_date": "2025-09-08",
-      "score": 0.0,
-      "title": "",
-      "avatar": "",
-      "name": ""
+      "score": 0.0
     },
     {
       "opponent": "woodstret2",
@@ -2817,10 +2703,7 @@
       "losses": 5,
       "first_date": "2023-04-20",
       "last_date": "2023-04-20",
-      "score": 0.0,
-      "title": "",
-      "avatar": "https://images.chesscomfiles.com/uploads/v1/user/276915073.62f96563.200x200o.f9f1343d7b71.png",
-      "name": ""
+      "score": 0.0
     },
     {
       "opponent": "melatonin777",
@@ -2830,10 +2713,7 @@
       "losses": 6,
       "first_date": "2025-09-13",
       "last_date": "2026-11-25",
-      "score": 0.0714,
-      "title": "",
-      "avatar": "",
-      "name": "g t"
+      "score": 0.0714
     },
     {
       "opponent": "nanasama",
@@ -2843,10 +2723,7 @@
       "losses": 6,
       "first_date": "2024-01-02",
       "last_date": "2026-02-16",
-      "score": 0.0714,
-      "title": "",
-      "avatar": "",
-      "name": "\u9ed2\u7530 \u8c6a"
+      "score": 0.0714
     },
     {
       "opponent": "ayyoub183",
@@ -2856,10 +2733,7 @@
       "losses": 4,
       "first_date": "2022-08-18",
       "last_date": "2023-02-22",
-      "score": 0.1,
-      "title": "",
-      "avatar": "",
-      "name": ""
+      "score": 0.1
     },
     {
       "opponent": "ElMantero23",
@@ -2879,10 +2753,7 @@
       "losses": 4,
       "first_date": "2023-08-31",
       "last_date": "2026-06-20",
-      "score": 0.1,
-      "title": "",
-      "avatar": "https://images.chesscomfiles.com/uploads/v1/user/29813314.491a16ec.200x200o.04b5cd3207a8.jpeg",
-      "name": "Jason Straziuso"
+      "score": 0.1
     },
     {
       "opponent": "SwapnilChess7",
@@ -2902,10 +2773,7 @@
       "losses": 6,
       "first_date": "2025-09-25",
       "last_date": "2026-07-30",
-      "score": 0.1429,
-      "title": "",
-      "avatar": "",
-      "name": "F Ramadan"
+      "score": 0.1429
     },
     {
       "opponent": "cheesemaster44",
@@ -2915,10 +2783,7 @@
       "losses": 6,
       "first_date": "2022-09-09",
       "last_date": "2023-05-19",
-      "score": 0.1429,
-      "title": "",
-      "avatar": "",
-      "name": ""
+      "score": 0.1429
     },
     {
       "opponent": "doc_jag_adk",
@@ -2978,10 +2843,7 @@
       "losses": 6,
       "first_date": "2025-09-23",
       "last_date": "2026-08-27",
-      "score": 0.1429,
-      "title": "",
-      "avatar": "",
-      "name": ""
+      "score": 0.1429
     },
     {
       "opponent": "Odilj",
@@ -3720,10 +3582,7 @@
       "losses": 9,
       "first_date": "2021-12-14",
       "last_date": "2023-05-17",
-      "score": 0.25,
-      "title": "",
-      "avatar": "https://images.chesscomfiles.com/uploads/v1/user/44516644.05af695b.200x200o.beef77519e84.jpeg",
-      "name": ""
+      "score": 0.25
     }
   ]
 }

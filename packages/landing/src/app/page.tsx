@@ -7,12 +7,14 @@ import SectionHead from '@/components/molecules/SectionHead';
 import {
   PiArrowRight,
   PiChartLine,
+  PiEye,
   PiMedal,
   PiPuzzlePiece,
   PiUsers,
 } from 'react-icons/pi';
 import insights from '@/components/apps/insights/insights.json';
 import rivalries from '@/components/apps/rivalries/rivalries.json';
+import stalkers from '@/components/apps/stalkers/stalkers.json';
 import versus from '@/components/apps/versus-masters/versus-masters.json';
 
 export const metadata: Metadata = {
@@ -33,7 +35,7 @@ const APPS = [
   },
   {
     icon: PiMedal,
-    title: 'chess.com Versus Masters',
+    title: 'Versus Masters',
     href: '/apps/versus-masters/',
     description:
       'Your record against titled players — broken down by title, opening, time control, and game-by-game.',
@@ -44,21 +46,29 @@ const APPS = [
     title: 'Insights',
     href: '/apps/insights/',
     description:
-      'A chess.com/lichess-style insights dashboard — accuracy, openings, time controls, colour splits, rating history, form and streaks.',
+      'A chess.com/lichess-style insights dashboard — strengths, weaknesses, accuracy, openings, time-of-day, style and country splits, rating history, form and streaks.',
     stat: `${insights.totals.games.toLocaleString('en-US')} games analysed · ${Object.keys(insights.ratings).length} ratings`,
+  },
+  {
+    icon: PiEye,
+    title: 'Stalkers',
+    href: '/apps/stalkers/',
+    description:
+      'An opponent scouting report — opening repertoire, nemesis detection, time trouble, psychological profile and a predictability score.',
+    stat: `${Math.round(stalkers.predictability.score)}/100 predictability score`,
   },
 ];
 
 const STEPS = [
   {
     title: 'Play on chess.com',
-    body: 'Every bullet, blitz, and rapid game feeds the public chess.com data this site is built on — no API keys, no accounts.',
+    body: 'Every bullet, blitz, rapid and daily game feeds the public chess.com data this site is built on — no API keys, no accounts.',
     snippet: 'chess.com/member/RedEyesDarknessMetalDrago',
   },
   {
     title: 'Scrape the public data',
-    body: 'Python scripts pull stats, opponents, and games from chess.com’s public endpoints into plain JSON committed to the repo.',
-    snippet: 'versus.py → redeyesdarknessmetaldrago_stats.json',
+    body: 'Executable Mars notebooks pull stats, opponents, and games from chess.com’s public endpoints into plain JSON — the payloads are committed to the repo and prerendered into the apps.',
+    snippet: 'versus-masters.mars → redeyesdarknessmetaldrago_stats.json',
   },
   {
     title: 'Ship it static',
@@ -193,9 +203,18 @@ const HomePage: NextPage = () => (
       primary={{ label: 'Browse the apps', href: '#apps' }}
       secondary={{ label: 'chess.com profile', href: PROFILE, external: true }}
       stats={[
-        { value: '24,538', label: 'chess.com opponents' },
-        { value: '182', label: 'games vs titled players' },
-        { value: '56%', label: 'score against masters' },
+        {
+          value: rivalries.opponents.toLocaleString('en-US'),
+          label: 'chess.com opponents',
+        },
+        {
+          value: String(versus.games.length),
+          label: 'games vs titled players',
+        },
+        {
+          value: `${Math.round(versus.totals.score * 100)}%`,
+          label: 'score against masters',
+        },
       ]}>
       <ProfileCard />
     </Hero>
