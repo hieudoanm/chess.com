@@ -1,5 +1,5 @@
 ---
-title: 'chess.con Insights'
+title: 'chess.com Insights (Python Version)'
 description:
   'A chess.com and lichess.org-style insights dashboard rebuilt from the public
   chess.com API — accuracy, openings, time controls, colour splits, rating

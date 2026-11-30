@@ -24,8 +24,8 @@ export const AppHeader: FC<{
   fallbackName: string;
   subtitle: string;
   generatedAt: string;
-  scriptUrl: string;
-}> = ({ player, fallbackName, subtitle, generatedAt, scriptUrl }) => {
+  scriptUrls: { label: string; href: string }[];
+}> = ({ player, fallbackName, subtitle, generatedAt, scriptUrls }) => {
   const name = player.name ?? fallbackName;
   return (
     <header className="px-5 py-6">
@@ -56,14 +56,19 @@ export const AppHeader: FC<{
             </span>
           </h1>
           <div className="text-base-content/60 text-sm">
-            <a
-              href={scriptUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-primary hover:underline">
-              Generated
-            </a>{' '}
-            at {formatGeneratedAt(generatedAt)}
+            Generated at {formatGeneratedAt(generatedAt)}
+            {scriptUrls.map((s) => (
+              <span key={s.href}>
+                {' · '}
+                <a
+                  href={s.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-primary hover:underline">
+                  {s.label} notebook
+                </a>
+              </span>
+            ))}
           </div>
         </div>
       </div>

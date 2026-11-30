@@ -1,5 +1,5 @@
 ---
-title: 'chess.com Rivalries'
+title: 'chess.com Rivalries (Python Version)'
 description:
   'Who a Chess.com player faces the most — most played opponents, dead heats,
   best scores, and worst matchups, computed from the public API.'

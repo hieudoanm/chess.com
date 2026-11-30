@@ -1,5 +1,5 @@
 ---
-title: 'chess.com Stalkers'
+title: 'chess.com Stalkers (Python Version)'
 description:
   'An opponent scouting report for a Chess.com player — opening repertoire,
   nemesis detection, time trouble, psychological profile and a predictability

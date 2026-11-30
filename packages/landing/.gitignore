@@ -19,4 +19,4 @@ playwright-report
 .env*.local
 
 # generated notebook output
-mars/posts/data/
+mars/posts/**/data/

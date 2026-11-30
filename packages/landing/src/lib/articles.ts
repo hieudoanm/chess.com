@@ -3,6 +3,7 @@ import path from 'node:path';
 
 export interface Article {
   slug: string;
+  name: string;
   title: string;
   description: string;
   date: string;
@@ -14,11 +15,10 @@ export interface Article {
 const articlesDirectory = path.join(process.cwd(), 'md', 'posts');
 const articleFilePattern = /^[a-z0-9-]+\.md$/i;
 
-const unquote = (value: string): string =>
-  value.replace(/^['"]+|['"]+$/g, '');
+const unquote = (value: string): string => value.replace(/^['"]+|['"]+$/g, '');
 
 const parseFrontmatter = (
-  raw: string,
+  raw: string
 ): { data: Record<string, string>; body: string } => {
   if (!raw.startsWith('---')) return { data: {}, body: raw };
   const end = raw.indexOf('\n---', 3);
@@ -60,18 +60,19 @@ const parseTags = (value: string | undefined): string[] => {
       list
         .map((tag) => unquote(tag.trim()))
         .filter(Boolean)
-        .map((tag) => tag.toLowerCase()),
-    ),
+        .map((tag) => tag.toLowerCase())
+    )
   );
 };
 
 const readArticle = (filePath: string): Article => {
-  const slug = path.basename(filePath).replace(/\.md$/i, '');
+  const name = path.basename(filePath).replace(/\.md$/i, '');
   const { data, body } = parseFrontmatter(fs.readFileSync(filePath, 'utf8'));
   const order = data.order !== undefined ? Number(data.order) : 0;
   return {
-    slug,
-    title: data.title || slug,
+    slug: name,
+    name,
+    title: data.title || name,
     description: data.description || '',
     date: data.date || '',
     order: Number.isNaN(order) ? 0 : order,
@@ -80,15 +81,39 @@ const readArticle = (filePath: string): Article => {
   };
 };
 
+const collectMarkdownFiles = (dir: string): string[] => {
+  if (!fs.existsSync(dir)) return [];
+  return fs.readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
+    const entryPath = path.join(dir, entry.name);
+    if (entry.isDirectory()) return collectMarkdownFiles(entryPath);
+    return entry.isFile() && articleFilePattern.test(entry.name)
+      ? [entryPath]
+      : [];
+  });
+};
+
 export const getArticles = (): Article[] => {
-  if (!fs.existsSync(articlesDirectory)) return [];
-  return fs
-    .readdirSync(articlesDirectory, { withFileTypes: true })
-    .filter((entry) => entry.isFile() && articleFilePattern.test(entry.name))
-    .map((entry) => readArticle(path.join(articlesDirectory, entry.name)))
-    .sort(
-      (a, b) => a.order - b.order || a.slug.localeCompare(b.slug),
-    );
+  return collectMarkdownFiles(articlesDirectory)
+    .map((filePath) => {
+      const article = readArticle(filePath);
+      const rel = path
+        .relative(articlesDirectory, filePath)
+        .replace(/\.md$/i, '')
+        .split(path.sep)
+        .join('-');
+      return { ...article, slug: rel };
+    })
+    .sort((a, b) => a.order - b.order || a.slug.localeCompare(b.slug));
+};
+
+// App slugs (e.g. "insights") map to notebook writeups in language
+// subdirectories (python/, rust/); prefer the Rust version when both exist.
+export const getArticleByName = (name: string): Article | undefined => {
+  const articles = getArticles();
+  return (
+    articles.find((a) => a.name === name && a.slug.startsWith('rust-')) ??
+    articles.find((a) => a.name === name)
+  );
 };
 
 export const getArticle = (slug: string): Article | undefined => {

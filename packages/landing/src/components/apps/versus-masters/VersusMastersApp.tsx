@@ -21,8 +21,16 @@ import data from './versus-masters.json';
 
 const stats = data as VersusMastersData;
 
-const SCRIPT_URL =
-  'https://github.com/hieudoanm/chess.com/blob/master/packages/landing/mars/posts/versus-masters.mars';
+const SCRIPT_URLS = [
+  {
+    label: 'Python',
+    href: 'https://github.com/hieudoanm/chess.com/blob/master/packages/landing/mars/posts/python/versus-masters.mars',
+  },
+  {
+    label: 'Rust',
+    href: 'https://github.com/hieudoanm/chess.com/blob/master/packages/landing/mars/posts/rust/versus-masters.mars',
+  },
+];
 
 const SPEED_ORDER = ['bullet', 'blitz', 'rapid', '-'];
 
@@ -75,7 +83,7 @@ const VersusMastersApp: FC = () => {
         fallbackName={stats.username}
         subtitle="chess.com Versus Masters"
         generatedAt={stats.generated_at}
-        scriptUrl={SCRIPT_URL}
+        scriptUrls={SCRIPT_URLS}
       />
       <main className="mx-auto w-full max-w-6xl px-5 py-10">
         <div className="mb-6 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">

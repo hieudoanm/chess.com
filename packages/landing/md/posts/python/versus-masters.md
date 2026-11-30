@@ -1,5 +1,5 @@
 ---
-title: 'chess.com Versus Masters'
+title: 'chess.com Versus Masters (Python Version)'
 description:
   'A Chess.com player’s record against titled players — GMs, IMs, FMs, CMs, NMs
   and the women titles — broken down by title, opening, and time control.'

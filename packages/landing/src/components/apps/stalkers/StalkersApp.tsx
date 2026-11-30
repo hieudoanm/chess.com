@@ -22,8 +22,16 @@ import data from './stalkers.json';
 
 const stalkers = data as StalkersData;
 
-const SCRIPT_URL =
-  'https://github.com/hieudoanm/chess.com/blob/master/packages/landing/mars/posts/stalkers.mars';
+const SCRIPT_URLS = [
+  {
+    label: 'Python',
+    href: 'https://github.com/hieudoanm/chess.com/blob/master/packages/landing/mars/posts/python/stalkers.mars',
+  },
+  {
+    label: 'Rust',
+    href: 'https://github.com/hieudoanm/chess.com/blob/master/packages/landing/mars/posts/rust/stalkers.mars',
+  },
+];
 
 const CLASS_ORDER = ['bullet', 'blitz', 'rapid', 'daily'];
 const CLASS_LABELS: Record<string, string> = {
@@ -252,7 +260,7 @@ const StalkersApp: FC = () => {
         fallbackName={stalkers.username}
         subtitle="Stalkers"
         generatedAt={stalkers.generated_at}
-        scriptUrl={SCRIPT_URL}
+        scriptUrls={SCRIPT_URLS}
       />
       <main className="mx-auto w-full max-w-6xl px-5 py-10">
         <div className="mb-6 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">

@@ -11,8 +11,16 @@ import type { RivalriesData } from '@/components/apps/shared/types';
 
 const rivalries = data as RivalriesData;
 
-const SCRIPT_URL =
-  'https://github.com/hieudoanm/chess.com/blob/master/packages/landing/mars/posts/rivalries.mars';
+const SCRIPT_URLS = [
+  {
+    label: 'Python',
+    href: 'https://github.com/hieudoanm/chess.com/blob/master/packages/landing/mars/posts/python/rivalries.mars',
+  },
+  {
+    label: 'Rust',
+    href: 'https://github.com/hieudoanm/chess.com/blob/master/packages/landing/mars/posts/rust/rivalries.mars',
+  },
+];
 
 const opponentColumns = (withRank: boolean): Column<OpponentStat>[] => [
   ...(withRank
@@ -108,7 +116,7 @@ const RivalriesApp: FC = () => {
         fallbackName={rivalries.username}
         subtitle="Rivalries"
         generatedAt={rivalries.generated_at}
-        scriptUrl={SCRIPT_URL}
+        scriptUrls={SCRIPT_URLS}
       />
       <main className="mx-auto w-full max-w-6xl px-5 py-10">
         <div className="mb-6 grid grid-cols-1 gap-4 sm:grid-cols-3">

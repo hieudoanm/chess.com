@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import type { NextPage } from 'next';
 import { APPS, getApp } from '@/app/apps/apps';
-import { getArticle } from '@/lib/articles';
+import { getArticleByName } from '@/lib/articles';
 
 interface AppPageProps {
   params: Promise<{ slug: string }>;
@@ -36,7 +36,7 @@ const AppPage: NextPage<AppPageProps> = async ({ params }) => {
   const app = getApp(slug);
   if (!app) notFound();
   const { Component } = app;
-  const article = getArticle(slug);
+  const article = getArticleByName(slug);
 
   return (
     <>
