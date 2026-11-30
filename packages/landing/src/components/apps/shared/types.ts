@@ -123,3 +123,83 @@ export interface InsightsData extends GeneratedData {
   streaks: Streaks;
   recent: InsightGame[];
 }
+
+export interface StalkerOpening extends WdlStats {
+  name: string;
+  share: number;
+}
+
+export interface NemesisStat extends WdlStats {
+  opponent: string;
+  first_date: string;
+  last_date: string;
+  avg_opp_rating?: number | null;
+}
+
+export interface PredictabilityStats {
+  score: number;
+  top1_share: number;
+  top3_share: number;
+  top5_share: number;
+  distinct_openings: number;
+  most_played: string;
+  most_played_share: number;
+}
+
+export interface PsychologySample {
+  games: number;
+  score: number | null;
+  wins?: number;
+  draws?: number;
+  losses?: number;
+}
+
+export interface RatingDrop {
+  date: string;
+  opponent: string;
+  speed: string;
+  delta: number;
+  rating: number | null;
+}
+
+export interface PsychologyStats {
+  after_loss: PsychologySample;
+  after_2plus_losses: PsychologySample;
+  best_win_streak: number;
+  worst_loss_streak: number;
+  mean_rating_delta: Record<string, number>;
+  biggest_drops: RatingDrop[];
+}
+
+export interface RatingBandStats extends WdlStats {
+  band: string;
+}
+
+export interface UpsetRecord extends WdlStats {
+  avg_rating_gap: number | null;
+}
+
+export interface StalkerAccuracy {
+  games: number;
+  mean: number | null;
+  by_outcome: Record<string, number | null>;
+  sloppy: number;
+}
+
+export interface StalkersData extends GeneratedData {
+  ratings: Record<string, number>;
+  totals: WdlStats;
+  games_count: number;
+  predictability: PredictabilityStats;
+  repertoire: StalkerOpening[];
+  best_openings: StalkerOpening[];
+  worst_openings: StalkerOpening[];
+  nemesis: NemesisStat[];
+  most_played?: NemesisStat;
+  by_class: Record<string, WdlStats>;
+  loss_methods: Record<string, number>;
+  psychology: PsychologyStats;
+  by_rating_band: RatingBandStats[];
+  upset_record: UpsetRecord;
+  accuracy: StalkerAccuracy;
+}

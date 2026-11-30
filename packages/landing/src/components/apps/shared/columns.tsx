@@ -1,12 +1,12 @@
-import { OpponentName } from '@/components/apps/bits';
-import type { Column } from '@/components/apps/table';
+import { OpponentName } from '@/components/apps/shared/bits';
+import type { Column } from '@/components/apps/shared/table';
 import type {
   EcoStats,
   GameEntry,
   OpponentStat,
   TitleStats,
   WdlStats,
-} from '@/components/apps/types';
+} from '@/components/apps/shared/types';
 
 const OUTCOME_ORDER: Record<string, number> = { win: 0, draw: 1, loss: 2 };
 

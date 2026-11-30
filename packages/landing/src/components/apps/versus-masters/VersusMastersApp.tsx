@@ -8,13 +8,13 @@ import {
   gameColumns,
   opponentColumns,
   titleColumns,
-} from '@/components/apps/columns';
-import type { FormRow } from '@/components/apps/columns';
-import { AppHeader } from '@/components/apps/header';
-import { ScoreStat } from '@/components/apps/bits';
-import { SortableTable } from '@/components/apps/table';
-import type { VersusMastersData, WdlStats } from '@/components/apps/types';
-import data from '@/components/apps/versus-masters.json';
+} from '@/components/apps/shared/columns';
+import type { FormRow } from '@/components/apps/shared/columns';
+import { AppHeader } from '@/components/apps/shared/header';
+import { ScoreStat } from '@/components/apps/shared/bits';
+import { SortableTable } from '@/components/apps/shared/table';
+import type { VersusMastersData, WdlStats } from '@/components/apps/shared/types';
+import data from './versus-masters.json';
 
 const stats = data as VersusMastersData;
 

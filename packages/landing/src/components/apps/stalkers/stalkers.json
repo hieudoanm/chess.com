@@ -1,0 +1,665 @@
+{
+  "username": "redeyesdarknessmetaldrago",
+  "player": {
+    "name": "Hieu Doan",
+    "username": "redeyesdarknessmetaldrago",
+    "country": "https://api.chess.com/pub/country/VN",
+    "joined": 1634110916,
+    "last_online": 1796028097,
+    "status": "basic",
+    "url": "https://www.chess.com/member/RedEyesDarknessMetalDrago",
+    "avatar": "https://images.chesscomfiles.com/uploads/v1/user/157862729.a9e5db29.200x200o.8b1ec1213e25.jpg"
+  },
+  "ratings": {
+    "daily": 1273,
+    "rapid": 2006,
+    "bullet": 2109,
+    "blitz": 2046
+  },
+  "generated_at": "2026-11-30T08:58:39+00:00",
+  "totals": {
+    "games": 40866,
+    "wins": 19897,
+    "draws": 3121,
+    "losses": 17848,
+    "score": 0.5251
+  },
+  "predictability": {
+    "score": 12.8,
+    "top1_share": 0.0579,
+    "top3_share": 0.1419,
+    "top5_share": 0.2066,
+    "distinct_openings": 1836,
+    "most_played": "Modern Defense With 1 E4 2.d4 Bg7 3.nf3",
+    "most_played_share": 0.0579
+  },
+  "repertoire": [
+    {
+      "name": "Modern Defense With 1 E4 2.d4 Bg7 3.nf3",
+      "games": 2366,
+      "wins": 1099,
+      "draws": 173,
+      "losses": 1094,
+      "score": 0.5011,
+      "share": 0.0579
+    },
+    {
+      "name": "Nimzowitsch Larsen Attack Modern Variation 2.bb2 Nc6",
+      "games": 2035,
+      "wins": 997,
+      "draws": 149,
+      "losses": 889,
+      "score": 0.5265,
+      "share": 0.0498
+    },
+    {
+      "name": "Modern Defense Standard Line",
+      "games": 1398,
+      "wins": 611,
+      "draws": 93,
+      "losses": 694,
+      "score": 0.4703,
+      "share": 0.0342
+    },
+    {
+      "name": "Nimzowitsch Larsen Attack Classical Variation 2.bb2 C5",
+      "games": 1376,
+      "wins": 737,
+      "draws": 101,
+      "losses": 538,
+      "score": 0.5723,
+      "share": 0.0337
+    },
+    {
+      "name": "Modern Defense With 1 D4 2.c4 Bg7 3.nc3",
+      "games": 1267,
+      "wins": 581,
+      "draws": 104,
+      "losses": 582,
+      "score": 0.4996,
+      "share": 0.031
+    },
+    {
+      "name": "Nimzowitsch Larsen Attack Classical Variation 2.bb2 E6",
+      "games": 1150,
+      "wins": 586,
+      "draws": 105,
+      "losses": 459,
+      "score": 0.5552,
+      "share": 0.0281
+    },
+    {
+      "name": "Nimzowitsch Larsen Attack Classical Variation 2.bb2 Nf6",
+      "games": 1145,
+      "wins": 571,
+      "draws": 110,
+      "losses": 464,
+      "score": 0.5467,
+      "share": 0.028
+    },
+    {
+      "name": "Nimzowitsch Larsen Attack Classical Variation 2.bb2",
+      "games": 1091,
+      "wins": 546,
+      "draws": 72,
+      "losses": 473,
+      "score": 0.5335,
+      "share": 0.0267
+    },
+    {
+      "name": "Nimzowitsch Larsen Attack Classical Variation 2.bb2 C6",
+      "games": 1046,
+      "wins": 524,
+      "draws": 103,
+      "losses": 419,
+      "score": 0.5502,
+      "share": 0.0256
+    },
+    {
+      "name": "Reti Opening Kingside Fianchetto Variation 2.e4 Bg7",
+      "games": 992,
+      "wins": 457,
+      "draws": 80,
+      "losses": 455,
+      "score": 0.501,
+      "share": 0.0243
+    },
+    {
+      "name": "Modern Defense With 1 E4 2.nc3 Bg7",
+      "games": 745,
+      "wins": 358,
+      "draws": 52,
+      "losses": 335,
+      "score": 0.5154,
+      "share": 0.0182
+    },
+    {
+      "name": "Nimzowitsch Larsen Attack Modern Variation 2.bb2 D6 3.g3",
+      "games": 666,
+      "wins": 367,
+      "draws": 56,
+      "losses": 243,
+      "score": 0.5931,
+      "share": 0.0163
+    },
+    {
+      "name": "Nimzowitsch Larsen Attack English Variation 2.bb2 Nc6",
+      "games": 641,
+      "wins": 334,
+      "draws": 49,
+      "losses": 258,
+      "score": 0.5593,
+      "share": 0.0157
+    },
+    {
+      "name": "Nimzowitsch Larsen Attack English Variation 2.bb2",
+      "games": 624,
+      "wins": 312,
+      "draws": 52,
+      "losses": 260,
+      "score": 0.5417,
+      "share": 0.0153
+    },
+    {
+      "name": "Nimzowitsch Larsen Attack",
+      "games": 558,
+      "wins": 267,
+      "draws": 34,
+      "losses": 257,
+      "score": 0.509,
+      "share": 0.0137
+    }
+  ],
+  "best_openings": [
+    {
+      "name": "Italian Game Two Knights Modern Bishops Opening 4...be7 5.c3 O O",
+      "games": 10,
+      "wins": 9,
+      "draws": 0,
+      "losses": 1,
+      "score": 0.9,
+      "share": 0.0002
+    },
+    {
+      "name": "London System 3...bf5 4.e3 E6",
+      "games": 12,
+      "wins": 10,
+      "draws": 1,
+      "losses": 1,
+      "score": 0.875,
+      "share": 0.0003
+    },
+    {
+      "name": "Center Game Accepted Normal Variation",
+      "games": 15,
+      "wins": 13,
+      "draws": 0,
+      "losses": 2,
+      "score": 0.8667,
+      "share": 0.0004
+    },
+    {
+      "name": "Giuoco Piano Game Giuoco Pianissimo Italian Four Knights Variation 5...o O",
+      "games": 23,
+      "wins": 19,
+      "draws": 1,
+      "losses": 3,
+      "score": 0.8478,
+      "share": 0.0006
+    },
+    {
+      "name": "Kings Gambit Declined Falkbeer Countergambit",
+      "games": 13,
+      "wins": 11,
+      "draws": 0,
+      "losses": 2,
+      "score": 0.8462,
+      "share": 0.0003
+    },
+    {
+      "name": "Kings Pawn Opening Kings Knight Variation 2...nc6 3.d3",
+      "games": 17,
+      "wins": 13,
+      "draws": 1,
+      "losses": 3,
+      "score": 0.7941,
+      "share": 0.0004
+    },
+    {
+      "name": "Queens Pawn Opening Zukertort Variation 2...bf5 3.e3 E6",
+      "games": 26,
+      "wins": 19,
+      "draws": 2,
+      "losses": 5,
+      "score": 0.7692,
+      "share": 0.0006
+    },
+    {
+      "name": "Alekhines Defense Scandinavian Variation 3.exd5 Nxd5",
+      "games": 21,
+      "wins": 14,
+      "draws": 4,
+      "losses": 3,
+      "score": 0.7619,
+      "share": 0.0005
+    },
+    {
+      "name": "Reti Opening Kingside Fianchetto Variation 2.g3 Bg7",
+      "games": 10,
+      "wins": 7,
+      "draws": 1,
+      "losses": 2,
+      "score": 0.75,
+      "share": 0.0002
+    },
+    {
+      "name": "Nimzowitsch Larsen Attack Modern Variation",
+      "games": 21,
+      "wins": 15,
+      "draws": 1,
+      "losses": 5,
+      "score": 0.7381,
+      "share": 0.0005
+    }
+  ],
+  "worst_openings": [
+    {
+      "name": "Ruy Lopez Opening Morphy Defense Exchange Lutikov Variation",
+      "games": 14,
+      "wins": 3,
+      "draws": 0,
+      "losses": 11,
+      "score": 0.2143,
+      "share": 0.0003
+    },
+    {
+      "name": "Modern Defense With 1 E4 2.bc4 Bg7 3.qf3",
+      "games": 13,
+      "wins": 3,
+      "draws": 0,
+      "losses": 10,
+      "score": 0.2308,
+      "share": 0.0003
+    },
+    {
+      "name": "Reti Opening Nimzo Larsen Variation 2...b6 3.bb2 Bb7 4.e3",
+      "games": 11,
+      "wins": 3,
+      "draws": 0,
+      "losses": 8,
+      "score": 0.2727,
+      "share": 0.0003
+    },
+    {
+      "name": "Torre Attack Fianchetto Defense 4.c3 B6 5.nbd2 Bb7 6.e3",
+      "games": 11,
+      "wins": 2,
+      "draws": 2,
+      "losses": 7,
+      "score": 0.2727,
+      "share": 0.0003
+    },
+    {
+      "name": "Modern Defense With 1 D4...3.bf4 D6 4.e3 Nf6",
+      "games": 19,
+      "wins": 4,
+      "draws": 3,
+      "losses": 12,
+      "score": 0.2895,
+      "share": 0.0005
+    },
+    {
+      "name": "Indian Game Knights Variation...4.bg2 G6 5.o O Bg7",
+      "games": 12,
+      "wins": 3,
+      "draws": 1,
+      "losses": 8,
+      "score": 0.2917,
+      "share": 0.0003
+    },
+    {
+      "name": "Caro Kann Defense Exchange Variation 3...cxd5 4.nf3 Nc6",
+      "games": 10,
+      "wins": 3,
+      "draws": 0,
+      "losses": 7,
+      "score": 0.3,
+      "share": 0.0002
+    },
+    {
+      "name": "Scotch Game Scotch Gambit London Defense 5.c3 Dxc3 6.bxc3",
+      "games": 10,
+      "wins": 3,
+      "draws": 0,
+      "losses": 7,
+      "score": 0.3,
+      "share": 0.0002
+    },
+    {
+      "name": "Kings Indian Attack Yugoslav Variation...6.d3 H6 7.nbd2 E6 8.o O",
+      "games": 13,
+      "wins": 2,
+      "draws": 4,
+      "losses": 7,
+      "score": 0.3077,
+      "share": 0.0003
+    },
+    {
+      "name": "Birds Opening 1...g6 2.nf3 Bg7 3.g3",
+      "games": 16,
+      "wins": 4,
+      "draws": 2,
+      "losses": 10,
+      "score": 0.3125,
+      "share": 0.0004
+    }
+  ],
+  "nemesis": [
+    {
+      "opponent": "ashwinikumar1081",
+      "games": 8,
+      "wins": 0,
+      "draws": 0,
+      "losses": 8,
+      "score": 0.0,
+      "first_date": "2022-10-06",
+      "last_date": "2023-07-25",
+      "avg_opp_rating": 1699
+    },
+    {
+      "opponent": "davidammi",
+      "games": 7,
+      "wins": 0,
+      "draws": 0,
+      "losses": 7,
+      "score": 0.0,
+      "first_date": "2024-07-24",
+      "last_date": "2026-11-24",
+      "avg_opp_rating": 2098
+    },
+    {
+      "opponent": "studenteyasmin",
+      "games": 6,
+      "wins": 0,
+      "draws": 0,
+      "losses": 6,
+      "score": 0.0,
+      "first_date": "2022-04-21",
+      "last_date": "2022-12-25",
+      "avg_opp_rating": 1696
+    },
+    {
+      "opponent": "bekim009",
+      "games": 6,
+      "wins": 0,
+      "draws": 0,
+      "losses": 6,
+      "score": 0.0,
+      "first_date": "2025-04-27",
+      "last_date": "2026-11-16",
+      "avg_opp_rating": 2102
+    },
+    {
+      "opponent": "Alex_kot",
+      "games": 6,
+      "wins": 0,
+      "draws": 0,
+      "losses": 6,
+      "score": 0.0,
+      "first_date": "2025-08-23",
+      "last_date": "2026-02-24",
+      "avg_opp_rating": 2138
+    },
+    {
+      "opponent": "dritjonhoxha",
+      "games": 5,
+      "wins": 0,
+      "draws": 0,
+      "losses": 5,
+      "score": 0.0,
+      "first_date": "2021-11-24",
+      "last_date": "2026-11-25",
+      "avg_opp_rating": 1993
+    },
+    {
+      "opponent": "woodstret2",
+      "games": 5,
+      "wins": 0,
+      "draws": 0,
+      "losses": 5,
+      "score": 0.0,
+      "first_date": "2023-04-20",
+      "last_date": "2023-04-20",
+      "avg_opp_rating": 1727
+    },
+    {
+      "opponent": "anandpaxon",
+      "games": 5,
+      "wins": 0,
+      "draws": 0,
+      "losses": 5,
+      "score": 0.0,
+      "first_date": "2024-01-22",
+      "last_date": "2026-04-06",
+      "avg_opp_rating": 2044
+    },
+    {
+      "opponent": "Dexo_Chess",
+      "games": 5,
+      "wins": 0,
+      "draws": 0,
+      "losses": 5,
+      "score": 0.0,
+      "first_date": "2026-03-06",
+      "last_date": "2026-06-04",
+      "avg_opp_rating": 2098
+    },
+    {
+      "opponent": "Amnay86",
+      "games": 5,
+      "wins": 0,
+      "draws": 0,
+      "losses": 5,
+      "score": 0.0,
+      "first_date": "2026-06-03",
+      "last_date": "2026-11-14",
+      "avg_opp_rating": 2038
+    }
+  ],
+  "most_played": {
+    "opponent": "wannabeeplayer",
+    "games": 62,
+    "wins": 43,
+    "draws": 13,
+    "losses": 6,
+    "first_date": "2025-09-20",
+    "last_date": "2026-06-11",
+    "score": 0.7984
+  },
+  "by_class": {
+    "bullet": {
+      "games": 33319,
+      "wins": 16229,
+      "draws": 2358,
+      "losses": 14732,
+      "score": 0.5225
+    },
+    "blitz": {
+      "games": 6652,
+      "wins": 3202,
+      "draws": 660,
+      "losses": 2790,
+      "score": 0.531
+    },
+    "rapid": {
+      "games": 822,
+      "wins": 420,
+      "draws": 95,
+      "losses": 307,
+      "score": 0.5687
+    },
+    "daily": {
+      "games": 3,
+      "wins": 3,
+      "draws": 0,
+      "losses": 0,
+      "score": 1.0
+    },
+    "-": {
+      "games": 70,
+      "wins": 43,
+      "draws": 8,
+      "losses": 19,
+      "score": 0.6714
+    }
+  },
+  "loss_methods": {
+    "resigned": 9477,
+    "timeout": 4692,
+    "checkmated": 3598,
+    "abandoned": 71,
+    "other": 10
+  },
+  "psychology": {
+    "after_loss": {
+      "games": 17847,
+      "score": 0.4852,
+      "wins": 8660,
+      "draws": 1245,
+      "losses": 7942
+    },
+    "after_2plus_losses": {
+      "games": 7942,
+      "score": 0.0
+    },
+    "best_win_streak": 16,
+    "worst_loss_streak": 15,
+    "mean_rating_delta": {
+      "win": 7.7,
+      "draw": -0.1,
+      "loss": -8.3
+    },
+    "biggest_drops": [
+      {
+        "date": "2023-04-03",
+        "opponent": "jonathinkennedy",
+        "speed": "-",
+        "delta": -599,
+        "rating": 693
+      },
+      {
+        "date": "2023-04-24",
+        "opponent": "VyNguyen23",
+        "speed": "-",
+        "delta": -547,
+        "rating": 745
+      },
+      {
+        "date": "2025-03-18",
+        "opponent": "tjameas",
+        "speed": "blitz",
+        "delta": -538,
+        "rating": 1565
+      },
+      {
+        "date": "2022-10-26",
+        "opponent": "karthikprabhu1997",
+        "speed": "blitz",
+        "delta": -487,
+        "rating": 1333
+      },
+      {
+        "date": "2023-07-10",
+        "opponent": "Bibi52",
+        "speed": "blitz",
+        "delta": -398,
+        "rating": 1605
+      }
+    ]
+  },
+  "by_rating_band": [
+    {
+      "band": "<1500",
+      "games": 2768,
+      "wins": 1827,
+      "draws": 137,
+      "losses": 804,
+      "score": 0.6848
+    },
+    {
+      "band": "1500-1700",
+      "games": 8650,
+      "wins": 4445,
+      "draws": 537,
+      "losses": 3668,
+      "score": 0.5449
+    },
+    {
+      "band": "1700-1800",
+      "games": 3803,
+      "wins": 1760,
+      "draws": 253,
+      "losses": 1790,
+      "score": 0.4961
+    },
+    {
+      "band": "1800-1900",
+      "games": 3101,
+      "wins": 1448,
+      "draws": 262,
+      "losses": 1391,
+      "score": 0.5092
+    },
+    {
+      "band": "1900-2000",
+      "games": 5652,
+      "wins": 3000,
+      "draws": 482,
+      "losses": 2170,
+      "score": 0.5734
+    },
+    {
+      "band": "2000-2100",
+      "games": 10202,
+      "wins": 4913,
+      "draws": 890,
+      "losses": 4399,
+      "score": 0.5252
+    },
+    {
+      "band": "2100-2200",
+      "games": 5527,
+      "wins": 2131,
+      "draws": 448,
+      "losses": 2948,
+      "score": 0.4261
+    },
+    {
+      "band": "2200+",
+      "games": 1163,
+      "wins": 373,
+      "draws": 112,
+      "losses": 678,
+      "score": 0.3689
+    }
+  ],
+  "upset_record": {
+    "games": 16260,
+    "wins": 4570,
+    "draws": 1263,
+    "losses": 10427,
+    "score": 0.3199,
+    "avg_rating_gap": 43
+  },
+  "accuracy": {
+    "games": 937,
+    "mean": 74.2,
+    "by_outcome": {
+      "win": 79.2,
+      "draw": 83.4,
+      "loss": 70.7
+    },
+    "sloppy": 291
+  },
+  "games_count": 40866
+}

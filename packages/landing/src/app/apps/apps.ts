@@ -1,7 +1,8 @@
 import type { FC } from 'react';
-import InsightsApp from '@/components/apps/InsightsApp';
-import RivalriesApp from '@/components/apps/RivalriesApp';
-import VersusMastersApp from '@/components/apps/VersusMastersApp';
+import InsightsApp from '@/components/apps/insights/InsightsApp';
+import RivalriesApp from '@/components/apps/rivalries/RivalriesApp';
+import StalkersApp from '@/components/apps/stalkers/StalkersApp';
+import VersusMastersApp from '@/components/apps/versus-masters/VersusMastersApp';
 
 export interface App {
   slug: string;
@@ -35,6 +36,14 @@ export const APPS: App[] = [
       'A Chess.com player’s Insights dashboard rebuilt from the public API — accuracy, openings, time controls, colour splits, rating history, form and streaks.',
     tags: ['chess', 'stats'],
     Component: InsightsApp,
+  },
+  {
+    slug: 'stalkers',
+    title: 'chess.com Stalkers',
+    description:
+      'An opponent scouting report for a Chess.com player — opening repertoire, nemesis detection, time trouble, psychological profile and a predictability score.',
+    tags: ['chess', 'stats'],
+    Component: StalkersApp,
   },
 ];
 

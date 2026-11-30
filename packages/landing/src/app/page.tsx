@@ -11,9 +11,9 @@ import {
   PiPuzzlePiece,
   PiUsers,
 } from 'react-icons/pi';
-import insights from '@/components/apps/insights.json';
-import rivalries from '@/components/apps/rivalries.json';
-import versus from '@/components/apps/versus-masters.json';
+import insights from '@/components/apps/insights/insights.json';
+import rivalries from '@/components/apps/rivalries/rivalries.json';
+import versus from '@/components/apps/versus-masters/versus-masters.json';
 
 export const metadata: Metadata = {
   alternates: { canonical: '/' },

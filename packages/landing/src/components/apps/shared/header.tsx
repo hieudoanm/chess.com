@@ -1,7 +1,7 @@
 'use client';
 
 import type { FC } from 'react';
-import type { PlayerInfo } from '@/components/apps/types';
+import type { PlayerInfo } from '@/components/apps/shared/types';
 
 export const formatGeneratedAt = (iso: string): string => {
   const gen = new Date(iso);

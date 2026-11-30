@@ -2,18 +2,18 @@
 
 import { useMemo } from 'react';
 import type { FC, ReactNode } from 'react';
-import { AppHeader } from '@/components/apps/header';
-import { memberUrl, ScoreStat, StatCard } from '@/components/apps/bits';
-import { SortableTable } from '@/components/apps/table';
-import type { Column } from '@/components/apps/table';
+import { AppHeader } from '@/components/apps/shared/header';
+import { memberUrl, ScoreStat, StatCard } from '@/components/apps/shared/bits';
+import { SortableTable } from '@/components/apps/shared/table';
+import type { Column } from '@/components/apps/shared/table';
 import type {
   FormRow,
   InsightsData,
   InsightGame,
   OpeningStats,
   WdlStats,
-} from '@/components/apps/types';
-import data from '@/components/apps/insights.json';
+} from '@/components/apps/shared/types';
+import data from './insights.json';
 
 const stats = data as InsightsData;
 

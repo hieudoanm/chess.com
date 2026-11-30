@@ -1,13 +1,13 @@
 'use client';
 
 import type { FC, ReactNode } from 'react';
-import { AppHeader } from '@/components/apps/header';
-import { OpponentCell, PersonStat } from '@/components/apps/bits';
-import { SortableTable } from '@/components/apps/table';
-import type { Column } from '@/components/apps/table';
-import type { OpponentStat } from '@/components/apps/types';
-import data from '@/components/apps/rivalries.json';
-import type { RivalriesData } from '@/components/apps/types';
+import { AppHeader } from '@/components/apps/shared/header';
+import { OpponentCell, PersonStat } from '@/components/apps/shared/bits';
+import { SortableTable } from '@/components/apps/shared/table';
+import type { Column } from '@/components/apps/shared/table';
+import type { OpponentStat } from '@/components/apps/shared/types';
+import data from './rivalries.json';
+import type { RivalriesData } from '@/components/apps/shared/types';
 
 const rivalries = data as RivalriesData;
 

@@ -1,7 +1,7 @@
 'use client';
 
 import type { FC, ReactNode } from 'react';
-import type { OpponentStat, WdlStats } from '@/components/apps/types';
+import type { OpponentStat, WdlStats } from '@/components/apps/shared/types';
 
 export const memberUrl = (username: string): string =>
   `https://www.chess.com/member/${encodeURIComponent(username)}`;
