@@ -1,0 +1,228 @@
+{
+  "format_version": 2,
+  "metadata": {
+    "title": "chess.com - Endings",
+    "language": "python"
+  },
+  "cells": [
+    {
+      "id": "cell-1",
+      "cell_type": "markdown",
+      "source": "# chess.com Endings\n\nEvery finished chess game ends somehow — mate, resignation, flag,\nabandonment, or one of the draw reasons. chess.com's archive JSON\nrecords the *method* on each player's `result` field, which makes a\nfull termination taxonomy possible without a single PGN:\n\n- **Method counts** — every way games end, overall and as percentages.\n- **Win vs loss asymmetry** — how the player wins versus how they lose\n  (do they flag less than they get flagged? resign more?).\n- **Draw reasons** — agreement, repetition, insufficient material,\n  stalemate and the rare endings.\n- **By speed** — whether bullet chess ends in more flags and rapid in\n  more mates.\n- **By colour** — whether the player mates/flags/resigns differently\n  as White and Black.\n\nSet `USER` in the setup cell, then run the cells top to bottom.\nPayloads are written to `data/` as JSON for the static site.\n\nHonest gaps: `result` names the *method*, not the move count — there\nis no \"mate in 12 vs mate in 40\" distinction, and `abandoned` lumps\nconnection losses with rage-quits. Threefold-repetition claims that\nnever reach the server never appear at all.\n",
+      "metadata": {},
+      "outputs": []
+    },
+    {
+      "id": "cell-2",
+      "cell_type": "markdown",
+      "source": "## Setup\n\nImports and shared configuration. `USER` is the Chess.com username;\n`BASE` is the public API root; `MAX_WORKERS` bounds the parallel archive\nfetches; `DATA_DIR` is where payloads are written.\n\nThe result semantics are the same ones the Stalkers notebook verified\nagainst live data: the winner's `result` is `\"win\"` (or `\"won\"` /\n`\"variantwin\"`), the loser's names the method (`\"resigned\"`,\n`\"checkmated\"`, `\"timeout\"`, `\"abandoned\"`), and draws share a draw-method\nstring on both sides (`\"repetition\"`, `\"agreed\"`, `\"insufficient\"`,\n`\"stalemate\"`, ...). `outcome_for` classifies a game from the user's\nside; `method_of` extracts the termination label.\n",
+      "metadata": {},
+      "outputs": []
+    },
+    {
+      "id": "cell-3",
+      "cell_type": "code",
+      "source": "import json\nfrom collections import defaultdict\nfrom concurrent.futures import ThreadPoolExecutor\nfrom datetime import datetime, timezone\nfrom pathlib import Path\nfrom urllib.request import Request, urlopen\n\nUSER = \"RedEyesDarknessMetalDrago\"\nBASE = \"https://api.chess.com/pub\"\nMAX_WORKERS = 8\nDATA_DIR = Path.cwd() / \"data\"\nDATA_DIR.mkdir(exist_ok=True)\n\nWIN_RESULTS = [\"win\", \"won\", \"variantwin\"]\nDRAW_RESULTS = [\"agreed\", \"repetition\", \"insufficient\", \"startingposition\",\n                \"stalemate\", \"timevsinsufficient\", \"timeoutvsinsufficient\",\n                \"variantdraw\"]\nSPEEDS = [\"bullet\", \"blitz\", \"rapid\", \"daily\", \"-\"]\n\ndef r1(x):\n    return round(x, 1)\n",
+      "metadata": {},
+      "execution_count": 1,
+      "outputs": []
+    },
+    {
+      "id": "cell-4",
+      "cell_type": "markdown",
+      "source": "### `get_json`, `fmt_date`, `speed_of`, `outcome_for` and `method_of`\n\nThe GET wrappers, date formatter and speed bucketing match the other\nnotebooks. `outcome_for` classifies win/loss/draw from both players'\n`result` fields; `method_of` returns the termination label — the loser's\nresult for decisive games, the shared draw-method for draws — normalised\nto a small taxonomy (`mate`, `resign`, `flag`, `abandon`, `agree`,\n`repetition`, `insufficient`, `stalemate`, `other`).\n",
+      "metadata": {},
+      "outputs": []
+    },
+    {
+      "id": "cell-5",
+      "cell_type": "code",
+      "source": "def get_json_opt(url):\n    try:\n        req = Request(url, headers={\"User-Agent\": \"chess-endings-notebook/0.1\"})\n        with urlopen(req, timeout=60) as r:\n            return json.loads(r.read())\n    except Exception:\n        return None\n\ndef get_json(url):\n    data = get_json_opt(url)\n    if data is None:\n        raise RuntimeError(f\"get_json failed: {url}\")\n    return data\n\ndef fmt_date(seconds):\n    if not seconds:\n        return \"\"\n    return datetime.fromtimestamp(int(seconds), tz=timezone.utc).strftime(\"%Y-%m-%d\")\n\ndef speed_of(time_control):\n    base = (time_control or \"\").split(\"+\")[0].strip()\n    if not base or not base.isdigit():\n        return \"-\"\n    secs = int(base)\n    if secs < 180:\n        return \"bullet\"\n    if secs < 600:\n        return \"blitz\"\n    if secs < 900:\n        return \"rapid\"\n    return \"daily\"\n\ndef outcome_for(user_result, opp_result):\n    if user_result in WIN_RESULTS:\n        return \"win\"\n    if opp_result in WIN_RESULTS:\n        return \"loss\"\n    if user_result in DRAW_RESULTS or opp_result in DRAW_RESULTS:\n        return \"draw\"\n    return \"loss\"\n\ndef method_of(raw):\n    return {\n        \"checkmated\": \"mate\",\n        \"resigned\": \"resign\",\n        \"timeout\": \"flag\",\n        \"abandoned\": \"abandon\",\n        \"agreed\": \"agree\",\n        \"repetition\": \"repetition\",\n        \"insufficient\": \"insufficient\",\n        \"stalemate\": \"stalemate\",\n        \"startingposition\": \"startpos\",\n        \"timevsinsufficient\": \"flag_vs_material\",\n        \"timeoutvsinsufficient\": \"flag_vs_material\",\n    }.get(raw, \"other\")\n\ndef iso_now():\n    return datetime.now(timezone.utc).strftime(\"%Y-%m-%dT%H:%M:%S+00:00\")\n",
+      "metadata": {},
+      "execution_count": 2,
+      "outputs": []
+    },
+    {
+      "id": "cell-6",
+      "cell_type": "markdown",
+      "source": "## Fetch the profile and archive list\n\n`GET /player/{user}` resolves the canonical username and\n`GET /player/{user}/games/archives` lists every monthly archive — the\nsame scan the other archive notebooks perform.\n",
+      "metadata": {},
+      "outputs": []
+    },
+    {
+      "id": "cell-7",
+      "cell_type": "code",
+      "source": "profile = get_json(f\"{BASE}/player/{USER}\")\ncanonical = profile.get(\"username\") or USER\nprint(f\"Player: {canonical} ({profile.get('name', '')})\")\n\narch_resp = get_json(f\"{BASE}/player/{canonical}/games/archives\")\narchives = sorted(arch_resp.get(\"archives\") or [])\nprint(f\"Archives to scan: {len(archives)}\")\n",
+      "metadata": {},
+      "execution_count": 3,
+      "outputs": [
+        {
+          "type": "text",
+          "text": "Player: redeyesdarknessmetaldrago (Hieu Doan)\nArchives to scan: 54\n"
+        }
+      ]
+    },
+    {
+      "id": "cell-8",
+      "cell_type": "markdown",
+      "source": "## Scan archives into ending records\n\n`scan_archive` keeps one record per game involving `USER`: outcome\n(win/loss/draw), the user colour, speed, and the termination label —\n`method_of` applied to the loser's `result` for decisive games or the\nshared draw-method string for draws. Records are sorted by `end_time`.\n",
+      "metadata": {},
+      "outputs": []
+    },
+    {
+      "id": "cell-9",
+      "cell_type": "code",
+      "source": "def scan_archive(url, user_lower):\n    data = get_json_opt(url)\n    if data is None:\n        print(f\"  archive failed {url}\")\n        return []\n    found = []\n    for g in data.get(\"games\") or []:\n        white = g.get(\"white\") or {}\n        black = g.get(\"black\") or {}\n        wuser = (white.get(\"username\") or \"\").lower() == user_lower\n        buser = (black.get(\"username\") or \"\").lower() == user_lower\n        if not (wuser or buser):\n            continue\n        me, opp, color = (white, black, \"white\") if wuser else (black, white, \"black\")\n        ures = me.get(\"result\") or \"\"\n        ores = opp.get(\"result\") or \"\"\n        outcome = outcome_for(ures, ores)\n        # termination: loser's method for decisive games, shared draw\n        # method for draws (both sides carry the same string).\n        if outcome == \"draw\":\n            raw = ures if ures in DRAW_RESULTS else ores\n        elif outcome == \"win\":\n            raw = ores\n        else:\n            raw = ures\n        ts = g.get(\"end_time\") or 0\n        found.append({\n            \"ts\": ts,\n            \"date\": fmt_date(ts),\n            \"outcome\": outcome,\n            \"color\": color,\n            \"speed\": speed_of(g.get(\"time_control\") or \"\"),\n            \"method\": method_of(raw),\n            \"url\": g.get(\"url\") or \"\",\n        })\n    return found\n",
+      "metadata": {},
+      "execution_count": 4,
+      "outputs": []
+    },
+    {
+      "id": "cell-10",
+      "cell_type": "markdown",
+      "source": "## Aggregate all endings\n\nRun the scan, then bucket every game by `method` — the full taxonomy\ncount. `pct` is each method's share of all games.\n",
+      "metadata": {},
+      "outputs": []
+    },
+    {
+      "id": "cell-11",
+      "cell_type": "code",
+      "source": "user_lower = canonical.lower()\nendings = []\nwith ThreadPoolExecutor(max_workers=MAX_WORKERS) as ex:\n    for chunk in ex.map(lambda u: scan_archive(u, user_lower), archives):\n        endings.extend(chunk)\nendings.sort(key=lambda e: e[\"ts\"])\nprint(f\"Games analysed: {len(endings):,}\")\n\nby_method = defaultdict(int)\nfor e in endings:\n    by_method[e[\"method\"]] += 1\ntotal = len(endings)\n\nMETHOD_ORDER = [\"mate\", \"resign\", \"flag\", \"abandon\", \"agree\", \"repetition\",\n                \"insufficient\", \"stalemate\", \"startpos\", \"flag_vs_material\", \"other\"]\nby_method_json = {\n    m: {\"games\": by_method[m], \"pct\": r1(by_method[m] / total * 100.0)}\n    for m in METHOD_ORDER if m in by_method\n}\nprint(json.dumps(by_method_json, indent=2))\n",
+      "metadata": {},
+      "execution_count": 5,
+      "outputs": [
+        {
+          "type": "text",
+          "text": "Games analysed: 40,924\n{\n  \"mate\": {\n    \"games\": 7236,\n    \"pct\": 17.7\n  },\n  \"resign\": {\n    \"games\": 16292,\n    \"pct\": 39.8\n  },\n  \"flag\": {\n    \"games\": 13917,\n    \"pct\": 34.0\n  },\n  \"abandon\": {\n    \"games\": 347,\n    \"pct\": 0.8\n  },\n  \"agree\": {\n    \"games\": 111,\n    \"pct\": 0.3\n  },\n  \"repetition\": {\n    \"games\": 1617,\n    \"pct\": 4.0\n  },\n  \"insufficient\": {\n    \"games\": 477,\n    \"pct\": 1.2\n  },\n  \"stalemate\": {\n    \"games\": 317,\n    \"pct\": 0.8\n  },\n  \"flag_vs_material\": {\n    \"games\": 600,\n    \"pct\": 1.5\n  },\n  \"other\": {\n    \"games\": 10,\n    \"pct\": 0.0\n  }\n}\n"
+        }
+      ]
+    },
+    {
+      "id": "cell-12",
+      "cell_type": "markdown",
+      "source": "## Win/loss/draw outcomes\n\n`outcomes` splits games by result and cross-tabulates method within\neach outcome — e.g. of the player's wins, how many were by mate vs\nresignation vs flag; of their losses, the same. This is the asymmetry\nthe intro promised.\n",
+      "metadata": {},
+      "outputs": []
+    },
+    {
+      "id": "cell-13",
+      "cell_type": "code",
+      "source": "by_outcome = defaultdict(lambda: {\"games\": 0, \"methods\": defaultdict(int)})\nfor e in endings:\n    agg = by_outcome[e[\"outcome\"]]\n    agg[\"games\"] += 1\n    agg[\"methods\"][e[\"method\"]] += 1\n\noutcomes_json = {}\nfor outcome in [\"win\", \"loss\", \"draw\"]:\n    agg = by_outcome.get(outcome)\n    if not agg:\n        continue\n    ms = {}\n    for k in sorted(agg[\"methods\"], key=lambda k: -agg[\"methods\"][k]):\n        ms[k] = {\"games\": agg[\"methods\"][k],\n                 \"pct\": r1(agg[\"methods\"][k] / agg[\"games\"] * 100.0)}\n    outcomes_json[outcome] = {\"games\": agg[\"games\"], \"methods\": ms}\nprint(json.dumps(outcomes_json, indent=2))\n",
+      "metadata": {},
+      "execution_count": 6,
+      "outputs": [
+        {
+          "type": "text",
+          "text": "{\n  \"win\": {\n    \"games\": 19923,\n    \"methods\": {\n      \"flag\": {\n        \"games\": 9216,\n        \"pct\": 46.3\n      },\n      \"resign\": {\n        \"games\": 6800,\n        \"pct\": 34.1\n      },\n      \"mate\": {\n        \"games\": 3631,\n        \"pct\": 18.2\n      },\n      \"abandon\": {\n        \"games\": 276,\n        \"pct\": 1.4\n      }\n    }\n  },\n  \"loss\": {\n    \"games\": 17879,\n    \"methods\": {\n      \"resign\": {\n        \"games\": 9492,\n        \"pct\": 53.1\n      },\n      \"flag\": {\n        \"games\": 4701,\n        \"pct\": 26.3\n      },\n      \"mate\": {\n        \"games\": 3605,\n        \"pct\": 20.2\n      },\n      \"abandon\": {\n        \"games\": 71,\n        \"pct\": 0.4\n      },\n      \"other\": {\n        \"games\": 10,\n        \"pct\": 0.1\n      }\n    }\n  },\n  \"draw\": {\n    \"games\": 3122,\n    \"methods\": {\n      \"repetition\": {\n        \"games\": 1617,\n        \"pct\": 51.8\n      },\n      \"flag_vs_material\": {\n        \"games\": 600,\n        \"pct\": 19.2\n      },\n      \"insufficient\": {\n        \"games\": 477,\n        \"pct\": 15.3\n      },\n      \"stalemate\": {\n        \"games\": 317,\n        \"pct\": 10.2\n      },\n      \"agree\": {\n        \"games\": 111,\n        \"pct\": 3.6\n      }\n    }\n  }\n}\n"
+        }
+      ]
+    },
+    {
+      "id": "cell-14",
+      "cell_type": "markdown",
+      "source": "## By speed and colour\n\n`by_speed` and `by_color` give the same method breakdown per bucket —\nflag rates should climb as time control shrinks, and White/Black may\ndiffer in mate and resignation shares.\n",
+      "metadata": {},
+      "outputs": []
+    },
+    {
+      "id": "cell-15",
+      "cell_type": "code",
+      "source": "def breakdown(rows):\n    counts = defaultdict(int)\n    n = 0\n    for e in rows:\n        counts[e[\"method\"]] += 1\n        n += 1\n    return {k: {\"games\": counts[k],\n                \"pct\": r1(counts[k] / n * 100.0) if n else 0.0}\n            for k in sorted(counts, key=lambda k: -counts[k])}\n\nby_speed = {}\nfor sp in SPEEDS:\n    rows = [e for e in endings if e[\"speed\"] == sp]\n    if rows:\n        by_speed[sp] = {\"games\": len(rows), \"methods\": breakdown(rows)}\n\nby_color = {}\nfor color in [\"white\", \"black\"]:\n    rows = [e for e in endings if e[\"color\"] == color]\n    if rows:\n        by_color[color] = {\"games\": len(rows), \"methods\": breakdown(rows)}\nprint(json.dumps(by_speed, indent=2))\nprint(json.dumps(by_color, indent=2))\n",
+      "metadata": {},
+      "execution_count": 7,
+      "outputs": [
+        {
+          "type": "text",
+          "text": "{\n  \"bullet\": {\n    \"games\": 33377,\n    \"methods\": {\n      \"flag\": {\n        \"games\": 12751,\n        \"pct\": 38.2\n      },\n      \"resign\": {\n        \"games\": 12083,\n        \"pct\": 36.2\n      },\n      \"mate\": {\n        \"games\": 5967,\n        \"pct\": 17.9\n      },\n      \"repetition\": {\n        \"games\": 1167,\n        \"pct\": 3.5\n      },\n      \"flag_vs_material\": {\n        \"games\": 530,\n        \"pct\": 1.6\n      },\n      \"insufficient\": {\n        \"games\": 353,\n        \"pct\": 1.1\n      },\n      \"stalemate\": {\n        \"games\": 260,\n        \"pct\": 0.8\n      },\n      \"abandon\": {\n        \"games\": 212,\n        \"pct\": 0.6\n      },\n      \"agree\": {\n        \"games\": 49,\n        \"pct\": 0.1\n      },\n      \"other\": {\n        \"games\": 5,\n        \"pct\": 0.0\n      }\n    }\n  },\n  \"blitz\": {\n    \"games\": 6652,\n    \"methods\": {\n      \"resign\": {\n        \"games\": 3656,\n        \"pct\": 55.0\n      },\n      \"mate\": {\n        \"games\": 1122,\n        \"pct\": 16.9\n      },\n      \"flag\": {\n        \"games\": 1094,\n        \"pct\": 16.4\n      },\n      \"repetition\": {\n        \"games\": 390,\n        \"pct\": 5.9\n      },\n      \"abandon\": {\n        \"games\": 116,\n        \"pct\": 1.7\n      },\n      \"insufficient\": {\n        \"games\": 110,\n        \"pct\": 1.7\n      },\n      \"flag_vs_material\": {\n        \"games\": 68,\n        \"pct\": 1.0\n      },\n      \"stalemate\": {\n        \"games\": 48,\n        \"pct\": 0.7\n      },\n      \"agree\": {\n        \"games\": 44,\n        \"pct\": 0.7\n      },\n      \"other\": {\n        \"games\": 4,\n        \"pct\": 0.1\n      }\n    }\n  },\n  \"rapid\": {\n    \"games\": 822,\n    \"methods\": {\n      \"resign\": {\n        \"games\": 527,\n        \"pct\": 64.1\n      },\n      \"mate\": {\n        \"games\": 130,\n        \"pct\": 15.8\n      },\n      \"repetition\": {\n        \"games\": 57,\n        \"pct\": 6.9\n      },\n      \"flag\": {\n        \"games\": 51,\n        \"pct\": 6.2\n      },\n      \"abandon\": {\n        \"games\": 18,\n        \"pct\": 2.2\n      },\n      \"insufficient\": {\n        \"games\": 14,\n        \"pct\": 1.7\n      },\n      \"agree\": {\n        \"games\": 13,\n        \"pct\": 1.6\n      },\n      \"stalemate\": {\n        \"games\": 9,\n        \"pct\": 1.1\n      },\n      \"flag_vs_material\": {\n        \"games\": 2,\n        \"pct\": 0.2\n      },\n      \"other\": {\n        \"games\": 1,\n        \"pct\": 0.1\n      }\n    }\n  },\n  \"daily\": {\n    \"games\": 3,\n    \"methods\": {\n      \"abandon\": {\n        \"games\": 1,\n        \"pct\": 33.3\n      },\n      \"resign\": {\n        \"games\": 1,\n        \"pct\": 33.3\n      },\n      \"mate\": {\n        \"games\": 1,\n        \"pct\": 33.3\n      }\n    }\n  },\n  \"-\": {\n    \"games\": 70,\n    \"methods\": {\n      \"resign\": {\n        \"games\": 25,\n        \"pct\": 35.7\n      },\n      \"flag\": {\n        \"games\": 21,\n        \"pct\": 30.0\n      },\n      \"mate\": {\n        \"games\": 16,\n        \"pct\": 22.9\n      },\n      \"agree\": {\n        \"games\": 5,\n        \"pct\": 7.1\n      },\n      \"repetition\": {\n        \"games\": 3,\n        \"pct\": 4.3\n      }\n    }\n  }\n}\n{\n  \"white\": {\n    \"games\": 20459,\n    \"methods\": {\n      \"resign\": {\n        \"games\": 8143,\n        \"pct\": 39.8\n      },\n      \"flag\": {\n        \"games\": 6958,\n        \"pct\": 34.0\n      },\n      \"mate\": {\n        \"games\": 3543,\n        \"pct\": 17.3\n      },\n      \"repetition\": {\n        \"games\": 904,\n        \"pct\": 4.4\n      },\n      \"flag_vs_material\": {\n        \"games\": 303,\n        \"pct\": 1.5\n      },\n      \"insufficient\": {\n        \"games\": 228,\n        \"pct\": 1.1\n      },\n      \"stalemate\": {\n        \"games\": 162,\n        \"pct\": 0.8\n      },\n      \"abandon\": {\n        \"games\": 154,\n        \"pct\": 0.8\n      },\n      \"agree\": {\n        \"games\": 57,\n        \"pct\": 0.3\n      },\n      \"other\": {\n        \"games\": 7,\n        \"pct\": 0.0\n      }\n    }\n  },\n  \"black\": {\n    \"games\": 20465,\n    \"methods\": {\n      \"resign\": {\n        \"games\": 8149,\n        \"pct\": 39.8\n      },\n      \"flag\": {\n        \"games\": 6959,\n        \"pct\": 34.0\n      },\n      \"mate\": {\n        \"games\": 3693,\n        \"pct\": 18.0\n      },\n      \"repetition\": {\n        \"games\": 713,\n        \"pct\": 3.5\n      },\n      \"flag_vs_material\": {\n        \"games\": 297,\n        \"pct\": 1.5\n      },\n      \"insufficient\": {\n        \"games\": 249,\n        \"pct\": 1.2\n      },\n      \"abandon\": {\n        \"games\": 193,\n        \"pct\": 0.9\n      },\n      \"stalemate\": {\n        \"games\": 155,\n        \"pct\": 0.8\n      },\n      \"agree\": {\n        \"games\": 54,\n        \"pct\": 0.3\n      },\n      \"other\": {\n        \"games\": 3,\n        \"pct\": 0.0\n      }\n    }\n  }\n}\n"
+        }
+      ]
+    },
+    {
+      "id": "cell-16",
+      "cell_type": "markdown",
+      "source": "## Signature endings\n\n`signature` finds the most recent game for each termination method —\nthe \"how did my last flag loss happen\" question answered with a date,\ncolour, speed and the game's chess.com URL (the archive JSON carries\n`url` per game, stored on each ending record).\n",
+      "metadata": {},
+      "outputs": []
+    },
+    {
+      "id": "cell-17",
+      "cell_type": "code",
+      "source": "last_by_method = {}\nfor e in endings:          # sorted by ts → last wins\n    last_by_method[e[\"method\"]] = e\n\nsignature = [{\n    \"method\": m,\n    \"date\": last_by_method[m][\"date\"],\n    \"outcome\": last_by_method[m][\"outcome\"],\n    \"speed\": last_by_method[m][\"speed\"],\n    \"color\": last_by_method[m][\"color\"],\n    \"url\": last_by_method[m][\"url\"],\n} for m in METHOD_ORDER if m in last_by_method]\nprint(json.dumps(signature, indent=2))\n",
+      "metadata": {},
+      "execution_count": 8,
+      "outputs": [
+        {
+          "type": "text",
+          "text": "[\n  {\n    \"method\": \"mate\",\n    \"date\": \"2026-11-30\",\n    \"outcome\": \"loss\",\n    \"speed\": \"bullet\",\n    \"color\": \"white\",\n    \"url\": \"https://www.chess.com/game/live/188397839770\"\n  },\n  {\n    \"method\": \"resign\",\n    \"date\": \"2026-11-30\",\n    \"outcome\": \"loss\",\n    \"speed\": \"bullet\",\n    \"color\": \"black\",\n    \"url\": \"https://www.chess.com/game/live/188397970272\"\n  },\n  {\n    \"method\": \"flag\",\n    \"date\": \"2026-11-30\",\n    \"outcome\": \"loss\",\n    \"speed\": \"bullet\",\n    \"color\": \"black\",\n    \"url\": \"https://www.chess.com/game/live/188399186268\"\n  },\n  {\n    \"method\": \"abandon\",\n    \"date\": \"2026-11-30\",\n    \"outcome\": \"win\",\n    \"speed\": \"bullet\",\n    \"color\": \"white\",\n    \"url\": \"https://www.chess.com/game/live/188386162424\"\n  },\n  {\n    \"method\": \"agree\",\n    \"date\": \"2026-10-12\",\n    \"outcome\": \"draw\",\n    \"speed\": \"bullet\",\n    \"color\": \"white\",\n    \"url\": \"https://www.chess.com/game/live/185216073994\"\n  },\n  {\n    \"method\": \"repetition\",\n    \"date\": \"2026-11-28\",\n    \"outcome\": \"draw\",\n    \"speed\": \"bullet\",\n    \"color\": \"black\",\n    \"url\": \"https://www.chess.com/game/live/188253741042\"\n  },\n  {\n    \"method\": \"insufficient\",\n    \"date\": \"2026-11-30\",\n    \"outcome\": \"draw\",\n    \"speed\": \"bullet\",\n    \"color\": \"black\",\n    \"url\": \"https://www.chess.com/game/live/188385331736\"\n  },\n  {\n    \"method\": \"stalemate\",\n    \"date\": \"2026-11-28\",\n    \"outcome\": \"draw\",\n    \"speed\": \"bullet\",\n    \"color\": \"black\",\n    \"url\": \"https://www.chess.com/game/live/188224661990\"\n  },\n  {\n    \"method\": \"flag_vs_material\",\n    \"date\": \"2026-11-29\",\n    \"outcome\": \"draw\",\n    \"speed\": \"bullet\",\n    \"color\": \"white\",\n    \"url\": \"https://www.chess.com/game/live/188318104372\"\n  },\n  {\n    \"method\": \"other\",\n    \"date\": \"2026-11-26\",\n    \"outcome\": \"loss\",\n    \"speed\": \"bullet\",\n    \"color\": \"black\",\n    \"url\": \"https://www.chess.com/game/live/188062350886\"\n  }\n]\n"
+        }
+      ]
+    },
+    {
+      "id": "cell-18",
+      "cell_type": "markdown",
+      "source": "## Summary and payloads\n\n`summary` rolls up the headline numbers; the payload write emits\n`{user}_endings.json` (full method/outcome/speed/colour breakdowns +\nsignature endings) and `{user}_endings_summary.json` (aggregates only).\n",
+      "metadata": {},
+      "outputs": []
+    },
+    {
+      "id": "cell-19",
+      "cell_type": "code",
+      "source": "n = len(endings)\ndecisive = sum(1 for e in endings if e[\"outcome\"] != \"draw\")\nwins = sum(1 for e in endings if e[\"outcome\"] == \"win\")\ndraws = sum(1 for e in endings if e[\"outcome\"] == \"draw\")\nsummary = {\n    \"player\": canonical,\n    \"games\": n,\n    \"wins\": wins,\n    \"draws\": draws,\n    \"losses\": n - wins - draws,\n    \"decisive_pct\": r1(decisive / n * 100.0) if n else 0.0,\n    \"top_methods\": by_method_json,\n    \"generated\": iso_now(),\n}\nprint(json.dumps(summary, indent=2))\n",
+      "metadata": {},
+      "execution_count": 9,
+      "outputs": [
+        {
+          "type": "text",
+          "text": "{\n  \"player\": \"redeyesdarknessmetaldrago\",\n  \"games\": 40924,\n  \"wins\": 19923,\n  \"draws\": 3122,\n  \"losses\": 17879,\n  \"decisive_pct\": 92.4,\n  \"top_methods\": {\n    \"mate\": {\n      \"games\": 7236,\n      \"pct\": 17.7\n    },\n    \"resign\": {\n      \"games\": 16292,\n      \"pct\": 39.8\n    },\n    \"flag\": {\n      \"games\": 13917,\n      \"pct\": 34.0\n    },\n    \"abandon\": {\n      \"games\": 347,\n      \"pct\": 0.8\n    },\n    \"agree\": {\n      \"games\": 111,\n      \"pct\": 0.3\n    },\n    \"repetition\": {\n      \"games\": 1617,\n      \"pct\": 4.0\n    },\n    \"insufficient\": {\n      \"games\": 477,\n      \"pct\": 1.2\n    },\n    \"stalemate\": {\n      \"games\": 317,\n      \"pct\": 0.8\n    },\n    \"flag_vs_material\": {\n      \"games\": 600,\n      \"pct\": 1.5\n    },\n    \"other\": {\n      \"games\": 10,\n      \"pct\": 0.0\n    }\n  },\n  \"generated\": \"2026-12-01T11:21:14+00:00\"\n}\n"
+        }
+      ]
+    },
+    {
+      "id": "cell-20",
+      "cell_type": "markdown",
+      "source": "## Write the payloads\n",
+      "metadata": {},
+      "outputs": []
+    },
+    {
+      "id": "cell-21",
+      "cell_type": "code",
+      "source": "slug = \"\".join(c for c in canonical.lower() if c.isalnum())\n\nplayer_json = {\n    \"username\": canonical,\n    \"name\": profile.get(\"name\") or \"\",\n    \"country\": profile.get(\"country\") or \"\",\n    \"url\": profile.get(\"url\") or \"\",\n}\n\npayload = {\n    \"player\": player_json,\n    \"summary\": summary,\n    \"by_method\": by_method_json,\n    \"outcomes\": outcomes_json,\n    \"by_speed\": by_speed,\n    \"by_color\": by_color,\n    \"signature\": signature,\n    \"archives_scanned\": len(archives),\n}\n\nout = DATA_DIR / f\"{slug}_endings.json\"\nout.write_text(json.dumps(payload, indent=2) + \"\\n\")\nprint(out)\n\nslim = {\n    \"player\": canonical,\n    \"summary\": payload[\"summary\"],\n    \"by_method\": payload[\"by_method\"],\n    \"outcomes\": payload[\"outcomes\"],\n}\nout2 = DATA_DIR / f\"{slug}_endings_summary.json\"\nout2.write_text(json.dumps(slim, indent=2) + \"\\n\")\nprint(out2)\n",
+      "metadata": {},
+      "execution_count": 10,
+      "outputs": [
+        {
+          "type": "text",
+          "text": "/Users/hieudoan/git/github.com/hieudoanm/chess.com/packages/landing/mars/posts/python/data/redeyesdarknessmetaldrago_endings.json\n/Users/hieudoan/git/github.com/hieudoanm/chess.com/packages/landing/mars/posts/python/data/redeyesdarknessmetaldrago_endings_summary.json\n"
+        }
+      ]
+    },
+    {
+      "id": "cell-22",
+      "cell_type": "markdown",
+      "source": "## Results summary\n\nA compact text recap — games, decisive rate, top three methods — for\nscanning notebook output without opening the JSON payloads.\n",
+      "metadata": {},
+      "outputs": []
+    },
+    {
+      "id": "cell-23",
+      "cell_type": "code",
+      "source": "print(f\"{canonical}: {len(endings):,} games, \"\n      f\"{decisive / max(n, 1) * 100:.1f}% decisive\")\nfor m in METHOD_ORDER[:5]:\n    if m in by_method:\n        print(f\"  {m}: {by_method[m]:,} ({by_method[m] / total * 100:.1f}%)\")\n",
+      "metadata": {},
+      "execution_count": 11,
+      "outputs": [
+        {
+          "type": "text",
+          "text": "redeyesdarknessmetaldrago: 40,924 games, 92.4% decisive\n  mate: 7,236 (17.7%)\n  resign: 16,292 (39.8%)\n  flag: 13,917 (34.0%)\n  abandon: 347 (0.8%)\n  agree: 111 (0.3%)\n"
+        }
+      ]
+    },
+    {
+      "id": "cell-24",
+      "cell_type": "markdown",
+      "source": "## How it works\n\n- `GET /player/{user}/games/archives` lists monthly archives; each\n  archive's `games` JSON is scanned in parallel keeping outcome, colour,\n  speed and termination per game.\n- `outcome_for` classifies from both players' `result` fields;\n  `method_of` normalises the loser's result (decisive) or the shared\n  draw-method string into the taxonomy.\n- Breakdowns: overall methods, method-within-outcome, per-speed and\n  per-colour; `signature` keeps the most recent game per method.\n- Payloads: `data/<user>_endings.json` (full report) and\n  `data/<user>_endings_summary.json` (aggregates only).\n\nHonest gaps: `result` names the method, not the move count — no mate-in-N\ndistinction; `abandoned` mixes connection losses with rage-quits; games\ndecided by unrecorded threefold claims never appear; variant games use\nthe same `result` vocabulary so they fold into the same buckets.\n",
+      "metadata": {},
+      "outputs": []
+    }
+  ]
+}

@@ -1,0 +1,248 @@
+{
+  "format_version": 2,
+  "metadata": {
+    "title": "chess.com - Streaks",
+    "language": "python"
+  },
+  "cells": [
+    {
+      "id": "cell-1",
+      "cell_type": "markdown",
+      "source": "# chess.com Streaks\n\nHow consistently does a Chess.com player actually play? This notebook\nrebuilds the daily-activity picture from the public game archives:\n\n- **Streaks** — current and longest consecutive-day playing streaks.\n- **Volume** — total games, active days, games per active day, and the\n  busiest single day.\n- **Rhythm** — games by weekday and by hour (UTC), plus a per-month\n  volume timeline.\n- **Gaps** — the longest stretches without a game and the most recent\n  one.\n- **Speed mix** — which time controls dominate each day-of-week.\n\nSet `USER` in the setup cell, then run the cells top to bottom. Payloads\nare written to `data/` as JSON for the static site.\n\nHonest gaps: archives only contain *rated and casual games played on\nchess.com* — puzzles, lessons and games played elsewhere do not appear,\nso a \"streak\" here means days with at least one recorded game, not days\nthe player sat down to play anything at all.\n",
+      "metadata": {},
+      "outputs": []
+    },
+    {
+      "id": "cell-2",
+      "cell_type": "markdown",
+      "source": "## Setup\n\nImports and shared configuration. `USER` is the Chess.com username;\n`BASE` is the public API root; `MAX_WORKERS` bounds the parallel archive\nfetches; `MAX_DAYS_DETAIL` caps the per-day payload rows; `DATA_DIR` is\nwhere payloads are written.\n\nHelpers match the other chess.com notebooks: `get_json_opt`/`get_json`\nare the GET wrappers, `fmt_date` renders epoch seconds as `YYYY-MM-DD`,\nand `speed_of` buckets `base+increment` into bullet/blitz/rapid/daily.\nPython's `round` already uses banker's rounding, so `r1` is a one-liner.\n",
+      "metadata": {},
+      "outputs": []
+    },
+    {
+      "id": "cell-3",
+      "cell_type": "code",
+      "source": "import json\nfrom collections import defaultdict\nfrom concurrent.futures import ThreadPoolExecutor\nfrom datetime import datetime, timezone\nfrom pathlib import Path\nfrom urllib.request import Request, urlopen\n\nUSER = \"RedEyesDarknessMetalDrago\"\nBASE = \"https://api.chess.com/pub\"\nMAX_WORKERS = 8\nMAX_DAYS_DETAIL = 400   # per-day rows shipped in the payload\nDATA_DIR = Path.cwd() / \"data\"\nDATA_DIR.mkdir(exist_ok=True)\n\nSPEEDS = [\"bullet\", \"blitz\", \"rapid\", \"daily\", \"-\"]\n\ndef r1(x):\n    return round(x, 1)\n",
+      "metadata": {},
+      "execution_count": 1,
+      "outputs": []
+    },
+    {
+      "id": "cell-4",
+      "cell_type": "markdown",
+      "source": "### `get_json`, `fmt_date` and `speed_of`\n\n`get_json_opt`/`get_json` are the GET wrappers; `fmt_date` renders epoch\nseconds; `speed_of` buckets `base+increment` into bullet/blitz/rapid/\ndaily — the same bucketing the other notebooks use.\n",
+      "metadata": {},
+      "outputs": []
+    },
+    {
+      "id": "cell-5",
+      "cell_type": "code",
+      "source": "def get_json_opt(url):\n    try:\n        req = Request(url, headers={\"User-Agent\": \"chess-streaks-notebook/0.1\"})\n        with urlopen(req, timeout=60) as r:\n            return json.loads(r.read())\n    except Exception:\n        return None\n\ndef get_json(url):\n    data = get_json_opt(url)\n    if data is None:\n        raise RuntimeError(f\"get_json failed: {url}\")\n    return data\n\ndef fmt_date(seconds):\n    if not seconds:\n        return \"\"\n    return datetime.fromtimestamp(int(seconds), tz=timezone.utc).strftime(\"%Y-%m-%d\")\n\ndef speed_of(time_control):\n    base = (time_control or \"\").split(\"+\")[0].strip()\n    if not base or not base.isdigit():\n        return \"-\"\n    secs = int(base)\n    if secs < 180:\n        return \"bullet\"\n    if secs < 600:\n        return \"blitz\"\n    if secs < 900:\n        return \"rapid\"\n    return \"daily\"\n\ndef iso_now():\n    return datetime.now(timezone.utc).strftime(\"%Y-%m-%dT%H:%M:%S+00:00\")\n",
+      "metadata": {},
+      "execution_count": 2,
+      "outputs": []
+    },
+    {
+      "id": "cell-6",
+      "cell_type": "markdown",
+      "source": "## Fetch the profile and archive list\n\n`GET /player/{user}` resolves the canonical username and\n`GET /player/{user}/games/archives` lists every monthly archive. Each\narchive URL returns a JSON blob whose `games` array carries `end_time`,\n`time_control`, `rated` and the players — everything the activity\nanalysis needs without touching PGNs.\n",
+      "metadata": {},
+      "outputs": []
+    },
+    {
+      "id": "cell-7",
+      "cell_type": "code",
+      "source": "profile = get_json(f\"{BASE}/player/{USER}\")\ncanonical = profile.get(\"username\") or USER\nprint(f\"Player: {canonical} ({profile.get('name', '')})\")\n\narch_resp = get_json(f\"{BASE}/player/{canonical}/games/archives\")\narchives = sorted(arch_resp.get(\"archives\") or [])\nprint(f\"Archives to scan: {len(archives)}\")\n",
+      "metadata": {},
+      "execution_count": 3,
+      "outputs": [
+        {
+          "type": "text",
+          "text": "Player: redeyesdarknessmetaldrago (Hieu Doan)\nArchives to scan: 54\n"
+        }
+      ]
+    },
+    {
+      "id": "cell-8",
+      "cell_type": "markdown",
+      "source": "## Scan archives into day buckets\n\n`scan_archive` flattens each archive's games into `(end_time, speed,\nrated)` triples — only games involving `USER` are kept. `ThreadPoolExecutor`\nfetches all archives in parallel; the triples are then bucketed by UTC\ncalendar day (`ts // 86400`) into `days: {day_num: agg}` where the key is\ndays-since-epoch. Sorting by day number makes streak detection a simple\nwalk.\n",
+      "metadata": {},
+      "outputs": []
+    },
+    {
+      "id": "cell-9",
+      "cell_type": "code",
+      "source": "def scan_archive(url, user_lower):\n    data = get_json_opt(url)\n    if data is None:\n        print(f\"  archive failed {url}\")\n        return []\n    found = []\n    for g in data.get(\"games\") or []:\n        white = g.get(\"white\") or {}\n        black = g.get(\"black\") or {}\n        wuser = (white.get(\"username\") or \"\").lower() == user_lower\n        buser = (black.get(\"username\") or \"\").lower() == user_lower\n        if not (wuser or buser):\n            continue\n        rated = g.get(\"rated\")\n        rated = True if rated is None else bool(rated)\n        found.append({\n            \"ts\": g.get(\"end_time\") or 0,\n            \"speed\": speed_of(g.get(\"time_control\") or \"\"),\n            \"rated\": rated,\n        })\n    return found\n",
+      "metadata": {},
+      "execution_count": 4,
+      "outputs": []
+    },
+    {
+      "id": "cell-10",
+      "cell_type": "markdown",
+      "source": "## Bucket games by day\n\nRun the scan, then aggregate per UTC day: total games, rated games, and\na per-speed count. `days` maps `day_num → {games, rated, speeds}`;\n`sorted_days` is the ordered key list driving every streak and gap\ncalculation.\n",
+      "metadata": {},
+      "outputs": []
+    },
+    {
+      "id": "cell-11",
+      "cell_type": "code",
+      "source": "user_lower = canonical.lower()\nplays = []\nwith ThreadPoolExecutor(max_workers=MAX_WORKERS) as ex:\n    for chunk in ex.map(lambda u: scan_archive(u, user_lower), archives):\n        plays.extend(chunk)\nplays.sort(key=lambda p: p[\"ts\"])\nprint(f\"Games analysed: {len(plays):,}\")\n\ndays = {}\nfor p in plays:\n    day = p[\"ts\"] // 86400\n    agg = days.setdefault(day, {\"games\": 0, \"rated\": 0, \"speeds\": defaultdict(int)})\n    agg[\"games\"] += 1\n    if p[\"rated\"]:\n        agg[\"rated\"] += 1\n    agg[\"speeds\"][p[\"speed\"]] += 1\nsorted_days = sorted(days)\nprint(f\"Active days: {len(sorted_days):,}\")\n",
+      "metadata": {},
+      "execution_count": 5,
+      "outputs": [
+        {
+          "type": "text",
+          "text": "Games analysed: 40,924\nActive days: 1,264\n"
+        }
+      ]
+    },
+    {
+      "id": "cell-12",
+      "cell_type": "markdown",
+      "source": "## Streaks and gaps\n\nWalk the sorted day keys once: a *run* is a maximal sequence of\nconsecutive day numbers. `current_streak` is the run containing the\nmost recent active day (it still counts back from the last active day\neven if today has no game yet); `longest_streak` is the longest run\nanywhere; `longest_gap` is the biggest jump between consecutive active\ndays.\n",
+      "metadata": {},
+      "outputs": []
+    },
+    {
+      "id": "cell-13",
+      "cell_type": "code",
+      "source": "# Build runs of consecutive day numbers.\nruns = []\nfor d in sorted_days:\n    if runs and d == runs[-1][\"end\"] + 1:\n        runs[-1][\"end\"] = d\n        runs[-1][\"days\"] += 1\n    else:\n        runs.append({\"start\": d, \"end\": d, \"days\": 1})\n\nnow_day = int(datetime.now(timezone.utc).timestamp()) // 86400\nlongest = max(runs, key=lambda r: r[\"days\"]) if runs else None\nif runs:\n    last = runs[-1][\"end\"]\n    alive = now_day - last <= 1\n    current = {\"days\": runs[-1][\"days\"], \"alive\": alive,\n               \"last_active\": fmt_date(last * 86400)}\nelse:\n    current = None\n\nlongest_gap = 0\nlongest_gap_after = None\nfor a, b in zip(sorted_days, sorted_days[1:]):\n    gap = b - a - 1\n    if gap > longest_gap:\n        longest_gap = gap\n        longest_gap_after = a\n\ndef run_json(r):\n    return {\"start\": fmt_date(r[\"start\"] * 86400),\n            \"end\": fmt_date(r[\"end\"] * 86400),\n            \"days\": r[\"days\"]}\n\nstreaks = {\n    \"current\": current,\n    \"longest\": run_json(longest) if longest else None,\n    \"longest_gap_days\": longest_gap,\n    \"longest_gap_after\": fmt_date(longest_gap_after * 86400) if longest_gap_after is not None else None,\n    \"total_runs\": len(runs),\n}\nprint(json.dumps(streaks, indent=2))\n",
+      "metadata": {},
+      "execution_count": 6,
+      "outputs": [
+        {
+          "type": "text",
+          "text": "{\n  \"current\": {\n    \"days\": 22,\n    \"alive\": true,\n    \"last_active\": \"2026-11-30\"\n  },\n  \"longest\": {\n    \"start\": \"2026-03-27\",\n    \"end\": \"2026-08-21\",\n    \"days\": 148\n  },\n  \"longest_gap_days\": 172,\n  \"longest_gap_after\": \"2024-01-25\",\n  \"total_runs\": 120\n}\n"
+        }
+      ]
+    },
+    {
+      "id": "cell-14",
+      "cell_type": "markdown",
+      "source": "## Volume stats\n\n`volume` summarises the raw numbers: games, rated games, active days,\nspan in days, games per active day, and the busiest day (with its\ndate). Rates use `round(..., 1)` for stable JSON output.\n",
+      "metadata": {},
+      "outputs": []
+    },
+    {
+      "id": "cell-15",
+      "cell_type": "code",
+      "source": "total_games = sum(a[\"games\"] for a in days.values())\ntotal_rated = sum(a[\"rated\"] for a in days.values())\nactive_days = len(sorted_days)\nspan_days = (sorted_days[-1] - sorted_days[0] + 1) if len(sorted_days) >= 2 else active_days\nbusiest_day, busiest_games = max(((d, days[d][\"games\"]) for d in sorted_days),\n                                 key=lambda x: x[1]) if sorted_days else (None, 0)\n\nvolume = {\n    \"games\": total_games,\n    \"rated\": total_rated,\n    \"casual\": total_games - total_rated,\n    \"active_days\": active_days,\n    \"span_days\": span_days,\n    \"games_per_active_day\": round(total_games / active_days, 1) if active_days else 0.0,\n    \"active_day_pct\": round(active_days / span_days * 100.0, 1) if span_days else 0.0,\n    \"busiest_day\": {\"date\": fmt_date(busiest_day * 86400), \"games\": busiest_games}\n                   if busiest_day is not None else None,\n}\nprint(json.dumps(volume, indent=2))\n",
+      "metadata": {},
+      "execution_count": 7,
+      "outputs": [
+        {
+          "type": "text",
+          "text": "{\n  \"games\": 40924,\n  \"rated\": 40914,\n  \"casual\": 10,\n  \"active_days\": 1264,\n  \"span_days\": 1875,\n  \"games_per_active_day\": 32.4,\n  \"active_day_pct\": 67.4,\n  \"busiest_day\": {\n    \"date\": \"2023-12-25\",\n    \"games\": 218\n  }\n}\n"
+        }
+      ]
+    },
+    {
+      "id": "cell-16",
+      "cell_type": "markdown",
+      "source": "## Rhythm: weekday, hour and month\n\n`by_weekday` counts games per ISO weekday (1=Mon..7=Sun, UTC) —\n`datetime.weekday()` gives Mon=0..Sun=6 directly. `by_hour` buckets games\nby UTC hour. `by_month` counts games per `YYYY-MM` for the volume\ntimeline.\n",
+      "metadata": {},
+      "outputs": []
+    },
+    {
+      "id": "cell-17",
+      "cell_type": "code",
+      "source": "by_weekday = defaultdict(int)\nby_hour = defaultdict(int)\nby_month = defaultdict(int)\nfor p in plays:\n    dt = datetime.fromtimestamp(p[\"ts\"], tz=timezone.utc)\n    by_weekday[dt.isoweekday()] += 1          # 1=Mon .. 7=Sun\n    by_hour[dt.hour] += 1\n    by_month[dt.strftime(\"%Y-%m\")] += 1\n\nweekday_names = {1: \"Mon\", 2: \"Tue\", 3: \"Wed\", 4: \"Thu\", 5: \"Fri\", 6: \"Sat\", 7: \"Sun\"}\nrhythm = {\n    \"by_weekday\": {weekday_names[i]: by_weekday.get(i, 0) for i in range(1, 8)},\n    \"by_hour_utc\": {f\"{h:02}\": by_hour.get(h, 0) for h in range(24)},\n    \"by_month\": {m: by_month[m] for m in sorted(by_month)},\n}\nprint(json.dumps(rhythm, indent=2))\n",
+      "metadata": {},
+      "execution_count": 8,
+      "outputs": [
+        {
+          "type": "text",
+          "text": "{\n  \"by_weekday\": {\n    \"Mon\": 6905,\n    \"Tue\": 5795,\n    \"Wed\": 5661,\n    \"Thu\": 6804,\n    \"Fri\": 5981,\n    \"Sat\": 5467,\n    \"Sun\": 4311\n  },\n  \"by_hour_utc\": {\n    \"00\": 409,\n    \"01\": 1649,\n    \"02\": 2017,\n    \"03\": 2298,\n    \"04\": 2334,\n    \"05\": 1671,\n    \"06\": 2159,\n    \"07\": 2773,\n    \"08\": 3334,\n    \"09\": 3629,\n    \"10\": 3642,\n    \"11\": 2790,\n    \"12\": 2626,\n    \"13\": 2407,\n    \"14\": 2006,\n    \"15\": 1379,\n    \"16\": 1228,\n    \"17\": 724,\n    \"18\": 611,\n    \"19\": 528,\n    \"20\": 272,\n    \"21\": 186,\n    \"22\": 135,\n    \"23\": 117\n  },\n  \"by_month\": {\n    \"2021-10\": 503,\n    \"2021-11\": 381,\n    \"2021-12\": 1004,\n    \"2022-01\": 1058,\n    \"2022-02\": 443,\n    \"2022-03\": 377,\n    \"2022-04\": 760,\n    \"2022-05\": 781,\n    \"2022-06\": 1580,\n    \"2022-07\": 487,\n    \"2022-08\": 882,\n    \"2022-09\": 1017,\n    \"2022-10\": 861,\n    \"2022-11\": 242,\n    \"2022-12\": 457,\n    \"2023-01\": 1115,\n    \"2023-02\": 614,\n    \"2023-03\": 383,\n    \"2023-04\": 579,\n    \"2023-05\": 493,\n    \"2023-06\": 350,\n    \"2023-07\": 743,\n    \"2023-08\": 1038,\n    \"2023-09\": 515,\n    \"2023-10\": 1,\n    \"2023-11\": 77,\n    \"2023-12\": 1444,\n    \"2024-01\": 1216,\n    \"2024-07\": 11,\n    \"2024-08\": 33,\n    \"2024-09\": 110,\n    \"2024-10\": 25,\n    \"2025-02\": 347,\n    \"2025-03\": 849,\n    \"2025-04\": 835,\n    \"2025-05\": 404,\n    \"2025-06\": 121,\n    \"2025-07\": 250,\n    \"2025-08\": 791,\n    \"2025-09\": 1370,\n    \"2025-10\": 703,\n    \"2025-11\": 800,\n    \"2025-12\": 1210,\n    \"2026-01\": 609,\n    \"2026-02\": 1270,\n    \"2026-03\": 421,\n    \"2026-04\": 1058,\n    \"2026-05\": 829,\n    \"2026-06\": 2578,\n    \"2026-07\": 1789,\n    \"2026-08\": 1273,\n    \"2026-09\": 984,\n    \"2026-10\": 1722,\n    \"2026-11\": 1131\n  }\n}\n"
+        }
+      ]
+    },
+    {
+      "id": "cell-18",
+      "cell_type": "markdown",
+      "source": "## Speed mix per weekday\n\n`speed_by_weekday` cross-tabulates the speed buckets: for each ISO\nweekday, how many bullet/blitz/rapid/daily games were played. This\nshows whether weekends skew bullet or daily chess.\n",
+      "metadata": {},
+      "outputs": []
+    },
+    {
+      "id": "cell-19",
+      "cell_type": "code",
+      "source": "speed_wd = defaultdict(lambda: defaultdict(int))\nfor p in plays:\n    day = p[\"ts\"] // 86400\n    wd = (datetime.fromtimestamp(day * 86400, tz=timezone.utc).isoweekday())\n    speed_wd[wd][p[\"speed\"]] += 1\n\nspeed_by_weekday = {\n    weekday_names[i]: {sp: speed_wd[i].get(sp, 0) for sp in SPEEDS}\n    for i in range(1, 8)\n}\nprint(json.dumps(speed_by_weekday, indent=2))\n",
+      "metadata": {},
+      "execution_count": 9,
+      "outputs": [
+        {
+          "type": "text",
+          "text": "{\n  \"Mon\": {\n    \"bullet\": 5831,\n    \"blitz\": 893,\n    \"rapid\": 166,\n    \"daily\": 0,\n    \"-\": 15\n  },\n  \"Tue\": {\n    \"bullet\": 4987,\n    \"blitz\": 694,\n    \"rapid\": 104,\n    \"daily\": 0,\n    \"-\": 10\n  },\n  \"Wed\": {\n    \"bullet\": 4790,\n    \"blitz\": 827,\n    \"rapid\": 35,\n    \"daily\": 0,\n    \"-\": 9\n  },\n  \"Thu\": {\n    \"bullet\": 5603,\n    \"blitz\": 1074,\n    \"rapid\": 113,\n    \"daily\": 0,\n    \"-\": 14\n  },\n  \"Fri\": {\n    \"bullet\": 4596,\n    \"blitz\": 1206,\n    \"rapid\": 174,\n    \"daily\": 0,\n    \"-\": 5\n  },\n  \"Sat\": {\n    \"bullet\": 4069,\n    \"blitz\": 1244,\n    \"rapid\": 144,\n    \"daily\": 0,\n    \"-\": 10\n  },\n  \"Sun\": {\n    \"bullet\": 3501,\n    \"blitz\": 714,\n    \"rapid\": 86,\n    \"daily\": 3,\n    \"-\": 7\n  }\n}\n"
+        }
+      ]
+    },
+    {
+      "id": "cell-20",
+      "cell_type": "markdown",
+      "source": "## Daily detail for the payload\n\n`daily` emits the per-day rows a heatmap would render: date, games,\nrated, and per-speed counts — capped to the most recent\n`MAX_DAYS_DETAIL` days so the payload stays small while the full\naggregation still covers all history.\n",
+      "metadata": {},
+      "outputs": []
+    },
+    {
+      "id": "cell-21",
+      "cell_type": "code",
+      "source": "detail_start = max(0, len(sorted_days) - MAX_DAYS_DETAIL)\ndaily = []\nfor d in sorted_days[detail_start:]:\n    agg = days[d]\n    daily.append({\n        \"date\": fmt_date(d * 86400),\n        \"day\": d,\n        \"games\": agg[\"games\"],\n        \"rated\": agg[\"rated\"],\n        \"speeds\": {sp: agg[\"speeds\"].get(sp, 0) for sp in SPEEDS},\n    })\nprint(f\"Daily rows: {len(daily)}\")\n",
+      "metadata": {},
+      "execution_count": 10,
+      "outputs": [
+        {
+          "type": "text",
+          "text": "Daily rows: 400\n"
+        }
+      ]
+    },
+    {
+      "id": "cell-22",
+      "cell_type": "markdown",
+      "source": "## Write the payloads\n\nTwo JSON files under `data/`: `{user}_streaks.json` is the full report\n— streaks, volume, rhythm, speed-by-weekday and the daily detail —\nwhile `{user}_streaks_summary.json` is the slim aggregate a static\nmini-app would consume.\n",
+      "metadata": {},
+      "outputs": []
+    },
+    {
+      "id": "cell-23",
+      "cell_type": "code",
+      "source": "slug = \"\".join(c for c in canonical.lower() if c.isalnum())\n\nplayer_json = {\n    \"username\": canonical,\n    \"name\": profile.get(\"name\") or \"\",\n    \"country\": profile.get(\"country\") or \"\",\n    \"url\": profile.get(\"url\") or \"\",\n}\n\npayload = {\n    \"player\": player_json,\n    \"summary\": {\n        \"games\": total_games,\n        \"active_days\": active_days,\n        \"current_streak\": current[\"days\"] if current else 0,\n        \"longest_streak\": longest[\"days\"] if longest else 0,\n        \"span_days\": span_days,\n    },\n    \"streaks\": streaks,\n    \"volume\": volume,\n    \"rhythm\": rhythm,\n    \"speed_by_weekday\": speed_by_weekday,\n    \"daily\": daily,\n    \"archives_scanned\": len(archives),\n}\n\nout = DATA_DIR / f\"{slug}_streaks.json\"\nout.write_text(json.dumps(payload, indent=2) + \"\\n\")\nprint(out)\n\nslim = {\n    \"player\": canonical,\n    \"summary\": payload[\"summary\"],\n    \"streaks\": payload[\"streaks\"],\n    \"volume\": payload[\"volume\"],\n    \"rhythm\": payload[\"rhythm\"],\n}\nout2 = DATA_DIR / f\"{slug}_streaks_summary.json\"\nout2.write_text(json.dumps(slim, indent=2) + \"\\n\")\nprint(out2)\n",
+      "metadata": {},
+      "execution_count": 11,
+      "outputs": [
+        {
+          "type": "text",
+          "text": "/Users/hieudoan/git/github.com/hieudoanm/chess.com/packages/landing/mars/posts/python/data/redeyesdarknessmetaldrago_streaks.json\n/Users/hieudoan/git/github.com/hieudoanm/chess.com/packages/landing/mars/posts/python/data/redeyesdarknessmetaldrago_streaks_summary.json\n"
+        }
+      ]
+    },
+    {
+      "id": "cell-24",
+      "cell_type": "markdown",
+      "source": "## Results summary\n\nA compact text recap — games, active days, current/longest streak and\nthe busiest day — for scanning notebook output without opening the\nJSON payloads.\n",
+      "metadata": {},
+      "outputs": []
+    },
+    {
+      "id": "cell-25",
+      "cell_type": "code",
+      "source": "print(f\"{canonical}: {total_games:,} games over {active_days:,} active days \"\n      f\"({active_days / span_days * 100:.1f}% of {span_days:,}-day span)\"\n      if span_days else f\"{canonical}: {total_games:,} games\")\nif current:\n    print(f\"Current streak: {current['days']} days\"\n          f\"{' (alive)' if current['alive'] else ' (broken)'}\")\nif longest:\n    lj = run_json(longest)\n    print(f\"Longest streak: {longest['days']} days ({lj['start']} → {lj['end']})\")\nif busiest_day is not None:\n    print(f\"Busiest day: {fmt_date(busiest_day * 86400)} ({busiest_games:,} games)\")\n",
+      "metadata": {},
+      "execution_count": 12,
+      "outputs": [
+        {
+          "type": "text",
+          "text": "redeyesdarknessmetaldrago: 40,924 games over 1,264 active days (67.4% of 1,875-day span)\nCurrent streak: 22 days (alive)\nLongest streak: 148 days (2026-03-27 → 2026-08-21)\nBusiest day: 2023-12-25 (218 games)\n"
+        }
+      ]
+    },
+    {
+      "id": "cell-26",
+      "cell_type": "markdown",
+      "source": "## How it works\n\n- `GET /player/{user}/games/archives` lists monthly archives; each\n  archive's `games` JSON is scanned in parallel (`MAX_WORKERS = 8`)\n  keeping only `end_time`, `time_control` and `rated` per game.\n- Games are bucketed by UTC day (`ts // 86400`); sorted day keys drive\n  run detection for streaks and gap analysis.\n- Weekday uses `datetime.isoweekday()` (1=Mon..7=Sun); hour buckets are\n  UTC; month keys are `YYYY-MM`.\n- Payloads: `data/<user>_streaks.json` (full report incl. per-day rows\n  for the most recent 400 active days) and\n  `data/<user>_streaks_summary.json` (aggregates only).\n\nHonest gaps: only games played on chess.com appear — puzzles, lessons\nand games elsewhere are invisible, so streaks measure recorded-game\ndays, not real-world playing days. All times are UTC; a player's local\nevening may split across two UTC days.\n",
+      "metadata": {},
+      "outputs": []
+    }
+  ]
+}

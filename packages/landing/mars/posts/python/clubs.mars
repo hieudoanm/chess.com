@@ -1,0 +1,248 @@
+{
+  "format_version": 2,
+  "metadata": {
+    "title": "chess.com - Clubs",
+    "language": "python"
+  },
+  "cells": [
+    {
+      "id": "cell-1",
+      "cell_type": "markdown",
+      "source": "# chess.com Clubs\n\nChess.com Clubs are persistent communities — country groups, city clubs,\nthemed societies — with their own member counts, average ratings and\nactivity feeds. This notebook rebuilds a player's club portfolio from the\npublic chess.com API:\n\n- **Membership log** — every club joined, with join date and the club's\n  current size, average daily rating and last-activity timestamp.\n- **Club profiles** — `GET /club/{slug}` detail for each membership:\n  member count, average daily rating, country, creation date, admins and\n  visibility.\n- **Size ranking** — the biggest clubs by `members_count`, and where the\n  player's memberships sit in that distribution.\n- **Activity check** — which clubs are alive (`last_activity`) versus\n  dormant, and how recently each was joined.\n- **Rating context** — each club's `average_daily_rating` compared to the\n  player's own daily rating.\n\nSet `USER` in the setup cell, then run the cells top to bottom. Payloads\nare written to `data/` as JSON for the static site.\n\nHonest gaps: the public API does not expose a club's member list or\nper-member stats, so this notebook analyses club-level metadata only —\nno club standings, no club games, no member overlap between clubs.\n",
+      "metadata": {},
+      "outputs": []
+    },
+    {
+      "id": "cell-2",
+      "cell_type": "markdown",
+      "source": "## Setup\n\nImports and shared configuration. `USER` is the Chess.com username;\n`BASE` is the public API root; `MAX_WORKERS` bounds the parallel club\ndetail fetches; `RECENT_DAYS` defines \"active\" for the last-activity\ncheck; `DATA_DIR` is where payloads are written.\n\nHelpers match the other chess.com notebooks: `get_json_opt`/`get_json`\nare the GET wrappers, `fmt_date` renders epoch seconds as `YYYY-MM-DD`,\n`slug_of` extracts the last URL path segment, `now_ts`/`iso_now` handle\nthe current time, and `days_since` measures dormancy.\n",
+      "metadata": {},
+      "outputs": []
+    },
+    {
+      "id": "cell-3",
+      "cell_type": "code",
+      "source": "import json\nfrom collections import defaultdict\nfrom concurrent.futures import ThreadPoolExecutor\nfrom datetime import datetime, timezone\nfrom pathlib import Path\nfrom urllib.request import Request, urlopen\n\nUSER = \"RedEyesDarknessMetalDrago\"\nBASE = \"https://api.chess.com/pub\"\nMAX_WORKERS = 8\nRECENT_DAYS = 90   # club last_activity within this = \"active\"\nDATA_DIR = Path.cwd() / \"data\"\nDATA_DIR.mkdir(exist_ok=True)\n\ndef now_ts():\n    return int(datetime.now(timezone.utc).timestamp())\n\ndef iso_now():\n    return datetime.now(timezone.utc).strftime(\"%Y-%m-%dT%H:%M:%S+00:00\")\n",
+      "metadata": {},
+      "execution_count": 1,
+      "outputs": []
+    },
+    {
+      "id": "cell-4",
+      "cell_type": "markdown",
+      "source": "### `get_json`\n\nThin GET wrapper — centralises the User-Agent header chess.com requires\nand the JSON decoding. `get_json_opt` returns `None` on failure so a\nsingle dead club link cannot abort the notebook.\n",
+      "metadata": {},
+      "outputs": []
+    },
+    {
+      "id": "cell-5",
+      "cell_type": "code",
+      "source": "def get_json_opt(url):\n    try:\n        req = Request(url, headers={\"User-Agent\": \"chess-clubs-notebook/0.1\"})\n        with urlopen(req, timeout=60) as r:\n            return json.loads(r.read())\n    except Exception:\n        return None\n\ndef get_json(url):\n    data = get_json_opt(url)\n    if data is None:\n        raise RuntimeError(f\"get_json failed: {url}\")\n    return data\n",
+      "metadata": {},
+      "execution_count": 2,
+      "outputs": []
+    },
+    {
+      "id": "cell-6",
+      "cell_type": "markdown",
+      "source": "### `fmt_date`, `slug_of` and `days_since`\n\n`fmt_date` renders epoch seconds as `YYYY-MM-DD` for join/activity\ntimestamps. `slug_of` extracts the club slug — the last path segment —\nfrom either the `url` or `@id` field, since the list endpoint returns\nchess.com page URLs while the detail endpoint lives under\n`/pub/club/{slug}`. `days_since` measures club dormancy in whole days.\n",
+      "metadata": {},
+      "outputs": []
+    },
+    {
+      "id": "cell-7",
+      "cell_type": "code",
+      "source": "def fmt_date(seconds):\n    if not seconds:\n        return \"\"\n    return datetime.fromtimestamp(int(seconds), tz=timezone.utc).strftime(\"%Y-%m-%d\")\n\ndef slug_of(url):\n    return (url or \"\").rstrip(\"/\").rsplit(\"/\", 1)[-1]\n\ndef days_since(ts, now):\n    return -1 if not ts else (now - int(ts)) // 86400\n",
+      "metadata": {},
+      "execution_count": 3,
+      "outputs": []
+    },
+    {
+      "id": "cell-8",
+      "cell_type": "markdown",
+      "source": "## Fetch the membership list\n\n`GET /player/{user}` resolves the canonical username, then\n`GET /player/{user}/clubs` returns the `clubs` array — each entry has\n`name`, `url`, `icon`, `joined` (epoch seconds) and `last_activity` as\nseen by the player. The player's current daily rating is pulled from\n`/player/{user}/stats` for the rating-context comparison later.\n",
+      "metadata": {},
+      "outputs": []
+    },
+    {
+      "id": "cell-9",
+      "cell_type": "code",
+      "source": "profile = get_json(f\"{BASE}/player/{USER}\")\ncanonical = profile.get(\"username\") or USER\nprint(f\"Player: {canonical} ({profile.get('name', '')})\")\n\nstats = get_json(f\"{BASE}/player/{canonical}/stats\")\ndaily_rating = ((stats.get(\"chess_daily\") or {}).get(\"last\") or {}).get(\"rating\") or 0\nprint(f\"Daily rating: {daily_rating}\")\n\nresp = get_json(f\"{BASE}/player/{canonical}/clubs\")\n\nmemberships = []\nfor c in resp.get(\"clubs\") or []:\n    url = c.get(\"url\") or \"\"\n    joined = c.get(\"joined\") or 0\n    memberships.append({\n        \"slug\": slug_of(url),\n        \"name\": c.get(\"name\") or \"\",\n        \"url\": url,\n        \"icon\": c.get(\"icon\") or \"\",\n        \"joined\": joined,\n        \"joined_date\": fmt_date(joined),\n    })\nmemberships.sort(key=lambda m: m[\"joined\"], reverse=True)\nprint(f\"Clubs: {len(memberships)}\")\nfor m in memberships:\n    print(f\"  {m['name']} (joined {m['joined_date']})\")\n",
+      "metadata": {},
+      "execution_count": 4,
+      "outputs": [
+        {
+          "type": "text",
+          "text": "Player: redeyesdarknessmetaldrago (Hieu Doan)\nDaily rating: 1273\nClubs: 5\n  Chess.com Community (joined 2025-05-06)\n  Chess.com Developer Community (joined 2023-01-19)\n  RMIT Chess Club Vietnam (joined 2022-10-20)\n  Rapid chess club (joined 2022-09-13)\n  Vietnam Group (joined 2022-08-22)\n"
+        }
+      ]
+    },
+    {
+      "id": "cell-10",
+      "cell_type": "markdown",
+      "source": "## Fetch club details\n\n`GET /club/{slug}` returns the public club profile: `club_id`,\n`members_count`, `average_daily_rating`, `country` (a country API URL —\nthe two-letter code is its last segment), `created`, `last_activity`,\n`admin` usernames, `visibility` and `description`. All memberships are\nfetched in parallel; failures degrade to `None` and the row keeps only\nits list data.\n",
+      "metadata": {},
+      "outputs": []
+    },
+    {
+      "id": "cell-11",
+      "cell_type": "code",
+      "source": "def fetch_club(slug):\n    d = get_json_opt(f\"{BASE}/club/{slug}\")\n    if d is None:\n        return None\n    created = d.get(\"created\") or 0\n    last_act = d.get(\"last_activity\") or 0\n    return {\n        \"club_id\": d.get(\"club_id\") or 0,\n        \"members_count\": d.get(\"members_count\") or 0,\n        \"avg_daily_rating\": d.get(\"average_daily_rating\") or 0,\n        \"country\": slug_of(d.get(\"country\") or \"\").upper(),\n        \"created_date\": fmt_date(created),\n        \"last_activity\": last_act,\n        \"last_activity_date\": fmt_date(last_act),\n        \"admins\": len(d.get(\"admin\") or []),\n        \"visibility\": d.get(\"visibility\") or \"\",\n        \"description\": d.get(\"description\") or \"\",\n    }\n\nslugs = [m[\"slug\"] for m in memberships]\nwith ThreadPoolExecutor(max_workers=MAX_WORKERS) as ex:\n    details = list(ex.map(fetch_club, slugs))\nprint(f\"Details fetched: {sum(1 for d in details if d)}\")\n",
+      "metadata": {},
+      "execution_count": 5,
+      "outputs": [
+        {
+          "type": "text",
+          "text": "Details fetched: 5\n"
+        }
+      ]
+    },
+    {
+      "id": "cell-12",
+      "cell_type": "markdown",
+      "source": "## Join memberships with details\n\nEach membership is paired with its club detail. `size_rank` is the\nclub's position when all memberships are sorted by `members_count`\ndescending — rank 1 is the biggest club the player belongs to\n(clubs without detail sort last). `days_since_activity` measures club\ndormancy against `now`.\n",
+      "metadata": {},
+      "outputs": []
+    },
+    {
+      "id": "cell-13",
+      "cell_type": "code",
+      "source": "# Rank by member count (clubs without detail sort last).\norder = sorted(range(len(memberships)),\n               key=lambda i: (details[i] or {}).get(\"members_count\") or 0,\n               reverse=True)\nrank_of = [0] * len(memberships)\nfor pos, idx in enumerate(order):\n    rank_of[idx] = pos + 1\n\nrows = [{\"m\": m, \"d\": details[i], \"size_rank\": rank_of[i]}\n        for i, m in enumerate(memberships)]\n\nnow = now_ts()\nprint(f\"Rows: {len(rows)}\")\n",
+      "metadata": {},
+      "execution_count": 6,
+      "outputs": [
+        {
+          "type": "text",
+          "text": "Rows: 5\n"
+        }
+      ]
+    },
+    {
+      "id": "cell-14",
+      "cell_type": "markdown",
+      "source": "## Headline summary\n\n`summary` is the small payload a mini-app would render: club count,\nactive vs dormant split (`RECENT_DAYS` window on the club's own\n`last_activity`), total members across memberships, the largest club,\nand the player's daily rating for context.\n",
+      "metadata": {},
+      "outputs": []
+    },
+    {
+      "id": "cell-15",
+      "cell_type": "code",
+      "source": "total_members = 0\nactive = 0\nbiggest = None\nfor r in rows:\n    d = r[\"d\"]\n    if d:\n        total_members += d[\"members_count\"]\n        days = days_since(d[\"last_activity\"], now)\n        if 0 <= days <= RECENT_DAYS:\n            active += 1\n        if biggest is None or d[\"members_count\"] > (biggest[\"d\"] or {}).get(\"members_count\", 0):\n            biggest = r\n\nsummary = {\n    \"player\": canonical,\n    \"daily_rating\": daily_rating,\n    \"clubs\": len(rows),\n    \"with_details\": sum(1 for r in rows if r[\"d\"]),\n    \"active\": active,\n    \"dormant\": sum(1 for r in rows if r[\"d\"]) - active,\n    \"total_members\": total_members,\n    \"largest\": ({\"name\": biggest[\"m\"][\"name\"],\n                 \"members\": (biggest[\"d\"] or {}).get(\"members_count\", 0)}\n                if biggest else None),\n    \"generated\": iso_now(),\n}\nprint(json.dumps(summary, indent=2))\n",
+      "metadata": {},
+      "execution_count": 7,
+      "outputs": [
+        {
+          "type": "text",
+          "text": "{\n  \"player\": \"redeyesdarknessmetaldrago\",\n  \"daily_rating\": 1273,\n  \"clubs\": 5,\n  \"with_details\": 5,\n  \"active\": 2,\n  \"dormant\": 3,\n  \"total_members\": 252583,\n  \"largest\": {\n    \"name\": \"Chess.com Community\",\n    \"members\": 205831\n  },\n  \"generated\": \"2026-12-01T11:19:05+00:00\"\n}\n"
+        }
+      ]
+    },
+    {
+      "id": "cell-16",
+      "cell_type": "markdown",
+      "source": "## Club table\n\n`clubs_table` is the per-club breakdown sorted by size rank: name, slug,\nmember count, size rank, club country, average daily rating (with the\ndelta vs the player's own daily rating), creation date, last activity\nand days since active, admin count, visibility and join date.\n",
+      "metadata": {},
+      "outputs": []
+    },
+    {
+      "id": "cell-17",
+      "cell_type": "code",
+      "source": "clubs_table = []\nfor r in rows:\n    m, d = r[\"m\"], r[\"d\"] or {}\n    members = d.get(\"members_count\") or 0\n    avg = d.get(\"avg_daily_rating\") or 0\n    clubs_table.append({\n        \"name\": m[\"name\"],\n        \"slug\": m[\"slug\"],\n        \"url\": m[\"url\"],\n        \"members\": members,\n        \"size_rank\": r[\"size_rank\"],\n        \"country\": d.get(\"country\") or \"\",\n        \"avg_daily_rating\": avg,\n        \"rating_delta\": (daily_rating - avg) if avg and daily_rating else None,\n        \"created\": d.get(\"created_date\") or \"\",\n        \"last_activity\": d.get(\"last_activity_date\") or \"\",\n        \"days_since_activity\": days_since(d.get(\"last_activity\"), now) if r[\"d\"] else -1,\n        \"admins\": d.get(\"admins\") or 0,\n        \"visibility\": d.get(\"visibility\") or \"\",\n        \"joined\": m[\"joined_date\"],\n    })\nprint(json.dumps(clubs_table, indent=2))\n",
+      "metadata": {},
+      "execution_count": 8,
+      "outputs": [
+        {
+          "type": "text",
+          "text": "[\n  {\n    \"name\": \"Chess.com Community\",\n    \"slug\": \"chess-com-community\",\n    \"url\": \"https://www.chess.com/club/chess-com-community\",\n    \"members\": 205831,\n    \"size_rank\": 1,\n    \"country\": \"XX\",\n    \"avg_daily_rating\": 0,\n    \"rating_delta\": null,\n    \"created\": \"2023-05-18\",\n    \"last_activity\": \"2026-12-01\",\n    \"days_since_activity\": 0,\n    \"admins\": 17,\n    \"visibility\": \"public\",\n    \"joined\": \"2025-05-06\"\n  },\n  {\n    \"name\": \"Chess.com Developer Community\",\n    \"slug\": \"chess-com-developer-community\",\n    \"url\": \"https://www.chess.com/club/chess-com-developer-community\",\n    \"members\": 23523,\n    \"size_rank\": 2,\n    \"country\": \"XX\",\n    \"avg_daily_rating\": 867,\n    \"rating_delta\": 406,\n    \"created\": \"2017-07-17\",\n    \"last_activity\": \"2024-12-16\",\n    \"days_since_activity\": 714,\n    \"admins\": 6,\n    \"visibility\": \"public\",\n    \"joined\": \"2023-01-19\"\n  },\n  {\n    \"name\": \"RMIT Chess Club Vietnam\",\n    \"slug\": \"rmit-chess-club-vietnam\",\n    \"url\": \"https://www.chess.com/club/rmit-chess-club-vietnam\",\n    \"members\": 23,\n    \"size_rank\": 5,\n    \"country\": \"VN\",\n    \"avg_daily_rating\": 1044,\n    \"rating_delta\": 229,\n    \"created\": \"2022-10-20\",\n    \"last_activity\": \"2022-10-20\",\n    \"days_since_activity\": 1503,\n    \"admins\": 1,\n    \"visibility\": \"private\",\n    \"joined\": \"2022-10-20\"\n  },\n  {\n    \"name\": \"Rapid chess club\",\n    \"slug\": \"rapid-chess-club-1\",\n    \"url\": \"https://www.chess.com/club/rapid-chess-club-1\",\n    \"members\": 167,\n    \"size_rank\": 4,\n    \"country\": \"VN\",\n    \"avg_daily_rating\": 941,\n    \"rating_delta\": 332,\n    \"created\": \"2022-03-28\",\n    \"last_activity\": \"2023-09-25\",\n    \"days_since_activity\": 1162,\n    \"admins\": 2,\n    \"visibility\": \"public\",\n    \"joined\": \"2022-09-13\"\n  },\n  {\n    \"name\": \"Vietnam Group\",\n    \"slug\": \"vietnam-group\",\n    \"url\": \"https://www.chess.com/club/vietnam-group\",\n    \"members\": 23039,\n    \"size_rank\": 3,\n    \"country\": \"VN\",\n    \"avg_daily_rating\": 739,\n    \"rating_delta\": 534,\n    \"created\": \"2009-01-06\",\n    \"last_activity\": \"2026-10-22\",\n    \"days_since_activity\": 39,\n    \"admins\": 5,\n    \"visibility\": \"public\",\n    \"joined\": \"2022-08-22\"\n  }\n]\n"
+        }
+      ]
+    },
+    {
+      "id": "cell-18",
+      "cell_type": "markdown",
+      "source": "## By country and activity\n\n`by_country` counts memberships per club country (from the detail\nendpoint's country URL). `activity_buckets` groups clubs by recency of\n`last_activity`: active within `RECENT_DAYS`, quiet within a year, or\ndormant beyond that.\n",
+      "metadata": {},
+      "outputs": []
+    },
+    {
+      "id": "cell-19",
+      "cell_type": "code",
+      "source": "by_country = defaultdict(int)\nbuckets = defaultdict(int)\nfor r in rows:\n    d = r[\"d\"]\n    if d:\n        by_country[d[\"country\"] or \"unknown\"] += 1\n        days = days_since(d[\"last_activity\"], now)\n        b = \"active\" if days <= RECENT_DAYS else \"quiet\" if days <= 365 else \"dormant\"\n        buckets[b] += 1\n\nbreakdowns = {\n    \"by_country\": {k: by_country[k] for k in sorted(by_country)},\n    \"activity\": dict(buckets),\n}\nprint(json.dumps(breakdowns, indent=2))\n",
+      "metadata": {},
+      "execution_count": 9,
+      "outputs": [
+        {
+          "type": "text",
+          "text": "{\n  \"by_country\": {\n    \"VN\": 3,\n    \"XX\": 2\n  },\n  \"activity\": {\n    \"active\": 2,\n    \"dormant\": 3\n  }\n}\n"
+        }
+      ]
+    },
+    {
+      "id": "cell-20",
+      "cell_type": "markdown",
+      "source": "## Join timeline\n\n`join_timeline` counts memberships per join year — when the player\naccumulated clubs.\n",
+      "metadata": {},
+      "outputs": []
+    },
+    {
+      "id": "cell-21",
+      "cell_type": "code",
+      "source": "by_join_year = defaultdict(int)\nfor r in rows:\n    if r[\"m\"][\"joined\"] > 0:\n        by_join_year[datetime.fromtimestamp(r[\"m\"][\"joined\"], tz=timezone.utc).year] += 1\n\njoin_timeline = {str(y): by_join_year[y] for y in sorted(by_join_year)}\nprint(json.dumps(join_timeline, indent=2))\n",
+      "metadata": {},
+      "execution_count": 10,
+      "outputs": [
+        {
+          "type": "text",
+          "text": "{\n  \"2022\": 3,\n  \"2023\": 1,\n  \"2025\": 1\n}\n"
+        }
+      ]
+    },
+    {
+      "id": "cell-22",
+      "cell_type": "markdown",
+      "source": "## Write the payloads\n\nTwo JSON files under `data/`: `{user}_clubs.json` is the full report —\nevery membership joined with its club detail, headline summary, table,\nbreakdowns and join timeline — while `{user}_clubs_summary.json` is the\nslim aggregate a static mini-app would consume.\n",
+      "metadata": {},
+      "outputs": []
+    },
+    {
+      "id": "cell-23",
+      "cell_type": "code",
+      "source": "slug = \"\".join(c for c in canonical.lower() if c.isalnum())\n\nclubs_json = []\nfor r in rows:\n    m, d = r[\"m\"], r[\"d\"] or {}\n    clubs_json.append({\n        \"name\": m[\"name\"],\n        \"slug\": m[\"slug\"],\n        \"url\": m[\"url\"],\n        \"icon\": m[\"icon\"],\n        \"joined\": m[\"joined_date\"],\n        \"members\": d.get(\"members_count\") or 0,\n        \"size_rank\": r[\"size_rank\"],\n        \"club_id\": d.get(\"club_id\") or 0,\n        \"country\": d.get(\"country\") or \"\",\n        \"avg_daily_rating\": d.get(\"avg_daily_rating\") or 0,\n        \"created\": d.get(\"created_date\") or \"\",\n        \"last_activity\": d.get(\"last_activity_date\") or \"\",\n        \"admins\": d.get(\"admins\") or 0,\n        \"visibility\": d.get(\"visibility\") or \"\",\n        \"description\": d.get(\"description\") or \"\",\n    })\n\nplayer_json = {\n    \"username\": canonical,\n    \"name\": profile.get(\"name\") or \"\",\n    \"country\": profile.get(\"country\") or \"\",\n    \"url\": profile.get(\"url\") or \"\",\n}\n\npayload = {\n    \"player\": player_json,\n    \"summary\": summary,\n    \"clubs\": clubs_json,\n    \"table\": clubs_table,\n    \"breakdowns\": breakdowns,\n    \"join_timeline\": join_timeline,\n}\n\nout = DATA_DIR / f\"{slug}_clubs.json\"\nout.write_text(json.dumps(payload, indent=2) + \"\\n\")\nprint(out)\n\nslim = {\n    \"player\": canonical,\n    \"summary\": payload[\"summary\"],\n    \"breakdowns\": payload[\"breakdowns\"],\n}\nout2 = DATA_DIR / f\"{slug}_clubs_summary.json\"\nout2.write_text(json.dumps(slim, indent=2) + \"\\n\")\nprint(out2)\n",
+      "metadata": {},
+      "execution_count": 11,
+      "outputs": [
+        {
+          "type": "text",
+          "text": "/Users/hieudoan/git/github.com/hieudoanm/chess.com/packages/landing/mars/posts/python/data/redeyesdarknessmetaldrago_clubs.json\n/Users/hieudoan/git/github.com/hieudoanm/chess.com/packages/landing/mars/posts/python/data/redeyesdarknessmetaldrago_clubs_summary.json\n"
+        }
+      ]
+    },
+    {
+      "id": "cell-24",
+      "cell_type": "markdown",
+      "source": "## Results summary\n\nA compact text recap of the headline numbers — useful when scanning the\nnotebook output without opening the JSON payloads.\n",
+      "metadata": {},
+      "outputs": []
+    },
+    {
+      "id": "cell-25",
+      "cell_type": "code",
+      "source": "print(f\"{canonical}: {len(rows)} clubs, {total_members:,} members total, {active} active\")\nif biggest:\n    print(f\"Largest: {biggest['m']['name']} \"\n          f\"({(biggest['d'] or {}).get('members_count', 0):,} members, \"\n          f\"avg daily {(biggest['d'] or {}).get('avg_daily_rating', 0)})\")\n",
+      "metadata": {},
+      "execution_count": 12,
+      "outputs": [
+        {
+          "type": "text",
+          "text": "redeyesdarknessmetaldrago: 5 clubs, 252,583 members total, 2 active\nLargest: Chess.com Community (205,831 members, avg daily 0)\n"
+        }
+      ]
+    },
+    {
+      "id": "cell-26",
+      "cell_type": "markdown",
+      "source": "## How it works\n\n- `GET /player/{user}` resolves the canonical username;\n  `GET /player/{user}/stats` supplies the daily rating used for the\n  rating-context delta; `GET /player/{user}/clubs` lists memberships\n  with join and last-activity timestamps.\n- `GET /club/{slug}` (slug = last segment of the club `url`) adds\n  `members_count`, `average_daily_rating`, `country`, `created`,\n  `last_activity`, `admin`, `visibility` and `description`; fetched in\n  parallel with graceful degradation.\n- Aggregates: size rank among memberships, active/dormant buckets on the\n  club's own `last_activity`, country and join-year breakdowns.\n- Payloads: `data/<user>_clubs.json` (full report) and\n  `data/<user>_clubs_summary.json` (aggregates only).\n\nHonest gaps: the API exposes no member list, standings or club games —\nthis is club-level metadata only, so no club Elo, no member overlap and\nno club-vs-club comparison beyond the public counters.\n",
+      "metadata": {},
+      "outputs": []
+    }
+  ]
+}

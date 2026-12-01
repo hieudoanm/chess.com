@@ -1,0 +1,248 @@
+{
+  "format_version": 2,
+  "metadata": {
+    "title": "chess.com - Arenas",
+    "language": "python"
+  },
+  "cells": [
+    {
+      "id": "cell-1",
+      "cell_type": "markdown",
+      "source": "# chess.com Arenas\n\nChess.com's Arena is its flagship tournament format — daily, weekly and\ncustom Swiss-style events that run for days and eliminate players round by\nround. This notebook rebuilds a player's complete Arena history from the\npublic chess.com API:\n\n- **Tourney log** — every finished, in-progress and registered Arena with\n  wins, draws, losses, points and final placement.\n- **Placement analysis** — podium finishes, top-10% rate, median placement\n  and placement percentiles against the field size.\n- **Format breakdown** — performance by tournament type (round robin,\n  swiss, arena) and time control pulled from each tournament's settings.\n- **Timeline** — Arena activity per year and the biggest fields played.\n- **Elimination profile** — how far players typically get before being\n  knocked out (`status` on the finished list).\n\nSet `USER` in the setup cell, then run the cells top to bottom. Payloads are\nwritten to `data/` as JSON for the static site.\n\nHonest gaps: the public API exposes no per-round game list inside a\ntournament — `players` only carries `username` and `status` — so this\nnotebook analyses results and metadata, not the games themselves. Ratings\ninside Arenas are not published per round either; `points_awarded` is the\nonly performance signal besides placement.\n",
+      "metadata": {},
+      "outputs": []
+    },
+    {
+      "id": "cell-2",
+      "cell_type": "markdown",
+      "source": "## Setup\n\nImports and shared configuration. `USER` is the Chess.com username to\nanalyse; `BASE` is the public API root; `MAX_WORKERS` bounds the parallel\ndetail fetches; `TOP_PCT` tunes the \"top 10%\" placement bucket; `DATA_DIR`\nis where payloads are written.\n\nThe helpers mirror the other chess.com notebooks: `get_json_opt`/\n`get_json` are the GET wrappers, `fmt_date` renders epoch seconds as\n`YYYY-MM-DD`, `r1`/`r4` round via Python's banker's `round`, and `slug_of`\nextracts the last URL path segment.\n",
+      "metadata": {},
+      "outputs": []
+    },
+    {
+      "id": "cell-3",
+      "cell_type": "code",
+      "source": "import json\nfrom collections import defaultdict\nfrom concurrent.futures import ThreadPoolExecutor\nfrom datetime import datetime, timezone\nfrom pathlib import Path\nfrom urllib.request import Request, urlopen\n\nUSER = \"RedEyesDarknessMetalDrago\"\nBASE = \"https://api.chess.com/pub\"\nMAX_WORKERS = 8\nTOP_PCT = 0.10   # placement percentile counted as \"top 10%\"\nDATA_DIR = Path.cwd() / \"data\"\nDATA_DIR.mkdir(exist_ok=True)\n",
+      "metadata": {},
+      "execution_count": 1,
+      "outputs": []
+    },
+    {
+      "id": "cell-4",
+      "cell_type": "markdown",
+      "source": "### `get_json`\n\nThin GET wrapper — centralises the User-Agent header chess.com requires\nand the JSON decoding. `get_json_opt` returns `None` on HTTP or decode\nfailure so per-tournament detail fetches can skip gracefully instead of\naborting the notebook.\n",
+      "metadata": {},
+      "outputs": []
+    },
+    {
+      "id": "cell-5",
+      "cell_type": "code",
+      "source": "def get_json_opt(url):\n    try:\n        req = Request(url, headers={\"User-Agent\": \"chess-arenas-notebook/0.1\"})\n        with urlopen(req, timeout=60) as r:\n            return json.loads(r.read())\n    except Exception:\n        return None\n\ndef get_json(url):\n    data = get_json_opt(url)\n    if data is None:\n        raise RuntimeError(f\"get_json failed: {url}\")\n    return data\n",
+      "metadata": {},
+      "execution_count": 2,
+      "outputs": []
+    },
+    {
+      "id": "cell-6",
+      "cell_type": "markdown",
+      "source": "### `fmt_date` and `slug_of`\n\n`fmt_date` renders epoch seconds as `YYYY-MM-DD` — used for tournament\n`finish_time` values pulled from the detail endpoint. `slug_of` extracts\nthe tournament slug (the last path segment) from either the `@id` or\n`url` field.\n",
+      "metadata": {},
+      "outputs": []
+    },
+    {
+      "id": "cell-7",
+      "cell_type": "code",
+      "source": "def fmt_date(seconds):\n    if not seconds:\n        return \"\"\n    return datetime.fromtimestamp(int(seconds), tz=timezone.utc).strftime(\"%Y-%m-%d\")\n\ndef slug_of(url):\n    return (url or \"\").rstrip(\"/\").rsplit(\"/\", 1)[-1]\n\ndef iso_now():\n    return datetime.now(timezone.utc).strftime(\"%Y-%m-%dT%H:%M:%S+00:00\")\n",
+      "metadata": {},
+      "execution_count": 3,
+      "outputs": []
+    },
+    {
+      "id": "cell-8",
+      "cell_type": "markdown",
+      "source": "## Fetch the tournament lists\n\n`GET /player/{user}/tournaments` returns three arrays — `finished`,\n`in_progress` and `registered` — each entry carrying the player's own\n`wins`/`losses`/`draws`, `points_awarded`, `placement` and `total_players`\nfor finished events. The canonical username comes from\n`GET /player/{user}` first, since the API redirects mixed-case names.\n",
+      "metadata": {},
+      "outputs": []
+    },
+    {
+      "id": "cell-9",
+      "cell_type": "code",
+      "source": "profile = get_json(f\"{BASE}/player/{USER}\")\ncanonical = profile.get(\"username\") or USER\nprint(f\"Player: {canonical} ({profile.get('name', '')})\")\n\nresp = get_json(f\"{BASE}/player/{canonical}/tournaments\")\n\ndef parse_list(arr, section):\n    out = []\n    for t in arr or []:\n        api_id = t.get(\"@id\") or \"\"\n        page_url = t.get(\"url\") or \"\"\n        src = api_id if \"/tournament/\" in api_id else page_url\n        status = t.get(\"status\") or section\n        out.append({\n            \"slug\": slug_of(src),\n            \"section\": section,\n            \"status\": status,\n            \"wins\": t.get(\"wins\") or 0,\n            \"draws\": t.get(\"draws\") or 0,\n            \"losses\": t.get(\"losses\") or 0,\n            \"points\": t.get(\"points_awarded\") or 0,\n            \"placement\": t.get(\"placement\"),\n            \"total_players\": t.get(\"total_players\"),\n            \"url\": page_url,\n        })\n    return out\n\ntourneys = []\nfor section in [\"finished\", \"in_progress\", \"registered\"]:\n    lst = parse_list(resp.get(section), section)\n    print(f\"{section}: {len(lst)}\")\n    tourneys.extend(lst)\nprint(f\"Total tournaments: {len(tourneys)}\")\n",
+      "metadata": {},
+      "execution_count": 4,
+      "outputs": [
+        {
+          "type": "text",
+          "text": "Player: redeyesdarknessmetaldrago (Hieu Doan)\nfinished: 21\nin_progress: 0\nregistered: 0\nTotal tournaments: 21\n"
+        }
+      ]
+    },
+    {
+      "id": "cell-10",
+      "cell_type": "markdown",
+      "source": "## Fetch tournament details\n\nThe list endpoint is metadata-only. `GET /tournament/{slug}` adds the\nsettings that make the analysis interesting: tournament `type`\n(`round_robin`, `swiss`, `arena`, ...), `time_class` and `time_control`,\n`registered_user_count`, `total_rounds`, `creator` and `finish_time`.\n\nAll finished tournaments are fetched in parallel — for an active player\nthis is a few dozen requests, well inside the API's tolerance. Failed\ndetail fetches degrade gracefully: the record keeps its list data with\n`detail: None`.\n",
+      "metadata": {},
+      "outputs": []
+    },
+    {
+      "id": "cell-11",
+      "cell_type": "code",
+      "source": "def fetch_detail(slug):\n    d = get_json_opt(f\"{BASE}/tournament/{slug}\")\n    if d is None:\n        return None\n    settings = d.get(\"settings\") or {}\n    ft = d.get(\"finish_time\") or 0\n    return {\n        \"name\": d.get(\"name\") or slug,\n        \"creator\": d.get(\"creator\") or \"\",\n        \"type\": settings.get(\"type\") or \"\",\n        \"time_class\": settings.get(\"time_class\") or \"\",\n        \"time_control\": settings.get(\"time_control\") or \"\",\n        \"registered\": settings.get(\"registered_user_count\") or 0,\n        \"total_rounds\": settings.get(\"total_rounds\") or 0,\n        \"finish_date\": fmt_date(ft),\n        \"year\": int(datetime.fromtimestamp(int(ft), tz=timezone.utc).year) if ft else 0,\n    }\n\nfinished_slugs = [t[\"slug\"] for t in tourneys if t[\"section\"] == \"finished\"]\nwith ThreadPoolExecutor(max_workers=MAX_WORKERS) as ex:\n    details = list(ex.map(fetch_detail, finished_slugs))\nprint(f\"Details fetched: {sum(1 for d in details if d)}\")\n\n# Pair each tournament with its detail (finished only, list order kept).\nrows = []\ndi = 0\nfor t in tourneys:\n    if t[\"section\"] == \"finished\":\n        rows.append({\"t\": t, \"d\": details[di]})\n        di += 1\n    else:\n        rows.append({\"t\": t, \"d\": None})\n\ndef score_pct(t):\n    decisive = t[\"wins\"] + t[\"draws\"] + t[\"losses\"]\n    return (t[\"wins\"] + 0.5 * t[\"draws\"]) / decisive if decisive else 0.0\n\ndef placement_pct(t):\n    p, n = t[\"placement\"], t[\"total_players\"]\n    return p / n if p and n else None\n\nfinished = [r for r in rows if r[\"t\"][\"section\"] == \"finished\"]\nprint(f\"Finished with details: {sum(1 for r in finished if r['d'])}\")\nprint(f\"Finished without details: {sum(1 for r in finished if not r['d'])}\")\n",
+      "metadata": {},
+      "execution_count": 5,
+      "outputs": [
+        {
+          "type": "text",
+          "text": "Details fetched: 20\nFinished with details: 20\nFinished without details: 1\n"
+        }
+      ]
+    },
+    {
+      "id": "cell-12",
+      "cell_type": "markdown",
+      "source": "## Headline stats\n\n`summary` is the small payload a mini-app would render first: counts by\nsection, total points, W/D/L across all finished Arenas, podium finishes,\ntop-10% rate, median placement percentile, best placement ever, and the\nrecord split by time class.\n",
+      "metadata": {},
+      "outputs": []
+    },
+    {
+      "id": "cell-13",
+      "cell_type": "code",
+      "source": "totals = {\n    \"games\": 0, \"wins\": 0, \"draws\": 0, \"losses\": 0, \"points\": 0,\n    \"podium\": 0, \"top_pct\": 0, \"pct_sum\": 0.0, \"pct_n\": 0,\n    \"best_placement\": None, \"best_name\": \"\",\n}\nfor r in finished:\n    t = r[\"t\"]\n    totals[\"games\"] += 1\n    totals[\"wins\"] += t[\"wins\"]\n    totals[\"draws\"] += t[\"draws\"]\n    totals[\"losses\"] += t[\"losses\"]\n    totals[\"points\"] += t[\"points\"]\n    p = t[\"placement\"]\n    if p:\n        if p <= 3:\n            totals[\"podium\"] += 1\n        if totals[\"best_placement\"] is None or p < totals[\"best_placement\"]:\n            totals[\"best_placement\"] = p\n            totals[\"best_name\"] = (r[\"d\"] or {}).get(\"name\") or t[\"slug\"]\n    pp = placement_pct(t)\n    if pp is not None:\n        totals[\"pct_sum\"] += pp\n        totals[\"pct_n\"] += 1\n        if pp <= TOP_PCT:\n            totals[\"top_pct\"] += 1\n\nsummary = {\n    \"player\": canonical,\n    \"counts\": {\n        \"finished\": len(finished),\n        \"in_progress\": sum(1 for r in rows if r[\"t\"][\"section\"] == \"in_progress\"),\n        \"registered\": sum(1 for r in rows if r[\"t\"][\"section\"] == \"registered\"),\n    },\n    \"totals\": {\n        \"wins\": totals[\"wins\"],\n        \"draws\": totals[\"draws\"],\n        \"losses\": totals[\"losses\"],\n        \"points\": totals[\"points\"],\n        \"podium\": totals[\"podium\"],\n        \"top_pct\": totals[\"top_pct\"],\n        \"pct_games\": totals[\"pct_n\"],\n        \"avg_placement_pct\": round(totals[\"pct_sum\"] / totals[\"pct_n\"], 4) if totals[\"pct_n\"] else 0.0,\n        \"best_placement\": totals[\"best_placement\"],\n        \"best_name\": totals[\"best_name\"],\n    },\n    \"generated\": iso_now(),\n}\nprint(json.dumps(summary, indent=2))\n",
+      "metadata": {},
+      "execution_count": 6,
+      "outputs": [
+        {
+          "type": "text",
+          "text": "{\n  \"player\": \"redeyesdarknessmetaldrago\",\n  \"counts\": {\n    \"finished\": 21,\n    \"in_progress\": 0,\n    \"registered\": 0\n  },\n  \"totals\": {\n    \"wins\": 69,\n    \"draws\": 9,\n    \"losses\": 57,\n    \"points\": 98,\n    \"podium\": 4,\n    \"top_pct\": 7,\n    \"pct_games\": 21,\n    \"avg_placement_pct\": 0.2348,\n    \"best_placement\": 1,\n    \"best_name\": \"GI\\u1ea2I GIAO L\\u01afU CLUB\"\n  },\n  \"generated\": \"2026-12-01T11:19:01+00:00\"\n}\n"
+        }
+      ]
+    },
+    {
+      "id": "cell-14",
+      "cell_type": "markdown",
+      "source": "## Placement distribution\n\nBucket finished Arenas by placement band — champion, podium, top-10%,\ntop-quartile, and the rest — plus the median placement percentile. The\npercentile view matters because Arena fields range from ~20 players in a\nclub event to 30,000+ in a Daily Chess Championship.\n",
+      "metadata": {},
+      "outputs": []
+    },
+    {
+      "id": "cell-15",
+      "cell_type": "code",
+      "source": "bands = defaultdict(int)\npcts = []\nfor r in finished:\n    t = r[\"t\"]\n    p = t[\"placement\"]\n    if p == 1:\n        band = \"champion\"\n    elif p is not None and p <= 3:\n        band = \"podium\"\n    elif p is not None:\n        pp = placement_pct(t)\n        band = \"top_10pct\" if pp is not None and pp <= TOP_PCT else                \"top_quarter\" if pp is not None and pp <= 0.25 else \"rest\"\n    else:\n        band = \"no_placement\"\n    bands[band] += 1\n    pp = placement_pct(t)\n    if pp is not None:\n        pcts.append(pp)\npcts.sort()\nmedian_pct = pcts[len(pcts) // 2] if pcts else 0.0\nband_order = [\"champion\", \"podium\", \"top_10pct\", \"top_quarter\", \"rest\", \"no_placement\"]\nplacement = {\n    \"bands\": {k: bands.get(k, 0) for k in band_order},\n    \"median_pct\": round(median_pct, 4),\n    \"with_placement\": len(pcts),\n}\nprint(json.dumps(placement, indent=2))\n",
+      "metadata": {},
+      "execution_count": 7,
+      "outputs": [
+        {
+          "type": "text",
+          "text": "{\n  \"bands\": {\n    \"champion\": 1,\n    \"podium\": 3,\n    \"top_10pct\": 3,\n    \"top_quarter\": 8,\n    \"rest\": 6,\n    \"no_placement\": 0\n  },\n  \"median_pct\": 0.1522,\n  \"with_placement\": 21\n}\n"
+        }
+      ]
+    },
+    {
+      "id": "cell-16",
+      "cell_type": "markdown",
+      "source": "## By time class and format\n\nTwo breakdowns: `by_time_class` groups finished Arenas by the settings\n`time_class` (daily/rapid/blitz/bullet) and `by_type` groups by the\nsettings `type` (`round_robin`, `swiss`, `arena`, ...). Each bucket\ncarries count, W/D/L, points and average placement percentile so formats\ncan be compared like-for-like. `by_status` counts the finished entries'\nelimination statuses.\n",
+      "metadata": {},
+      "outputs": []
+    },
+    {
+      "id": "cell-17",
+      "cell_type": "code",
+      "source": "def new_bucket():\n    return {\"arenas\": 0, \"wins\": 0, \"draws\": 0, \"losses\": 0, \"points\": 0,\n            \"pct_sum\": 0.0, \"pct_n\": 0}\n\ndef bucket_add(b, r):\n    t = r[\"t\"]\n    b[\"arenas\"] += 1\n    b[\"wins\"] += t[\"wins\"]\n    b[\"draws\"] += t[\"draws\"]\n    b[\"losses\"] += t[\"losses\"]\n    b[\"points\"] += t[\"points\"]\n    pp = placement_pct(t)\n    if pp is not None:\n        b[\"pct_sum\"] += pp\n        b[\"pct_n\"] += 1\n\ndef bucket_json(b):\n    return {\n        \"arenas\": b[\"arenas\"],\n        \"wins\": b[\"wins\"], \"draws\": b[\"draws\"], \"losses\": b[\"losses\"],\n        \"points\": b[\"points\"],\n        \"avg_placement_pct\": round(b[\"pct_sum\"] / b[\"pct_n\"], 4) if b[\"pct_n\"] else 0.0,\n    }\n\nby_tc, by_type, by_status = {}, {}, defaultdict(int)\nfor r in finished:\n    d = r[\"d\"] or {}\n    tc = d.get(\"time_class\") or \"unknown\"\n    ty = d.get(\"type\") or \"unknown\"\n    by_tc.setdefault(tc, new_bucket())\n    bucket_add(by_tc[tc], r)\n    by_type.setdefault(ty, new_bucket())\n    bucket_add(by_type[ty], r)\n    by_status[r[\"t\"][\"status\"]] += 1\n\nbreakdowns = {\n    \"by_time_class\": {k: bucket_json(by_tc[k]) for k in sorted(by_tc)},\n    \"by_type\": {k: bucket_json(by_type[k]) for k in sorted(by_type)},\n    \"by_status\": dict(by_status),\n}\nprint(json.dumps(breakdowns, indent=2))\n",
+      "metadata": {},
+      "execution_count": 8,
+      "outputs": [
+        {
+          "type": "text",
+          "text": "{\n  \"by_time_class\": {\n    \"blitz\": {\n      \"arenas\": 9,\n      \"wins\": 26,\n      \"draws\": 4,\n      \"losses\": 18,\n      \"points\": 0,\n      \"avg_placement_pct\": 0.2412\n    },\n    \"bullet\": {\n      \"arenas\": 10,\n      \"wins\": 27,\n      \"draws\": 2,\n      \"losses\": 32,\n      \"points\": 0,\n      \"avg_placement_pct\": 0.2709\n    },\n    \"daily\": {\n      \"arenas\": 1,\n      \"wins\": 1,\n      \"draws\": 0,\n      \"losses\": 3,\n      \"points\": 19,\n      \"avg_placement_pct\": 0.048\n    },\n    \"unknown\": {\n      \"arenas\": 1,\n      \"wins\": 15,\n      \"draws\": 3,\n      \"losses\": 4,\n      \"points\": 79,\n      \"avg_placement_pct\": 0.0033\n    }\n  },\n  \"by_type\": {\n    \"round_robin\": {\n      \"arenas\": 1,\n      \"wins\": 1,\n      \"draws\": 0,\n      \"losses\": 3,\n      \"points\": 19,\n      \"avg_placement_pct\": 0.048\n    },\n    \"swiss\": {\n      \"arenas\": 19,\n      \"wins\": 53,\n      \"draws\": 6,\n      \"losses\": 50,\n      \"points\": 0,\n      \"avg_placement_pct\": 0.2569\n    },\n    \"unknown\": {\n      \"arenas\": 1,\n      \"wins\": 15,\n      \"draws\": 3,\n      \"losses\": 4,\n      \"points\": 79,\n      \"avg_placement_pct\": 0.0033\n    }\n  },\n  \"by_status\": {\n    \"eliminated\": 2,\n    \"registered\": 14,\n    \"withdrew\": 4,\n    \"winner\": 1\n  }\n}\n"
+        }
+      ]
+    },
+    {
+      "id": "cell-18",
+      "cell_type": "markdown",
+      "source": "## Timeline and biggest fields\n\n`by_year` counts finished Arenas per calendar year (from each tournament's\n`finish_time`). `biggest` ranks the ten largest fields by\n`total_players` — the Daily Chess Championships and major community\nevents — with the player's placement in each.\n",
+      "metadata": {},
+      "outputs": []
+    },
+    {
+      "id": "cell-19",
+      "cell_type": "code",
+      "source": "by_year = defaultdict(int)\nfor r in finished:\n    by_year[(r[\"d\"] or {}).get(\"year\") or 0] += 1\n\nbiggest = sorted(\n    finished,\n    key=lambda r: r[\"t\"][\"total_players\"] or (r[\"d\"] or {}).get(\"registered\") or 0,\n    reverse=True,\n)[:10]\n\ntimeline = {\n    \"by_year\": {str(y): by_year[y] for y in sorted(by_year)},\n    \"biggest\": [{\n        \"name\": (r[\"d\"] or {}).get(\"name\") or r[\"t\"][\"slug\"],\n        \"slug\": r[\"t\"][\"slug\"],\n        \"total_players\": r[\"t\"][\"total_players\"],\n        \"registered\": (r[\"d\"] or {}).get(\"registered\") or 0,\n        \"placement\": r[\"t\"][\"placement\"],\n        \"points\": r[\"t\"][\"points\"],\n        \"finish_date\": (r[\"d\"] or {}).get(\"finish_date\") or \"\",\n    } for r in biggest],\n}\nprint(json.dumps(timeline, indent=2))\n",
+      "metadata": {},
+      "execution_count": 9,
+      "outputs": [
+        {
+          "type": "text",
+          "text": "{\n  \"by_year\": {\n    \"0\": 1,\n    \"2021\": 10,\n    \"2022\": 8,\n    \"2023\": 1,\n    \"2025\": 1\n  },\n  \"biggest\": [\n    {\n      \"name\": \"2022-chess-com-daily-chess-championship\",\n      \"slug\": \"2022-chess-com-daily-chess-championship\",\n      \"total_players\": 33633,\n      \"registered\": 0,\n      \"placement\": 110,\n      \"points\": 79,\n      \"finish_date\": \"\"\n    },\n    {\n      \"name\": \"Discord Vi\\u1ec7t Nam :)\",\n      \"slug\": \"discord-viet-nam\",\n      \"total_players\": 250,\n      \"registered\": 250,\n      \"placement\": 12,\n      \"points\": 19,\n      \"finish_date\": \"2023-08-16\"\n    },\n    {\n      \"name\": \"3|0 Blitz\",\n      \"slug\": \"30-blitz-5969941\",\n      \"total_players\": 144,\n      \"registered\": 144,\n      \"placement\": 2,\n      \"points\": 0,\n      \"finish_date\": \"2025-10-03\"\n    },\n    {\n      \"name\": \"5|0 Blitz\",\n      \"slug\": \"50-blitz-2840959\",\n      \"total_players\": 98,\n      \"registered\": 98,\n      \"placement\": 31,\n      \"points\": 0,\n      \"finish_date\": \"2021-12-28\"\n    },\n    {\n      \"name\": \"5|0 Blitz\",\n      \"slug\": \"50-blitz-2865699\",\n      \"total_players\": 98,\n      \"registered\": 98,\n      \"placement\": 65,\n      \"points\": 0,\n      \"finish_date\": \"2022-01-05\"\n    },\n    {\n      \"name\": \"2|1 Bullet\",\n      \"slug\": \"21-bullet-2869249\",\n      \"total_players\": 92,\n      \"registered\": 92,\n      \"placement\": 14,\n      \"points\": 0,\n      \"finish_date\": \"2022-01-12\"\n    },\n    {\n      \"name\": \"5|0 Blitz\",\n      \"slug\": \"50-blitz-2865743\",\n      \"total_players\": 90,\n      \"registered\": 90,\n      \"placement\": 11,\n      \"points\": 0,\n      \"finish_date\": \"2022-01-05\"\n    },\n    {\n      \"name\": \"5|0 Blitz\",\n      \"slug\": \"50-blitz-2839600\",\n      \"total_players\": 72,\n      \"registered\": 72,\n      \"placement\": 3,\n      \"points\": 0,\n      \"finish_date\": \"2021-12-25\"\n    },\n    {\n      \"name\": \"1|0 Bullet\",\n      \"slug\": \"10-bullet-2840435\",\n      \"total_players\": 64,\n      \"registered\": 64,\n      \"placement\": 40,\n      \"points\": 0,\n      \"finish_date\": \"2021-12-27\"\n    },\n    {\n      \"name\": \"2|1 Bullet\",\n      \"slug\": \"21-bullet-2839585\",\n      \"total_players\": 54,\n      \"registered\": 54,\n      \"placement\": 10,\n      \"points\": 0,\n      \"finish_date\": \"2021-12-25\"\n    }\n  ]\n}\n"
+        }
+      ]
+    },
+    {
+      "id": "cell-20",
+      "cell_type": "markdown",
+      "source": "## In-progress and registered Arenas\n\n`live` lists anything not yet finished — tournaments the player is\ncurrently in or has signed up for — with whatever partial record the API\npublishes. These are excluded from every aggregate above.\n",
+      "metadata": {},
+      "outputs": []
+    },
+    {
+      "id": "cell-21",
+      "cell_type": "code",
+      "source": "live = [{\n    \"slug\": r[\"t\"][\"slug\"],\n    \"section\": r[\"t\"][\"section\"],\n    \"status\": r[\"t\"][\"status\"],\n    \"wins\": r[\"t\"][\"wins\"],\n    \"draws\": r[\"t\"][\"draws\"],\n    \"losses\": r[\"t\"][\"losses\"],\n    \"points\": r[\"t\"][\"points\"],\n    \"url\": r[\"t\"][\"url\"],\n} for r in rows if r[\"t\"][\"section\"] != \"finished\"]\nprint(f\"Live/registered: {len(live)}\")\n",
+      "metadata": {},
+      "execution_count": 10,
+      "outputs": [
+        {
+          "type": "text",
+          "text": "Live/registered: 0\n"
+        }
+      ]
+    },
+    {
+      "id": "cell-22",
+      "cell_type": "markdown",
+      "source": "## Write the payloads\n\nTwo JSON files under `data/`: `{user}_arenas.json` is the full report —\nevery tournament row joined with its detail settings, the headline\nsummary, placement bands, breakdowns and timeline — while\n`{user}_arenas_summary.json` is the slim aggregate a static mini-app\nwould consume.\n",
+      "metadata": {},
+      "outputs": []
+    },
+    {
+      "id": "cell-23",
+      "cell_type": "code",
+      "source": "tournaments_json = []\nfor r in finished:\n    t, d = r[\"t\"], r[\"d\"] or {}\n    tournaments_json.append({\n        \"slug\": t[\"slug\"],\n        \"name\": d.get(\"name\") or t[\"slug\"],\n        \"url\": t[\"url\"],\n        \"status\": t[\"status\"],\n        \"wins\": t[\"wins\"],\n        \"draws\": t[\"draws\"],\n        \"losses\": t[\"losses\"],\n        \"points\": t[\"points\"],\n        \"score_pct\": round(score_pct(t) * 100.0, 1),\n        \"placement\": t[\"placement\"],\n        \"total_players\": t[\"total_players\"],\n        \"placement_pct\": round(placement_pct(t), 4) if placement_pct(t) is not None else None,\n        \"type\": d.get(\"type\") or \"\",\n        \"time_class\": d.get(\"time_class\") or \"\",\n        \"time_control\": d.get(\"time_control\") or \"\",\n        \"registered\": d.get(\"registered\") or 0,\n        \"total_rounds\": d.get(\"total_rounds\") or 0,\n        \"creator\": d.get(\"creator\") or \"\",\n        \"finish_date\": d.get(\"finish_date\") or \"\",\n        \"year\": d.get(\"year\") or 0,\n    })\n\nplayer_json = {\n    \"username\": canonical,\n    \"name\": profile.get(\"name\") or \"\",\n    \"country\": profile.get(\"country\") or \"\",\n    \"url\": profile.get(\"url\") or \"\",\n}\n\npayload = {\n    \"player\": player_json,\n    \"summary\": summary,\n    \"placement\": placement,\n    \"breakdowns\": breakdowns,\n    \"timeline\": timeline,\n    \"tournaments\": tournaments_json,\n    \"live\": live,\n}\n\nslug = \"\".join(c for c in canonical.lower() if c.isalnum())\nout = DATA_DIR / f\"{slug}_arenas.json\"\nout.write_text(json.dumps(payload, indent=2) + \"\\n\")\nprint(out)\n\nslim = {\n    \"player\": canonical,\n    \"summary\": payload[\"summary\"],\n    \"placement\": payload[\"placement\"],\n    \"breakdowns\": payload[\"breakdowns\"],\n}\nout2 = DATA_DIR / f\"{slug}_arenas_summary.json\"\nout2.write_text(json.dumps(slim, indent=2) + \"\\n\")\nprint(out2)\n",
+      "metadata": {},
+      "execution_count": 11,
+      "outputs": [
+        {
+          "type": "text",
+          "text": "/Users/hieudoan/git/github.com/hieudoanm/chess.com/packages/landing/mars/posts/python/data/redeyesdarknessmetaldrago_arenas.json\n/Users/hieudoan/git/github.com/hieudoanm/chess.com/packages/landing/mars/posts/python/data/redeyesdarknessmetaldrago_arenas_summary.json\n"
+        }
+      ]
+    },
+    {
+      "id": "cell-24",
+      "cell_type": "markdown",
+      "source": "## Results summary\n\nA compact text recap of the headline numbers — useful when scanning the\nnotebook output without opening the JSON payloads.\n",
+      "metadata": {},
+      "outputs": []
+    },
+    {
+      "id": "cell-25",
+      "cell_type": "code",
+      "source": "print(f\"{canonical}: {len(finished)} finished arenas, \"\n      f\"{totals['points']:,} points, record \"\n      f\"{totals['wins']:,}W-{totals['draws']:,}D-{totals['losses']:,}L\")\nprint(f\"Podium: {totals['podium']}, top-10%: {totals['top_pct']}, \"\n      f\"median placement pct: {median_pct * 100:.1f}%\")\n",
+      "metadata": {},
+      "execution_count": 12,
+      "outputs": [
+        {
+          "type": "text",
+          "text": "redeyesdarknessmetaldrago: 21 finished arenas, 98 points, record 69W-9D-57L\nPodium: 4, top-10%: 7, median placement pct: 15.2%\n"
+        }
+      ]
+    },
+    {
+      "id": "cell-26",
+      "cell_type": "markdown",
+      "source": "## How it works\n\n- `GET /player/{user}` resolves the canonical lowercase username;\n  `GET /player/{user}/tournaments` returns `finished`, `in_progress` and\n  `registered` lists with the player's W/D/L, points, placement and field\n  size per Arena.\n- `GET /tournament/{slug}` (slug taken from each entry's `@id`) adds the\n  settings: tournament `type`, `time_class`, `time_control`,\n  `registered_user_count`, `total_rounds`, `creator` and `finish_time`.\n- Placement percentiles (`placement / total_players`) normalise across\n  field sizes; bands, breakdowns and the year timeline are pure\n  aggregation over the joined rows.\n- Payloads: `data/<user>_arenas.json` (full report) and\n  `data/<user>_arenas_summary.json` (aggregates only).\n\nHonest gaps: the API exposes no per-round games or per-round ratings\ninside an Arena — `players` carries only `username` and `status` — so\nthis notebook analyses results and metadata, not the games. In-progress\nand registered Arenas are listed but excluded from aggregates.\n",
+      "metadata": {},
+      "outputs": []
+    }
+  ]
+}
