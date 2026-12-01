@@ -366,7 +366,7 @@ println!("Archives to scan: {}", archives.len());
 ```
 
 ```text
-Player: redeyesdarknessmetaldrago (Hieu Doan)  ratings={'daily': 1273, 'rapid': 2006, 'bullet': 2081, 'blitz': 2046}
+Player: redeyesdarknessmetaldrago (Hieu Doan)  ratings={'daily': 1273, 'rapid': 2006, 'bullet': 2061, 'blitz': 2046}
 Archives to scan: 54
 ```
 
@@ -386,7 +386,7 @@ let user_lower = canonical.to_lowercase();
 ```
 
 ```text
-Player: redeyesdarknessmetaldrago (Hieu Doan)  ratings={'daily': 1273, 'rapid': 2006, 'bullet': 2081, 'blitz': 2046}
+Player: redeyesdarknessmetaldrago (Hieu Doan)  ratings={'daily': 1273, 'rapid': 2006, 'bullet': 2061, 'blitz': 2046}
 Archives to scan: 54
 ```
 
@@ -488,7 +488,7 @@ fn scan_archive(url: &str, user_lower: &str) -> Vec<Game> {
 ```
 
 ```text
-Player: redeyesdarknessmetaldrago (Hieu Doan)  ratings={'daily': 1273, 'rapid': 2006, 'bullet': 2081, 'blitz': 2046}
+Player: redeyesdarknessmetaldrago (Hieu Doan)  ratings={'daily': 1273, 'rapid': 2006, 'bullet': 2061, 'blitz': 2046}
 Archives to scan: 54
 ```
 
@@ -548,9 +548,9 @@ println!("Games analysed: {}", games.len());
 ```
 
 ```text
-Player: redeyesdarknessmetaldrago (Hieu Doan)  ratings={'daily': 1273, 'rapid': 2006, 'bullet': 2081, 'blitz': 2046}
+Player: redeyesdarknessmetaldrago (Hieu Doan)  ratings={'daily': 1273, 'rapid': 2006, 'bullet': 2061, 'blitz': 2046}
 Archives to scan: 54
-Games analysed: 40889
+Games analysed: 40924
 ```
 
 ## Rating deltas per time control
@@ -580,9 +580,9 @@ for g in &mut games {
 ```
 
 ```text
-Player: redeyesdarknessmetaldrago (Hieu Doan)  ratings={'daily': 1273, 'rapid': 2006, 'bullet': 2081, 'blitz': 2046}
+Player: redeyesdarknessmetaldrago (Hieu Doan)  ratings={'daily': 1273, 'rapid': 2006, 'bullet': 2061, 'blitz': 2046}
 Archives to scan: 54
-Games analysed: 40889
+Games analysed: 40924
 ```
 
 ## Opening repertoire
@@ -664,9 +664,9 @@ worst_openings.truncate(10);
 ```
 
 ```text
-Player: redeyesdarknessmetaldrago (Hieu Doan)  ratings={'daily': 1273, 'rapid': 2006, 'bullet': 2081, 'blitz': 2046}
+Player: redeyesdarknessmetaldrago (Hieu Doan)  ratings={'daily': 1273, 'rapid': 2006, 'bullet': 2061, 'blitz': 2046}
 Archives to scan: 54
-Games analysed: 40889
+Games analysed: 40924
 ```
 
 ## Predictability score
@@ -698,9 +698,9 @@ let predictability_info = json!({
 ```
 
 ```text
-Player: redeyesdarknessmetaldrago (Hieu Doan)  ratings={'daily': 1273, 'rapid': 2006, 'bullet': 2081, 'blitz': 2046}
+Player: redeyesdarknessmetaldrago (Hieu Doan)  ratings={'daily': 1273, 'rapid': 2006, 'bullet': 2061, 'blitz': 2046}
 Archives to scan: 54
-Games analysed: 40889
+Games analysed: 40924
 ```
 
 ## Time trouble
@@ -766,9 +766,9 @@ let time_trouble = json!({
 ```
 
 ```text
-Player: redeyesdarknessmetaldrago (Hieu Doan)  ratings={'daily': 1273, 'rapid': 2006, 'bullet': 2081, 'blitz': 2046}
+Player: redeyesdarknessmetaldrago (Hieu Doan)  ratings={'daily': 1273, 'rapid': 2006, 'bullet': 2061, 'blitz': 2046}
 Archives to scan: 54
-Games analysed: 40889
+Games analysed: 40924
 ```
 
 ## Psychological profile
@@ -875,9 +875,9 @@ let psychology = json!({
 ```
 
 ```text
-Player: redeyesdarknessmetaldrago (Hieu Doan)  ratings={'daily': 1273, 'rapid': 2006, 'bullet': 2081, 'blitz': 2046}
+Player: redeyesdarknessmetaldrago (Hieu Doan)  ratings={'daily': 1273, 'rapid': 2006, 'bullet': 2061, 'blitz': 2046}
 Archives to scan: 54
-Games analysed: 40889
+Games analysed: 40924
 ```
 
 ## Nemesis detection
@@ -992,9 +992,9 @@ let most_played = mp_vec.first().map(|o| {
 ```
 
 ```text
-Player: redeyesdarknessmetaldrago (Hieu Doan)  ratings={'daily': 1273, 'rapid': 2006, 'bullet': 2081, 'blitz': 2046}
+Player: redeyesdarknessmetaldrago (Hieu Doan)  ratings={'daily': 1273, 'rapid': 2006, 'bullet': 2061, 'blitz': 2046}
 Archives to scan: 54
-Games analysed: 40889
+Games analysed: 40924
 ```
 
 ## Head-to-head context
@@ -1010,9 +1010,9 @@ average rating gap.
 ```
 
 ```text
-Player: redeyesdarknessmetaldrago (Hieu Doan)  ratings={'daily': 1273, 'rapid': 2006, 'bullet': 2081, 'blitz': 2046}
+Player: redeyesdarknessmetaldrago (Hieu Doan)  ratings={'daily': 1273, 'rapid': 2006, 'bullet': 2061, 'blitz': 2046}
 Archives to scan: 54
-Games analysed: 40889
+Games analysed: 40924
 ```
 
 ### `band`
@@ -1035,9 +1035,9 @@ fn band(r: Option<i64>) -> &'static str {
 ```
 
 ```text
-Player: redeyesdarknessmetaldrago (Hieu Doan)  ratings={'daily': 1273, 'rapid': 2006, 'bullet': 2081, 'blitz': 2046}
+Player: redeyesdarknessmetaldrago (Hieu Doan)  ratings={'daily': 1273, 'rapid': 2006, 'bullet': 2061, 'blitz': 2046}
 Archives to scan: 54
-Games analysed: 40889
+Games analysed: 40924
 ```
 
 ## Rating bands and upsets
@@ -1103,9 +1103,9 @@ let upset_record = serde_json::Value::Object(upset_record);
 ```
 
 ```text
-Player: redeyesdarknessmetaldrago (Hieu Doan)  ratings={'daily': 1273, 'rapid': 2006, 'bullet': 2081, 'blitz': 2046}
+Player: redeyesdarknessmetaldrago (Hieu Doan)  ratings={'daily': 1273, 'rapid': 2006, 'bullet': 2061, 'blitz': 2046}
 Archives to scan: 54
-Games analysed: 40889
+Games analysed: 40924
 ```
 
 ## Accuracy (sparse)
@@ -1150,9 +1150,9 @@ let totals = wdl_json(&totals_w);
 ```
 
 ```text
-Player: redeyesdarknessmetaldrago (Hieu Doan)  ratings={'daily': 1273, 'rapid': 2006, 'bullet': 2081, 'blitz': 2046}
+Player: redeyesdarknessmetaldrago (Hieu Doan)  ratings={'daily': 1273, 'rapid': 2006, 'bullet': 2061, 'blitz': 2046}
 Archives to scan: 54
-Games analysed: 40889
+Games analysed: 40924
 ```
 
 ## Export payloads
@@ -1270,9 +1270,9 @@ println!("{}", out.display());
 ```
 
 ```text
-Player: redeyesdarknessmetaldrago (Hieu Doan)  ratings={'daily': 1273, 'rapid': 2006, 'bullet': 2081, 'blitz': 2046}
+Player: redeyesdarknessmetaldrago (Hieu Doan)  ratings={'daily': 1273, 'rapid': 2006, 'bullet': 2061, 'blitz': 2046}
 Archives to scan: 54
-Games analysed: 40889
+Games analysed: 40924
 /Users/hieudoan/git/github.com/hieudoanm/chess.com/packages/landing/mars/posts/rust/data/redeyesdarknessmetaldrago_stalkers.json
 ```
 
@@ -1345,14 +1345,14 @@ println!(
 ```
 
 ```text
-Player: redeyesdarknessmetaldrago (Hieu Doan)  ratings={'daily': 1273, 'rapid': 2006, 'bullet': 2081, 'blitz': 2046}
+Player: redeyesdarknessmetaldrago (Hieu Doan)  ratings={'daily': 1273, 'rapid': 2006, 'bullet': 2061, 'blitz': 2046}
 Archives to scan: 54
-Games analysed: 40889
+Games analysed: 40924
 /Users/hieudoan/git/github.com/hieudoanm/chess.com/packages/landing/mars/posts/rust/data/redeyesdarknessmetaldrago_stalkers.json
-redeyesdarknessmetaldrago: 40,889 games, score 52.5% (19907W 3121D 17861L)
-Ratings: {'daily': 1273, 'rapid': 2006, 'bullet': 2081, 'blitz': 2046}
+redeyesdarknessmetaldrago: 40,924 games, score 52.5% (19923W 3122D 17879L)
+Ratings: {'daily': 1273, 'rapid': 2006, 'bullet': 2061, 'blitz': 2046}
 
-Predictability: 12.8/100 — top-1/3/5 opening share 5.8%/14.2%/20.7% (1836 distinct openings)
+Predictability: 12.8/100 — top-1/3/5 opening share 5.8%/14.2%/20.6% (1836 distinct openings)
 
 Top openings by volume:
     5.8%  score  50.1%  Modern Defense With 1 E4 2.d4 Bg7 3.nf3
@@ -1365,8 +1365,8 @@ Worst openings (min 10 games):
    21.4%  (14g)  Ruy Lopez Opening Morphy Defense Exchange Lutikov Variation
    23.1%  (13g)  Modern Defense With 1 E4 2.bc4 Bg7 3.qf3
    27.3%  (11g)  Reti Opening Nimzo Larsen Variation 2...b6 3.bb2 Bb7 4.e3
-   27.3%  (11g)  Torre Attack Fianchetto Defense 4.c3 B6 5.nbd2 Bb7 6.e3
    28.9%  (19g)  Modern Defense With 1 D4...3.bf4 D6 4.e3 Nf6
+   29.2%  (12g)  Indian Game Knights Variation...4.bg2 G6 5.o O Bg7
 
 Nemesis (worst score, min 5 games):
     0.0%  (8g)  ashwinikumar1081
@@ -1375,8 +1375,8 @@ Nemesis (worst score, min 5 games):
     0.0%  (6g)  bekim009
     0.0%  (6g)  Alex_kot
 
-After a loss: score 48.5% over 17,860 games
-Time trouble: 4,696 timeout losses of 17,861 total
+After a loss: score 48.5% over 17,878 games
+Time trouble: 4,701 timeout losses of 17,879 total
 ```
 
 ## How it works
