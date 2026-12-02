@@ -38,16 +38,16 @@ pnpm run format     # prettier
 - Lichess URLs only via `src/integrations/lichess/urls.ts` — verified
   `/analysis/{fen}` format (spaces→`_`, `/` literal) and `/paste` for PGN; do
   not invent URL params or undocumented private APIs.
-- PGN extraction in `src/features/game-review/pgn-extractor.ts`, FEN
-  extraction in `src/features/opening-explorer/fen-extractor.ts`; other
-  features import them.
+- PGN extraction in `src/features/game-review/pgn-extractor.ts`, FEN extraction
+  in `src/features/opening-explorer/fen-extractor.ts`; other features import
+  them.
 - Settings persist via `chrome.storage.sync` under `chessUnlocked.settings`;
   options page and popup talk to the background worker through
   `chess-unlocked:*` runtime messages.
-- Scope restrictions (no account bypass, no gameplay assistance, no backend)
-  and feature-mapping rules are contractual — see `docs/spec.md`.
-- `web-ext lint` on v3 reports expected Firefox-incompat errors; v2 should
-  stay at 0 errors.
+- Scope restrictions (no account bypass, no gameplay assistance, no backend) and
+  feature-mapping rules are contractual — see `docs/spec.md`.
+- `web-ext lint` on v3 reports expected Firefox-incompat errors; v2 should stay
+  at 0 errors.
 
 ## Validation
 
@@ -56,9 +56,9 @@ releasing; see `docs/architecture.md` §8 for the test matrix.
 
 ## Docs index
 
-| File                      | Covers                                                        |
-| ------------------------- | ------------------------------------------------------------- |
-| `docs/spec.md`            | Overview, tech stack, feature mapping, settings, UX, scope    |
-| `docs/architecture.md`    | Module architecture, reliability and testing                  |
-| `docs/roadmap.md`         | Development phases, deliverables, final objective             |
-| `docs/commands.md`        | Vite/Makefile build details and feature-mapping internals     |
+| File                   | Covers                                                     |
+| ---------------------- | ---------------------------------------------------------- |
+| `docs/spec.md`         | Overview, tech stack, feature mapping, settings, UX, scope |
+| `docs/architecture.md` | Module architecture, reliability and testing               |
+| `docs/roadmap.md`      | Development phases, deliverables, final objective          |
+| `docs/commands.md`     | Vite/Makefile build details and feature-mapping internals  |
