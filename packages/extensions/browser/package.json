@@ -31,5 +31,10 @@
     "vitest": "5.1.2",
     "web-ext": "10.8.0"
   },
-  "license": "MIT"
+  "license": "MIT",
+  "author": {
+    "name": "hieudoanm",
+    "email": "hieu.doan.professional@gmail.com",
+    "url": "https://hieudoanm.github.io"
+  }
 }
