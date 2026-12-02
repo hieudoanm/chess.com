@@ -5,7 +5,7 @@ mini-apps and Markdown articles, plus **Chess Unlocked** — an open-source
 browser extension that replaces Chess.com premium features with free
 Lichess.org alternatives.
 
-## Repository layout
+## Structure
 
 ```text
 chess.com/
@@ -79,7 +79,7 @@ Install the extension:
   cannot provide (engine evals, blunder counts, puzzle ratings); the
   notebooks document their gaps explicitly.
 
-## Git
+## Git hooks
 
 - Husky hooks: `pre-commit` runs lint-staged (Prettier on staged
   JS/TS/JSON/Markdown/CSS/YAML), `commit-msg` enforces Conventional Commits
@@ -88,7 +88,7 @@ Install the extension:
   (notebook output is regenerated, payloads are curated into
   `src/components/apps/`).
 
-## Definition of done
+## Validation
 
 - [ ] `pnpm typecheck`, `pnpm lint`, and relevant `pnpm test` pass
 - [ ] `pnpm build` succeeds and new routes appear as static entries

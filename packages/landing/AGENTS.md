@@ -47,6 +47,10 @@ pnpm run typecheck
 - Raster assets (`logo.png`, `og.png`, `favicon.ico`) are rendered from the SVG
   sources with `rsvg-convert`/`magick` — regenerate them when the SVGs change.
 
+## Validation
+
+`pnpm run lint` + `pnpm run typecheck` + `pnpm run build` (static export must produce `out/`).
+
 <!-- BEGIN:nextjs-agent-rules -->
 
 ## This is NOT the Next.js you know
