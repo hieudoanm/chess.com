@@ -2,14 +2,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { setFocusMode } from './focus';
 
-const HIDE_CLASSES = [
-  'live-game-start-component',
-  'live-game-over-component',
-  'user-tagline-username',
-  'user-tagline-rating',
-  'user-rating',
-] as const;
-
 const tick = (): Promise<void> =>
   new Promise((resolve) => setTimeout(resolve, 30));
 
