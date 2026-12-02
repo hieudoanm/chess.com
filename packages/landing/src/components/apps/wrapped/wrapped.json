@@ -1,0 +1,1607 @@
+{
+  "format_version": 1,
+  "username": "redeyesdarknessmetaldrago",
+  "player": {
+    "name": "Hieu Doan",
+    "username": "redeyesdarknessmetaldrago",
+    "country": "https://api.chess.com/pub/country/VN",
+    "joined": 1634110916,
+    "last_online": 1796032124,
+    "status": "basic",
+    "url": "https://www.chess.com/member/RedEyesDarknessMetalDrago",
+    "avatar": "https://images.chesscomfiles.com/uploads/v1/user/157862729.a9e5db29.200x200o.8b1ec1213e25.jpg"
+  },
+  "generated_at": "2026-12-02T16:23:55+00:00",
+  "years": [
+    {
+      "format_version": 1,
+      "player": "redeyesdarknessmetaldrago",
+      "user": "RedEyesDarknessMetalDrago",
+      "year": 2021,
+      "generated_at": "2026-12-02T16:23:42+00:00",
+      "totals": {
+        "games": 1888,
+        "wins": 1012,
+        "draws": 122,
+        "losses": 754,
+        "score": 0.5683,
+        "rated_games": 1888,
+        "unique_opponents": 1523,
+        "white_games": 941,
+        "first_game": "2021-10-13",
+        "last_game": "2021-12-30"
+      },
+      "rating": {
+        "min": 524,
+        "max": 1791,
+        "start": 524,
+        "end": 1541
+      },
+      "streaks": {
+        "longest_win": 14,
+        "longest_loss": 7
+      },
+      "opponents": {
+        "top_opponent": {
+          "username": "Aladine2020",
+          "games": 9,
+          "wins": 6,
+          "draws": 1,
+          "losses": 2,
+          "score": 0.7222
+        },
+        "nemesis": {
+          "username": "MIMarina",
+          "games": 9,
+          "wins": 6,
+          "draws": 0,
+          "losses": 3,
+          "score": 0.6667
+        },
+        "rival": {
+          "username": "alinutza007",
+          "games": 5,
+          "wins": 0,
+          "draws": 4,
+          "losses": 1,
+          "score": 0.4
+        },
+        "best_opponent": null,
+        "top_opponents": [
+          {
+            "username": "Aladine2020",
+            "games": 9,
+            "wins": 6,
+            "draws": 1,
+            "losses": 2,
+            "score": 0.7222
+          },
+          {
+            "username": "MIMarina",
+            "games": 9,
+            "wins": 6,
+            "draws": 0,
+            "losses": 3,
+            "score": 0.6667
+          },
+          {
+            "username": "Jay8877",
+            "games": 8,
+            "wins": 8,
+            "draws": 0,
+            "losses": 0,
+            "score": 1.0
+          },
+          {
+            "username": "astgmtmr",
+            "games": 8,
+            "wins": 8,
+            "draws": 0,
+            "losses": 0,
+            "score": 1.0
+          },
+          {
+            "username": "gordongecko2",
+            "games": 8,
+            "wins": 5,
+            "draws": 1,
+            "losses": 2,
+            "score": 0.6875
+          },
+          {
+            "username": "djizapyramide",
+            "games": 7,
+            "wins": 4,
+            "draws": 0,
+            "losses": 3,
+            "score": 0.5714
+          },
+          {
+            "username": "nofriendsHans",
+            "games": 7,
+            "wins": 4,
+            "draws": 0,
+            "losses": 3,
+            "score": 0.5714
+          },
+          {
+            "username": "AD1964",
+            "games": 5,
+            "wins": 3,
+            "draws": 0,
+            "losses": 2,
+            "score": 0.6
+          },
+          {
+            "username": "Gonzalo_G",
+            "games": 5,
+            "wins": 2,
+            "draws": 1,
+            "losses": 2,
+            "score": 0.5
+          },
+          {
+            "username": "PhungAnhTu_2010",
+            "games": 5,
+            "wins": 4,
+            "draws": 0,
+            "losses": 1,
+            "score": 0.8
+          }
+        ]
+      },
+      "openings": {
+        "favorite": {
+          "name": "Philidor Defense 3.Bc4",
+          "games": 42
+        },
+        "top": [
+          {
+            "name": "Philidor Defense 3.Bc4",
+            "games": 42
+          },
+          {
+            "name": "Giuoco Piano Game Giuoco Pianissimo Variation 4...D6",
+            "games": 40
+          },
+          {
+            "name": "Scotch Game 3...Exd4 4.Nxd4 Nxd4 5.Qxd4",
+            "games": 36
+          },
+          {
+            "name": "French Defense Exchange Variation 3...Exd5",
+            "games": 31
+          },
+          {
+            "name": "Kings Pawn Opening Kings Knight Variation",
+            "games": 25
+          }
+        ]
+      },
+      "speeds": {
+        "favorite": {
+          "name": "bullet",
+          "games": 1372
+        },
+        "mix": {
+          "bullet": 1372,
+          "blitz": 503,
+          "rapid": 13,
+          "daily": 0,
+          "-": 0
+        }
+      },
+      "calendar": {
+        "busiest_day": "2021-12-23",
+        "busiest_day_games": 130,
+        "top_weekday": "Thursday",
+        "top_month": "2021-12"
+      },
+      "months": [
+        {
+          "month": "2021-10",
+          "games": 503,
+          "wins": 330,
+          "draws": 23,
+          "losses": 150,
+          "score": 0.6789
+        },
+        {
+          "month": "2021-11",
+          "games": 381,
+          "wins": 184,
+          "draws": 27,
+          "losses": 170,
+          "score": 0.5184
+        },
+        {
+          "month": "2021-12",
+          "games": 1004,
+          "wins": 498,
+          "draws": 72,
+          "losses": 434,
+          "score": 0.5319
+        }
+      ]
+    },
+    {
+      "format_version": 1,
+      "player": "redeyesdarknessmetaldrago",
+      "user": "RedEyesDarknessMetalDrago",
+      "year": 2022,
+      "generated_at": "2026-12-02T16:23:45+00:00",
+      "totals": {
+        "games": 8945,
+        "wins": 4526,
+        "draws": 513,
+        "losses": 3906,
+        "score": 0.5347,
+        "rated_games": 8944,
+        "unique_opponents": 5280,
+        "white_games": 4471,
+        "first_game": "2022-01-02",
+        "last_game": "2022-12-31"
+      },
+      "rating": {
+        "min": 400,
+        "max": 1881,
+        "start": 1553,
+        "end": 1547
+      },
+      "streaks": {
+        "longest_win": 16,
+        "longest_loss": 9
+      },
+      "opponents": {
+        "top_opponent": {
+          "username": "matamare19",
+          "games": 35,
+          "wins": 14,
+          "draws": 2,
+          "losses": 19,
+          "score": 0.4286
+        },
+        "nemesis": {
+          "username": "matamare19",
+          "games": 35,
+          "wins": 14,
+          "draws": 2,
+          "losses": 19,
+          "score": 0.4286
+        },
+        "rival": {
+          "username": "matamare19",
+          "games": 35,
+          "wins": 14,
+          "draws": 2,
+          "losses": 19,
+          "score": 0.4286
+        },
+        "best_opponent": {
+          "username": "BigMac9011",
+          "games": 12,
+          "wins": 12,
+          "draws": 0,
+          "losses": 0,
+          "score": 1.0
+        },
+        "top_opponents": [
+          {
+            "username": "matamare19",
+            "games": 35,
+            "wins": 14,
+            "draws": 2,
+            "losses": 19,
+            "score": 0.4286
+          },
+          {
+            "username": "Fpjoubert",
+            "games": 26,
+            "wins": 14,
+            "draws": 0,
+            "losses": 12,
+            "score": 0.5385
+          },
+          {
+            "username": "mavroskavalaris",
+            "games": 25,
+            "wins": 12,
+            "draws": 1,
+            "losses": 12,
+            "score": 0.5
+          },
+          {
+            "username": "BB2110",
+            "games": 20,
+            "wins": 13,
+            "draws": 0,
+            "losses": 7,
+            "score": 0.65
+          },
+          {
+            "username": "Mongocho96",
+            "games": 19,
+            "wins": 12,
+            "draws": 0,
+            "losses": 7,
+            "score": 0.6316
+          },
+          {
+            "username": "frietkot3",
+            "games": 19,
+            "wins": 10,
+            "draws": 0,
+            "losses": 9,
+            "score": 0.5263
+          },
+          {
+            "username": "hmbjr23",
+            "games": 18,
+            "wins": 11,
+            "draws": 2,
+            "losses": 5,
+            "score": 0.6667
+          },
+          {
+            "username": "JaxJ",
+            "games": 17,
+            "wins": 12,
+            "draws": 0,
+            "losses": 5,
+            "score": 0.7059
+          },
+          {
+            "username": "TeniendoControl",
+            "games": 17,
+            "wins": 7,
+            "draws": 1,
+            "losses": 9,
+            "score": 0.4412
+          },
+          {
+            "username": "herrifendi",
+            "games": 17,
+            "wins": 11,
+            "draws": 0,
+            "losses": 6,
+            "score": 0.6471
+          }
+        ]
+      },
+      "openings": {
+        "favorite": {
+          "name": "Modern Defense With 1 E4 2.D4 Bg7 3.Nf3",
+          "games": 454
+        },
+        "top": [
+          {
+            "name": "Modern Defense With 1 E4 2.D4 Bg7 3.Nf3",
+            "games": 454
+          },
+          {
+            "name": "Nimzowitsch Larsen Attack Modern Variation 2.Bb2 Nc6",
+            "games": 418
+          },
+          {
+            "name": "Nimzowitsch Larsen Attack Classical Variation 2.Bb2 C5",
+            "games": 279
+          },
+          {
+            "name": "Nimzowitsch Larsen Attack Classical Variation 2.Bb2",
+            "games": 257
+          },
+          {
+            "name": "Modern Defense With 1 D4 2.C4 Bg7 3.Nc3",
+            "games": 237
+          }
+        ]
+      },
+      "speeds": {
+        "favorite": {
+          "name": "bullet",
+          "games": 7060
+        },
+        "mix": {
+          "bullet": 7060,
+          "blitz": 1632,
+          "rapid": 217,
+          "daily": 3,
+          "-": 33
+        }
+      },
+      "calendar": {
+        "busiest_day": "2022-06-16",
+        "busiest_day_games": 197,
+        "top_weekday": "Thursday",
+        "top_month": "2022-06"
+      },
+      "months": [
+        {
+          "month": "2022-01",
+          "games": 1058,
+          "wins": 528,
+          "draws": 92,
+          "losses": 438,
+          "score": 0.5425
+        },
+        {
+          "month": "2022-02",
+          "games": 443,
+          "wins": 225,
+          "draws": 14,
+          "losses": 204,
+          "score": 0.5237
+        },
+        {
+          "month": "2022-03",
+          "games": 377,
+          "wins": 186,
+          "draws": 21,
+          "losses": 170,
+          "score": 0.5212
+        },
+        {
+          "month": "2022-04",
+          "games": 760,
+          "wins": 397,
+          "draws": 35,
+          "losses": 328,
+          "score": 0.5454
+        },
+        {
+          "month": "2022-05",
+          "games": 781,
+          "wins": 383,
+          "draws": 38,
+          "losses": 360,
+          "score": 0.5147
+        },
+        {
+          "month": "2022-06",
+          "games": 1580,
+          "wins": 789,
+          "draws": 94,
+          "losses": 697,
+          "score": 0.5291
+        },
+        {
+          "month": "2022-07",
+          "games": 487,
+          "wins": 245,
+          "draws": 28,
+          "losses": 214,
+          "score": 0.5318
+        },
+        {
+          "month": "2022-08",
+          "games": 882,
+          "wins": 445,
+          "draws": 42,
+          "losses": 395,
+          "score": 0.5283
+        },
+        {
+          "month": "2022-09",
+          "games": 1017,
+          "wins": 532,
+          "draws": 65,
+          "losses": 420,
+          "score": 0.5551
+        },
+        {
+          "month": "2022-10",
+          "games": 861,
+          "wins": 437,
+          "draws": 53,
+          "losses": 371,
+          "score": 0.5383
+        },
+        {
+          "month": "2022-11",
+          "games": 242,
+          "wins": 111,
+          "draws": 10,
+          "losses": 121,
+          "score": 0.4793
+        },
+        {
+          "month": "2022-12",
+          "games": 457,
+          "wins": 248,
+          "draws": 21,
+          "losses": 188,
+          "score": 0.5656
+        }
+      ]
+    },
+    {
+      "format_version": 1,
+      "player": "redeyesdarknessmetaldrago",
+      "user": "RedEyesDarknessMetalDrago",
+      "year": 2023,
+      "generated_at": "2026-12-02T16:23:48+00:00",
+      "totals": {
+        "games": 7350,
+        "wins": 3592,
+        "draws": 576,
+        "losses": 3182,
+        "score": 0.5279,
+        "rated_games": 7347,
+        "unique_opponents": 5386,
+        "white_games": 3675,
+        "first_game": "2023-01-01",
+        "last_game": "2023-12-30"
+      },
+      "rating": {
+        "min": 673,
+        "max": 2028,
+        "start": 1708,
+        "end": 2001
+      },
+      "streaks": {
+        "longest_win": 11,
+        "longest_loss": 10
+      },
+      "opponents": {
+        "top_opponent": {
+          "username": "BeansSquared115",
+          "games": 26,
+          "wins": 9,
+          "draws": 4,
+          "losses": 13,
+          "score": 0.4231
+        },
+        "nemesis": {
+          "username": "BeansSquared115",
+          "games": 26,
+          "wins": 9,
+          "draws": 4,
+          "losses": 13,
+          "score": 0.4231
+        },
+        "rival": {
+          "username": "BeansSquared115",
+          "games": 26,
+          "wins": 9,
+          "draws": 4,
+          "losses": 13,
+          "score": 0.4231
+        },
+        "best_opponent": {
+          "username": "jattmate",
+          "games": 12,
+          "wins": 10,
+          "draws": 0,
+          "losses": 2,
+          "score": 0.8333
+        },
+        "top_opponents": [
+          {
+            "username": "BeansSquared115",
+            "games": 26,
+            "wins": 9,
+            "draws": 4,
+            "losses": 13,
+            "score": 0.4231
+          },
+          {
+            "username": "jemrov",
+            "games": 25,
+            "wins": 10,
+            "draws": 5,
+            "losses": 10,
+            "score": 0.5
+          },
+          {
+            "username": "vemadv",
+            "games": 18,
+            "wins": 11,
+            "draws": 3,
+            "losses": 4,
+            "score": 0.6944
+          },
+          {
+            "username": "Mariojrob3",
+            "games": 16,
+            "wins": 8,
+            "draws": 3,
+            "losses": 5,
+            "score": 0.5938
+          },
+          {
+            "username": "twoshotsnobird",
+            "games": 15,
+            "wins": 12,
+            "draws": 0,
+            "losses": 3,
+            "score": 0.8
+          },
+          {
+            "username": "philirtus",
+            "games": 14,
+            "wins": 5,
+            "draws": 1,
+            "losses": 8,
+            "score": 0.3929
+          },
+          {
+            "username": "Fpjoubert",
+            "games": 13,
+            "wins": 10,
+            "draws": 0,
+            "losses": 3,
+            "score": 0.7692
+          },
+          {
+            "username": "backtrackpilot",
+            "games": 13,
+            "wins": 7,
+            "draws": 0,
+            "losses": 6,
+            "score": 0.5385
+          },
+          {
+            "username": "ChessDrumm7",
+            "games": 12,
+            "wins": 9,
+            "draws": 0,
+            "losses": 3,
+            "score": 0.75
+          },
+          {
+            "username": "Giorgi_Gege",
+            "games": 12,
+            "wins": 8,
+            "draws": 1,
+            "losses": 3,
+            "score": 0.7083
+          }
+        ]
+      },
+      "openings": {
+        "favorite": {
+          "name": "Modern Defense With 1 E4 2.D4 Bg7 3.Nf3",
+          "games": 486
+        },
+        "top": [
+          {
+            "name": "Modern Defense With 1 E4 2.D4 Bg7 3.Nf3",
+            "games": 486
+          },
+          {
+            "name": "Nimzowitsch Larsen Attack Modern Variation 2.Bb2 Nc6",
+            "games": 456
+          },
+          {
+            "name": "Nimzowitsch Larsen Attack Classical Variation 2.Bb2 C5",
+            "games": 287
+          },
+          {
+            "name": "Nimzowitsch Larsen Attack Classical Variation 2.Bb2",
+            "games": 283
+          },
+          {
+            "name": "Modern Defense With 1 D4 2.C4 Bg7 3.Nc3",
+            "games": 283
+          }
+        ]
+      },
+      "speeds": {
+        "favorite": {
+          "name": "bullet",
+          "games": 5799
+        },
+        "mix": {
+          "bullet": 5799,
+          "blitz": 1023,
+          "rapid": 491,
+          "daily": 0,
+          "-": 37
+        }
+      },
+      "calendar": {
+        "busiest_day": "2023-12-25",
+        "busiest_day_games": 218,
+        "top_weekday": "Monday",
+        "top_month": "2023-12"
+      },
+      "months": [
+        {
+          "month": "2023-01",
+          "games": 1113,
+          "wins": 555,
+          "draws": 70,
+          "losses": 488,
+          "score": 0.5301
+        },
+        {
+          "month": "2023-02",
+          "games": 614,
+          "wins": 306,
+          "draws": 40,
+          "losses": 268,
+          "score": 0.5309
+        },
+        {
+          "month": "2023-03",
+          "games": 383,
+          "wins": 201,
+          "draws": 43,
+          "losses": 139,
+          "score": 0.5809
+        },
+        {
+          "month": "2023-04",
+          "games": 579,
+          "wins": 289,
+          "draws": 51,
+          "losses": 239,
+          "score": 0.5432
+        },
+        {
+          "month": "2023-05",
+          "games": 493,
+          "wins": 244,
+          "draws": 30,
+          "losses": 219,
+          "score": 0.5254
+        },
+        {
+          "month": "2023-06",
+          "games": 350,
+          "wins": 171,
+          "draws": 33,
+          "losses": 146,
+          "score": 0.5357
+        },
+        {
+          "month": "2023-07",
+          "games": 743,
+          "wins": 353,
+          "draws": 59,
+          "losses": 331,
+          "score": 0.5148
+        },
+        {
+          "month": "2023-08",
+          "games": 1038,
+          "wins": 493,
+          "draws": 80,
+          "losses": 465,
+          "score": 0.5135
+        },
+        {
+          "month": "2023-09",
+          "games": 515,
+          "wins": 250,
+          "draws": 38,
+          "losses": 227,
+          "score": 0.5223
+        },
+        {
+          "month": "2023-10",
+          "games": 1,
+          "wins": 0,
+          "draws": 0,
+          "losses": 1,
+          "score": 0.0
+        },
+        {
+          "month": "2023-11",
+          "games": 77,
+          "wins": 35,
+          "draws": 4,
+          "losses": 38,
+          "score": 0.4805
+        },
+        {
+          "month": "2023-12",
+          "games": 1444,
+          "wins": 695,
+          "draws": 128,
+          "losses": 621,
+          "score": 0.5256
+        }
+      ]
+    },
+    {
+      "format_version": 1,
+      "player": "redeyesdarknessmetaldrago",
+      "user": "RedEyesDarknessMetalDrago",
+      "year": 2024,
+      "generated_at": "2026-12-02T16:23:38+00:00",
+      "totals": {
+        "games": 1389,
+        "wins": 668,
+        "draws": 102,
+        "losses": 619,
+        "score": 0.5176,
+        "rated_games": 1387,
+        "unique_opponents": 1161,
+        "white_games": 697,
+        "first_game": "2024-01-01",
+        "last_game": "2024-10-24"
+      },
+      "rating": {
+        "min": 1563,
+        "max": 2083,
+        "start": 1894,
+        "end": 1987
+      },
+      "streaks": {
+        "longest_win": 7,
+        "longest_loss": 8
+      },
+      "opponents": {
+        "top_opponent": {
+          "username": "SizifGuru",
+          "games": 15,
+          "wins": 7,
+          "draws": 1,
+          "losses": 7,
+          "score": 0.5
+        },
+        "nemesis": {
+          "username": "emmanuelfache",
+          "games": 15,
+          "wins": 7,
+          "draws": 1,
+          "losses": 7,
+          "score": 0.5
+        },
+        "rival": null,
+        "best_opponent": {
+          "username": "Tmod01",
+          "games": 14,
+          "wins": 10,
+          "draws": 1,
+          "losses": 3,
+          "score": 0.75
+        },
+        "top_opponents": [
+          {
+            "username": "SizifGuru",
+            "games": 15,
+            "wins": 7,
+            "draws": 1,
+            "losses": 7,
+            "score": 0.5
+          },
+          {
+            "username": "emmanuelfache",
+            "games": 15,
+            "wins": 7,
+            "draws": 1,
+            "losses": 7,
+            "score": 0.5
+          },
+          {
+            "username": "Tmod01",
+            "games": 14,
+            "wins": 10,
+            "draws": 1,
+            "losses": 3,
+            "score": 0.75
+          },
+          {
+            "username": "ChorapSergey",
+            "games": 6,
+            "wins": 3,
+            "draws": 0,
+            "losses": 3,
+            "score": 0.5
+          },
+          {
+            "username": "JayDG1960",
+            "games": 5,
+            "wins": 5,
+            "draws": 0,
+            "losses": 0,
+            "score": 1.0
+          },
+          {
+            "username": "ghosthomotopy",
+            "games": 5,
+            "wins": 2,
+            "draws": 1,
+            "losses": 2,
+            "score": 0.5
+          },
+          {
+            "username": "Omar_aidane",
+            "games": 4,
+            "wins": 4,
+            "draws": 0,
+            "losses": 0,
+            "score": 1.0
+          },
+          {
+            "username": "PogingLaming",
+            "games": 4,
+            "wins": 3,
+            "draws": 0,
+            "losses": 1,
+            "score": 0.75
+          },
+          {
+            "username": "Thally73",
+            "games": 4,
+            "wins": 3,
+            "draws": 0,
+            "losses": 1,
+            "score": 0.75
+          },
+          {
+            "username": "Tuhamim",
+            "games": 4,
+            "wins": 4,
+            "draws": 0,
+            "losses": 0,
+            "score": 1.0
+          }
+        ]
+      },
+      "openings": {
+        "favorite": {
+          "name": "Modern Defense With 1 E4 2.D4 Bg7 3.Nf3",
+          "games": 81
+        },
+        "top": [
+          {
+            "name": "Modern Defense With 1 E4 2.D4 Bg7 3.Nf3",
+            "games": 81
+          },
+          {
+            "name": "Nimzowitsch Larsen Attack Modern Variation 2.Bb2 Nc6",
+            "games": 75
+          },
+          {
+            "name": "Nimzowitsch Larsen Attack Classical Variation 2.Bb2 C5",
+            "games": 54
+          },
+          {
+            "name": "Modern Defense With 1 D4 2.C4 Bg7 3.Nc3",
+            "games": 45
+          },
+          {
+            "name": "Reti Opening Kingside Fianchetto Variation 2.E4 Bg7",
+            "games": 41
+          }
+        ]
+      },
+      "speeds": {
+        "favorite": {
+          "name": "bullet",
+          "games": 1206
+        },
+        "mix": {
+          "bullet": 1206,
+          "blitz": 169,
+          "rapid": 14,
+          "daily": 0,
+          "-": 0
+        }
+      },
+      "calendar": {
+        "busiest_day": "2024-01-04",
+        "busiest_day_games": 167,
+        "top_weekday": "Thursday",
+        "top_month": "2024-01"
+      },
+      "months": [
+        {
+          "month": "2024-01",
+          "games": 1210,
+          "wins": 581,
+          "draws": 90,
+          "losses": 539,
+          "score": 0.5174
+        },
+        {
+          "month": "2024-07",
+          "games": 11,
+          "wins": 5,
+          "draws": 0,
+          "losses": 6,
+          "score": 0.4545
+        },
+        {
+          "month": "2024-08",
+          "games": 33,
+          "wins": 14,
+          "draws": 1,
+          "losses": 18,
+          "score": 0.4394
+        },
+        {
+          "month": "2024-09",
+          "games": 110,
+          "wins": 54,
+          "draws": 10,
+          "losses": 46,
+          "score": 0.5364
+        },
+        {
+          "month": "2024-10",
+          "games": 25,
+          "wins": 14,
+          "draws": 1,
+          "losses": 10,
+          "score": 0.58
+        }
+      ]
+    },
+    {
+      "format_version": 1,
+      "player": "redeyesdarknessmetaldrago",
+      "user": "RedEyesDarknessMetalDrago",
+      "year": 2025,
+      "generated_at": "2026-12-02T16:23:51+00:00",
+      "totals": {
+        "games": 7680,
+        "wins": 3601,
+        "draws": 732,
+        "losses": 3347,
+        "score": 0.5165,
+        "rated_games": 7678,
+        "unique_opponents": 6118,
+        "white_games": 3837,
+        "first_game": "2025-02-06",
+        "last_game": "2025-12-31"
+      },
+      "rating": {
+        "min": 1559,
+        "max": 2201,
+        "start": 1975,
+        "end": 2160
+      },
+      "streaks": {
+        "longest_win": 10,
+        "longest_loss": 15
+      },
+      "opponents": {
+        "top_opponent": {
+          "username": "stpetjjiiji",
+          "games": 13,
+          "wins": 10,
+          "draws": 1,
+          "losses": 2,
+          "score": 0.8077
+        },
+        "nemesis": {
+          "username": "Slaught3rhous3",
+          "games": 7,
+          "wins": 2,
+          "draws": 0,
+          "losses": 5,
+          "score": 0.2857
+        },
+        "rival": {
+          "username": "Slaught3rhous3",
+          "games": 7,
+          "wins": 2,
+          "draws": 0,
+          "losses": 5,
+          "score": 0.2857
+        },
+        "best_opponent": {
+          "username": "stpetjjiiji",
+          "games": 13,
+          "wins": 10,
+          "draws": 1,
+          "losses": 2,
+          "score": 0.8077
+        },
+        "top_opponents": [
+          {
+            "username": "stpetjjiiji",
+            "games": 13,
+            "wins": 10,
+            "draws": 1,
+            "losses": 2,
+            "score": 0.8077
+          },
+          {
+            "username": "F_door",
+            "games": 9,
+            "wins": 5,
+            "draws": 1,
+            "losses": 3,
+            "score": 0.6111
+          },
+          {
+            "username": "itstime4potato",
+            "games": 8,
+            "wins": 6,
+            "draws": 1,
+            "losses": 1,
+            "score": 0.8125
+          },
+          {
+            "username": "x-0810773676",
+            "games": 8,
+            "wins": 7,
+            "draws": 0,
+            "losses": 1,
+            "score": 0.875
+          },
+          {
+            "username": "Fidel888",
+            "games": 7,
+            "wins": 4,
+            "draws": 1,
+            "losses": 2,
+            "score": 0.6429
+          },
+          {
+            "username": "Slaught3rhous3",
+            "games": 7,
+            "wins": 2,
+            "draws": 0,
+            "losses": 5,
+            "score": 0.2857
+          },
+          {
+            "username": "hombreperdido",
+            "games": 7,
+            "wins": 1,
+            "draws": 1,
+            "losses": 5,
+            "score": 0.2143
+          },
+          {
+            "username": "Bnhwy",
+            "games": 6,
+            "wins": 5,
+            "draws": 0,
+            "losses": 1,
+            "score": 0.8333
+          },
+          {
+            "username": "Cocosaurius",
+            "games": 6,
+            "wins": 3,
+            "draws": 0,
+            "losses": 3,
+            "score": 0.5
+          },
+          {
+            "username": "Felkrajcar",
+            "games": 6,
+            "wins": 4,
+            "draws": 0,
+            "losses": 2,
+            "score": 0.6667
+          }
+        ]
+      },
+      "openings": {
+        "favorite": {
+          "name": "Modern Defense With 1 E4 2.D4 Bg7 3.Nf3",
+          "games": 523
+        },
+        "top": [
+          {
+            "name": "Modern Defense With 1 E4 2.D4 Bg7 3.Nf3",
+            "games": 523
+          },
+          {
+            "name": "Nimzowitsch Larsen Attack Modern Variation 2.Bb2 Nc6",
+            "games": 432
+          },
+          {
+            "name": "Modern Defense Standard Line",
+            "games": 345
+          },
+          {
+            "name": "Nimzowitsch Larsen Attack Classical Variation 2.Bb2 C5",
+            "games": 305
+          },
+          {
+            "name": "Modern Defense With 1 D4 2.C4 Bg7 3.Nc3",
+            "games": 283
+          }
+        ]
+      },
+      "speeds": {
+        "favorite": {
+          "name": "bullet",
+          "games": 4501
+        },
+        "mix": {
+          "bullet": 4501,
+          "blitz": 3125,
+          "rapid": 54,
+          "daily": 0,
+          "-": 0
+        }
+      },
+      "calendar": {
+        "busiest_day": "2025-09-02",
+        "busiest_day_games": 218,
+        "top_weekday": "Friday",
+        "top_month": "2025-09"
+      },
+      "months": [
+        {
+          "month": "2025-02",
+          "games": 347,
+          "wins": 168,
+          "draws": 35,
+          "losses": 144,
+          "score": 0.5346
+        },
+        {
+          "month": "2025-03",
+          "games": 849,
+          "wins": 396,
+          "draws": 81,
+          "losses": 372,
+          "score": 0.5141
+        },
+        {
+          "month": "2025-04",
+          "games": 835,
+          "wins": 397,
+          "draws": 83,
+          "losses": 355,
+          "score": 0.5251
+        },
+        {
+          "month": "2025-05",
+          "games": 404,
+          "wins": 181,
+          "draws": 44,
+          "losses": 179,
+          "score": 0.5025
+        },
+        {
+          "month": "2025-06",
+          "games": 121,
+          "wins": 56,
+          "draws": 15,
+          "losses": 50,
+          "score": 0.5248
+        },
+        {
+          "month": "2025-07",
+          "games": 250,
+          "wins": 113,
+          "draws": 32,
+          "losses": 105,
+          "score": 0.516
+        },
+        {
+          "month": "2025-08",
+          "games": 791,
+          "wins": 350,
+          "draws": 93,
+          "losses": 348,
+          "score": 0.5013
+        },
+        {
+          "month": "2025-09",
+          "games": 1370,
+          "wins": 638,
+          "draws": 124,
+          "losses": 608,
+          "score": 0.5109
+        },
+        {
+          "month": "2025-10",
+          "games": 703,
+          "wins": 338,
+          "draws": 71,
+          "losses": 294,
+          "score": 0.5313
+        },
+        {
+          "month": "2025-11",
+          "games": 800,
+          "wins": 383,
+          "draws": 59,
+          "losses": 358,
+          "score": 0.5156
+        },
+        {
+          "month": "2025-12",
+          "games": 1210,
+          "wins": 581,
+          "draws": 95,
+          "losses": 534,
+          "score": 0.5194
+        }
+      ]
+    },
+    {
+      "format_version": 1,
+      "player": "redeyesdarknessmetaldrago",
+      "user": "RedEyesDarknessMetalDrago",
+      "year": 2026,
+      "generated_at": "2026-12-02T16:23:55+00:00",
+      "totals": {
+        "games": 13703,
+        "wins": 6543,
+        "draws": 1085,
+        "losses": 6075,
+        "score": 0.5171,
+        "rated_games": 13701,
+        "unique_opponents": 8337,
+        "white_games": 6854,
+        "first_game": "2026-01-03",
+        "last_game": "2026-12-01"
+      },
+      "rating": {
+        "min": 1883,
+        "max": 2336,
+        "start": 2167,
+        "end": 2110
+      },
+      "streaks": {
+        "longest_win": 11,
+        "longest_loss": 12
+      },
+      "opponents": {
+        "top_opponent": {
+          "username": "wannabeeplayer",
+          "games": 61,
+          "wins": 42,
+          "draws": 13,
+          "losses": 6,
+          "score": 0.7951
+        },
+        "nemesis": {
+          "username": "AleCom87",
+          "games": 40,
+          "wins": 19,
+          "draws": 1,
+          "losses": 20,
+          "score": 0.4875
+        },
+        "rival": {
+          "username": "AleCom87",
+          "games": 40,
+          "wins": 19,
+          "draws": 1,
+          "losses": 20,
+          "score": 0.4875
+        },
+        "best_opponent": {
+          "username": "FrancisWeed",
+          "games": 12,
+          "wins": 11,
+          "draws": 0,
+          "losses": 1,
+          "score": 0.9167
+        },
+        "top_opponents": [
+          {
+            "username": "wannabeeplayer",
+            "games": 61,
+            "wins": 42,
+            "draws": 13,
+            "losses": 6,
+            "score": 0.7951
+          },
+          {
+            "username": "podgeeeee",
+            "games": 46,
+            "wins": 29,
+            "draws": 1,
+            "losses": 16,
+            "score": 0.6413
+          },
+          {
+            "username": "aaaalexzz",
+            "games": 42,
+            "wins": 21,
+            "draws": 9,
+            "losses": 12,
+            "score": 0.6071
+          },
+          {
+            "username": "khoidangvu",
+            "games": 41,
+            "wins": 29,
+            "draws": 1,
+            "losses": 11,
+            "score": 0.7195
+          },
+          {
+            "username": "AleCom87",
+            "games": 40,
+            "wins": 19,
+            "draws": 1,
+            "losses": 20,
+            "score": 0.4875
+          },
+          {
+            "username": "DaviLan",
+            "games": 40,
+            "wins": 28,
+            "draws": 6,
+            "losses": 6,
+            "score": 0.775
+          },
+          {
+            "username": "TRITWN",
+            "games": 32,
+            "wins": 21,
+            "draws": 2,
+            "losses": 9,
+            "score": 0.6875
+          },
+          {
+            "username": "niviola03",
+            "games": 30,
+            "wins": 11,
+            "draws": 2,
+            "losses": 17,
+            "score": 0.4
+          },
+          {
+            "username": "dagrakak10",
+            "games": 27,
+            "wins": 16,
+            "draws": 2,
+            "losses": 9,
+            "score": 0.6296
+          },
+          {
+            "username": "OMFSStudent",
+            "games": 25,
+            "wins": 5,
+            "draws": 1,
+            "losses": 19,
+            "score": 0.22
+          }
+        ]
+      },
+      "openings": {
+        "favorite": {
+          "name": "Modern Defense With 1 E4 2.D4 Bg7 3.Nf3",
+          "games": 826
+        },
+        "top": [
+          {
+            "name": "Modern Defense With 1 E4 2.D4 Bg7 3.Nf3",
+            "games": 826
+          },
+          {
+            "name": "Nimzowitsch Larsen Attack Modern Variation 2.Bb2 Nc6",
+            "games": 659
+          },
+          {
+            "name": "Modern Defense Standard Line",
+            "games": 618
+          },
+          {
+            "name": "Nimzowitsch Larsen Attack Classical Variation 2.Bb2 C6",
+            "games": 594
+          },
+          {
+            "name": "Nimzowitsch Larsen Attack Classical Variation 2.Bb2 Nf6",
+            "games": 484
+          }
+        ]
+      },
+      "speeds": {
+        "favorite": {
+          "name": "bullet",
+          "games": 13472
+        },
+        "mix": {
+          "bullet": 13472,
+          "blitz": 198,
+          "rapid": 33,
+          "daily": 0,
+          "-": 0
+        }
+      },
+      "calendar": {
+        "busiest_day": "2026-06-11",
+        "busiest_day_games": 186,
+        "top_weekday": "Monday",
+        "top_month": "2026-06"
+      },
+      "months": [
+        {
+          "month": "2026-01",
+          "games": 609,
+          "wins": 281,
+          "draws": 44,
+          "losses": 284,
+          "score": 0.4975
+        },
+        {
+          "month": "2026-02",
+          "games": 1270,
+          "wins": 608,
+          "draws": 102,
+          "losses": 560,
+          "score": 0.5189
+        },
+        {
+          "month": "2026-03",
+          "games": 421,
+          "wins": 200,
+          "draws": 23,
+          "losses": 198,
+          "score": 0.5024
+        },
+        {
+          "month": "2026-04",
+          "games": 1058,
+          "wins": 508,
+          "draws": 83,
+          "losses": 467,
+          "score": 0.5194
+        },
+        {
+          "month": "2026-05",
+          "games": 829,
+          "wins": 395,
+          "draws": 65,
+          "losses": 369,
+          "score": 0.5157
+        },
+        {
+          "month": "2026-06",
+          "games": 2578,
+          "wins": 1257,
+          "draws": 199,
+          "losses": 1122,
+          "score": 0.5262
+        },
+        {
+          "month": "2026-07",
+          "games": 1789,
+          "wins": 855,
+          "draws": 152,
+          "losses": 782,
+          "score": 0.5204
+        },
+        {
+          "month": "2026-08",
+          "games": 1273,
+          "wins": 607,
+          "draws": 98,
+          "losses": 568,
+          "score": 0.5153
+        },
+        {
+          "month": "2026-09",
+          "games": 984,
+          "wins": 458,
+          "draws": 84,
+          "losses": 442,
+          "score": 0.5081
+        },
+        {
+          "month": "2026-10",
+          "games": 1722,
+          "wins": 813,
+          "draws": 148,
+          "losses": 761,
+          "score": 0.5151
+        },
+        {
+          "month": "2026-11",
+          "games": 1131,
+          "wins": 538,
+          "draws": 85,
+          "losses": 508,
+          "score": 0.5133
+        },
+        {
+          "month": "2026-12",
+          "games": 39,
+          "wins": 23,
+          "draws": 2,
+          "losses": 14,
+          "score": 0.6154
+        }
+      ]
+    }
+  ]
+}

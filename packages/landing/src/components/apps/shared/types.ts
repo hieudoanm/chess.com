@@ -250,3 +250,61 @@ export interface StalkersData extends GeneratedData {
   upset_record: UpsetRecord;
   accuracy: StalkerAccuracy;
 }
+
+export interface WrappedOpponent extends WdlStats {
+  username: string;
+}
+
+export interface WrappedNamedStat {
+  name: string;
+  games: number;
+}
+
+export interface WrappedMonth extends WdlStats {
+  month: string;
+}
+
+export interface WrappedYear {
+  year: number;
+  generated_at: string;
+  totals: WdlStats & {
+    rated_games: number;
+    unique_opponents: number;
+    white_games: number;
+    first_game: string | null;
+    last_game: string | null;
+  };
+  rating: {
+    min: number | null;
+    max: number | null;
+    start: number | null;
+    end: number | null;
+  };
+  streaks: { longest_win: number; longest_loss: number };
+  opponents: {
+    top_opponent: WrappedOpponent | null;
+    nemesis: WrappedOpponent | null;
+    rival: WrappedOpponent | null;
+    best_opponent: WrappedOpponent | null;
+    top_opponents: WrappedOpponent[];
+  };
+  openings: {
+    favorite: WrappedNamedStat | null;
+    top: WrappedNamedStat[];
+  };
+  speeds: {
+    favorite: WrappedNamedStat | null;
+    mix: Record<string, number>;
+  };
+  calendar: {
+    busiest_day: string | null;
+    busiest_day_games: number;
+    top_weekday: string | null;
+    top_month: string | null;
+  };
+  months: WrappedMonth[];
+}
+
+export interface WrappedData extends GeneratedData {
+  years: WrappedYear[];
+}
