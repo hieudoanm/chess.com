@@ -8,7 +8,7 @@
     {
       "id": "cell-1",
       "cell_type": "markdown",
-      "source": "# chess.com Wrapped 2025\n\nSpotify Wrapped, but for chess.com: one notebook per year that rebuilds a\nplayer's whole 2025 from the public game archives and packages it as a\nrecap payload \u2014 the same stats a \"Wrapped\" story would show:\n\n- **Totals** \u2014 games, wins/draws/losses, score %, rated games, unique\n  opponents, games as White.\n- **Rating journey** \u2014 min, max, and start\u2192end rating across the year.\n- **Streaks** \u2014 longest consecutive win and loss runs.\n- **Opponents** \u2014 most-played opponent, nemesis (most losses), rival\n  (losing record, 5+ games), best record (10+ games), top-10 list.\n- **Openings & speeds** \u2014 favourite ECO opening and time control, plus the\n  full speed mix.\n- **Calendar** \u2014 busiest day, top weekday, top month, and a per-month\n  W/D/L timeline.\n\nSet `USER` and `YEAR` in the setup cell, then run top to bottom. Payloads\nare written to `data/` as JSON for the static site.\n\nHonest gaps: archives only contain rated and casual games played on\nchess.com \u2014 puzzles, lessons and games elsewhere do not appear. Draws are\ncounted from the player's own result string (`draw`, `agreed`,\n`repetition`, `insufficient`, `stalemate`, `timevsinsufficient`,\n`50move`); everything else non-`win` is a loss.",
+      "source": "# chess.com Wrapped 2025\n\nSpotify Wrapped, but for chess.com: one notebook per year that rebuilds a\nplayer's whole 2025 from the public game archives and packages it as a\nrecap payload — the same stats a \"Wrapped\" story would show:\n\n- **Totals** — games, wins/draws/losses, score %, rated games, unique\n  opponents, games as White.\n- **Rating journey** — min, max, and start→end rating across the year.\n- **Streaks** — longest consecutive win and loss runs.\n- **Opponents** — most-played opponent, nemesis (most losses), rival\n  (losing record, 5+ games), best record (10+ games), top-10 list.\n- **Openings & speeds** — favourite ECO opening and time control, plus the\n  full speed mix.\n- **Calendar** — busiest day, top weekday, top month, and a per-month\n  W/D/L timeline.\n\nSet `USER` and `YEAR` in the setup cell, then run top to bottom. Payloads\nare written to `data/` as JSON for the static site.\n\nHonest gaps: archives only contain rated and casual games played on\nchess.com — puzzles, lessons and games elsewhere do not appear. Draws are\ncounted from the player's own result string (`draw`, `agreed`,\n`repetition`, `insufficient`, `stalemate`, `timevsinsufficient`,\n`50move`); everything else non-`win` is a loss.",
       "metadata": {},
       "outputs": []
     },
@@ -24,13 +24,13 @@
       "cell_type": "code",
       "source": "import json\nfrom collections import Counter\nfrom concurrent.futures import ThreadPoolExecutor\nfrom datetime import datetime, timezone\nfrom pathlib import Path\nfrom urllib.parse import unquote\nfrom urllib.request import Request, urlopen\n\nUSER = \"RedEyesDarknessMetalDrago\"\nBASE = \"https://api.chess.com/pub\"\nYEAR = 2025\nMAX_WORKERS = 8\nDATA_DIR = Path.cwd() / \"data\"\nDATA_DIR.mkdir(exist_ok=True)\n\nSPEEDS = [\"bullet\", \"blitz\", \"rapid\", \"daily\", \"-\"]\nWEEKDAYS = [\"Monday\", \"Tuesday\", \"Wednesday\", \"Thursday\", \"Friday\", \"Saturday\", \"Sunday\"]\nDRAW_RESULTS = {\"draw\", \"agreed\", \"repetition\", \"insufficient\", \"stalemate\",\n                \"timevsinsufficient\", \"50move\"}\n",
       "metadata": {},
-      "outputs": [],
-      "execution_count": 1
+      "execution_count": 1,
+      "outputs": []
     },
     {
       "id": "cell-4",
       "cell_type": "markdown",
-      "source": "### `outcome_for` semantics\n\nChess.com stores the *method* in each side's `result` field: the winner's\nis literally `\"win\"`, the loser's names how the game ended (`\"checkmated\"`,\n`\"resigned\"`, `\"timeout\"`, `\"abandoned\"`, ...), and draws use `\"draw\"`,\n`\"agreed\"`, `\"repetition\"`, `\"insufficient\"`, `\"stalemate\"`,\n`\"timevsinsufficient\"` or `\"50move\"`. `DRAW_RESULTS` holds that draw set \u2014\neverything else that isn't `\"win\"` counts as a loss.",
+      "source": "### `outcome_for` semantics\n\nChess.com stores the *method* in each side's `result` field: the winner's\nis literally `\"win\"`, the loser's names how the game ended (`\"checkmated\"`,\n`\"resigned\"`, `\"timeout\"`, `\"abandoned\"`, ...), and draws use `\"draw\"`,\n`\"agreed\"`, `\"repetition\"`, `\"insufficient\"`, `\"stalemate\"`,\n`\"timevsinsufficient\"` or `\"50move\"`. `DRAW_RESULTS` holds that draw set —\neverything else that isn't `\"win\"` counts as a loss.",
       "metadata": {},
       "outputs": []
     },
@@ -39,13 +39,13 @@
       "cell_type": "code",
       "source": "def get_json_opt(url):\n    try:\n        req = Request(url, headers={\"User-Agent\": \"chess-wrapped-notebook/0.1\"})\n        with urlopen(req, timeout=60) as r:\n            return json.loads(r.read())\n    except Exception:\n        return None\n\ndef get_json(url):\n    data = get_json_opt(url)\n    if data is None:\n        raise RuntimeError(f\"get_json failed: {url}\")\n    return data\n\ndef fmt_date(seconds):\n    if not seconds:\n        return \"\"\n    return datetime.fromtimestamp(int(seconds), tz=timezone.utc).strftime(\"%Y-%m-%d\")\n\ndef speed_of(time_control):\n    base = (time_control or \"\").split(\"+\")[0].strip()\n    if not base or not base.isdigit():\n        return \"-\"\n    secs = int(base)\n    if secs < 180:\n        return \"bullet\"\n    if secs < 600:\n        return \"blitz\"\n    if secs < 900:\n        return \"rapid\"\n    return \"daily\"\n\ndef outcome_for(player_result):\n    \"\"\"Map a player's own chess.com result string to win/draw/loss.\n\n    The winner's result is literally \"win\"; the loser's names the method\n    (\"checkmated\", \"resigned\", \"timeout\", ...); draws use \"draw\"/\"agreed\"/\n    \"repetition\"/\"insufficient\"/\"stalemate\"/\"timevsinsufficient\"/\"50move\".\n    \"\"\"\n    if player_result == \"win\":\n        return \"win\"\n    if player_result in DRAW_RESULTS:\n        return \"draw\"\n    return \"loss\"\n\ndef opening_name(eco_url):\n    \"\"\"Decode an ECO URL slug (e.g. /opening/modern-defense-...) to a name.\"\"\"\n    if not eco_url:\n        return None\n    slug = eco_url.rstrip(\"/\").rsplit(\"/\", 1)[-1]\n    name = unquote(slug).replace(\"-\", \" \").strip()\n    return name.title() if name else None\n\ndef month_key(seconds):\n    return datetime.fromtimestamp(int(seconds), tz=timezone.utc).strftime(\"%Y-%m\")\n\ndef iso_now():\n    return datetime.now(timezone.utc).strftime(\"%Y-%m-%dT%H:%M:%S+00:00\")\n",
       "metadata": {},
-      "outputs": [],
-      "execution_count": 2
+      "execution_count": 2,
+      "outputs": []
     },
     {
       "id": "cell-6",
       "cell_type": "markdown",
-      "source": "## Fetch the profile and the year's archives\n\n`GET /player/{user}` resolves the canonical username; `GET\n/player/{user}/games/archives` lists monthly archive URLs. Only archives\nwhose URL contains `/2025/` are kept \u2014 one notebook per year.",
+      "source": "## Fetch the profile and the year's archives\n\n`GET /player/{user}` resolves the canonical username; `GET\n/player/{user}/games/archives` lists monthly archive URLs. Only archives\nwhose URL contains `/2025/` are kept — one notebook per year.",
       "metadata": {},
       "outputs": []
     },
@@ -54,8 +54,13 @@
       "cell_type": "code",
       "source": "profile = get_json(f\"{BASE}/player/{USER}\")\ncanonical = profile.get(\"username\") or USER\nprint(f\"Player: {canonical} ({profile.get('name', '')})\")\n\narch_resp = get_json(f\"{BASE}/player/{canonical}/games/archives\")\nall_archives = sorted(arch_resp.get(\"archives\") or [])\narchives = [u for u in all_archives if f\"/{YEAR}/\" in u]\nprint(f\"Archives in {YEAR}: {len(archives)} of {len(all_archives)}\")\n",
       "metadata": {},
-      "outputs": [],
-      "execution_count": 3
+      "execution_count": 3,
+      "outputs": [
+        {
+          "type": "text",
+          "text": "Player: redeyesdarknessmetaldrago (Hieu Doan)\nArchives in 2025: 11 of 55\n"
+        }
+      ]
     },
     {
       "id": "cell-8",
@@ -69,13 +74,13 @@
       "cell_type": "code",
       "source": "def scan_archive(url, user_lower):\n    \"\"\"Flatten one monthly archive into wrapped records for the user.\"\"\"\n    data = get_json_opt(url)\n    if data is None:\n        print(f\"  archive failed {url}\")\n        return []\n    found = []\n    for g in data.get(\"games\") or []:\n        white = g.get(\"white\") or {}\n        black = g.get(\"black\") or {}\n        wuser = (white.get(\"username\") or \"\").lower() == user_lower\n        buser = (black.get(\"username\") or \"\").lower() == user_lower\n        if not (wuser or buser):\n            continue\n        me = white if wuser else black\n        opp = black if wuser else white\n        found.append({\n            \"ts\": g.get(\"end_time\") or 0,\n            \"rated\": True if g.get(\"rated\") is None else bool(g.get(\"rated\")),\n            \"speed\": speed_of(g.get(\"time_control\") or \"\"),\n            \"outcome\": outcome_for(me.get(\"result\") or \"\"),\n            \"opponent\": opp.get(\"username\") or \"?\",\n            \"opponent_title\": opp.get(\"title\") or \"\",\n            \"my_rating\": me.get(\"rating\"),\n            \"opp_rating\": opp.get(\"rating\"),\n            \"color\": \"white\" if wuser else \"black\",\n            \"opening\": opening_name(g.get(\"eco\") or \"\"),\n        })\n    return found\n",
       "metadata": {},
-      "outputs": [],
-      "execution_count": 4
+      "execution_count": 4,
+      "outputs": []
     },
     {
       "id": "cell-10",
       "cell_type": "markdown",
-      "source": "## Keep only this year's games\n\nMonthly archives line up with calendar months, but `end_time` can spill a\nfew hours across a boundary, so plays are filtered again on the UTC year\nof `ts` and sorted chronologically \u2014 streaks and rating deltas depend on\norder.",
+      "source": "## Keep only this year's games\n\nMonthly archives line up with calendar months, but `end_time` can spill a\nfew hours across a boundary, so plays are filtered again on the UTC year\nof `ts` and sorted chronologically — streaks and rating deltas depend on\norder.",
       "metadata": {},
       "outputs": []
     },
@@ -84,13 +89,18 @@
       "cell_type": "code",
       "source": "user_lower = canonical.lower()\nplays = []\nwith ThreadPoolExecutor(max_workers=MAX_WORKERS) as ex:\n    for chunk in ex.map(lambda u: scan_archive(u, user_lower), archives):\n        plays.extend(chunk)\n\n# Archives are monthly, but guard the year boundary anyway.\nplays = [p for p in plays\n         if datetime.fromtimestamp(p[\"ts\"], tz=timezone.utc).year == YEAR]\nplays.sort(key=lambda p: p[\"ts\"])\nprint(f\"Games in {YEAR}: {len(plays):,}\")\n",
       "metadata": {},
-      "outputs": [],
-      "execution_count": 5
+      "execution_count": 5,
+      "outputs": [
+        {
+          "type": "text",
+          "text": "Games in 2025: 7,680\n"
+        }
+      ]
     },
     {
       "id": "cell-12",
       "cell_type": "markdown",
-      "source": "## Headline totals and rating journey\n\n`wdl` counts wins/draws/losses and the score (`(W + \u00bdD) / N`). `totals`\nadds rated-game count, unique opponents, White-game count, and the first/\nlast game dates. `rating` tracks min/max plus the start\u2192end delta \u2014 the\nplayer's rating *after* each of their games, in chronological order.",
+      "source": "## Headline totals and rating journey\n\n`wdl` counts wins/draws/losses and the score (`(W + ½D) / N`). `totals`\nadds rated-game count, unique opponents, White-game count, and the first/\nlast game dates. `rating` tracks min/max plus the start→end delta — the\nplayer's rating *after* each of their games, in chronological order.",
       "metadata": {},
       "outputs": []
     },
@@ -99,13 +109,18 @@
       "cell_type": "code",
       "source": "def wdl(rows):\n    w = sum(g[\"outcome\"] == \"win\" for g in rows)\n    d = sum(g[\"outcome\"] == \"draw\" for g in rows)\n    l = sum(g[\"outcome\"] == \"loss\" for g in rows)\n    n = len(rows)\n    return {\n        \"games\": n, \"wins\": w, \"draws\": d, \"losses\": l,\n        \"score\": round((w + 0.5 * d) / n, 4) if n else 0.0,\n    }\n\ntotals = wdl(plays)\ntotals[\"rated_games\"] = sum(1 for p in plays if p[\"rated\"])\ntotals[\"unique_opponents\"] = len({p[\"opponent\"] for p in plays})\ntotals[\"white_games\"] = sum(1 for p in plays if p[\"color\"] == \"white\")\ntotals[\"first_game\"] = fmt_date(plays[0][\"ts\"]) if plays else None\ntotals[\"last_game\"] = fmt_date(plays[-1][\"ts\"]) if plays else None\n\nratings = [p[\"my_rating\"] for p in plays if p.get(\"my_rating\")]\nrating = {\n    \"min\": min(ratings) if ratings else None,\n    \"max\": max(ratings) if ratings else None,\n    \"start\": ratings[0] if ratings else None,\n    \"end\": ratings[-1] if ratings else None,\n}\nprint(json.dumps({\"totals\": totals, \"rating\": rating}, indent=2))\n",
       "metadata": {},
-      "outputs": [],
-      "execution_count": 6
+      "execution_count": 6,
+      "outputs": [
+        {
+          "type": "text",
+          "text": "{\n  \"totals\": {\n    \"games\": 7680,\n    \"wins\": 3601,\n    \"draws\": 732,\n    \"losses\": 3347,\n    \"score\": 0.5165,\n    \"rated_games\": 7678,\n    \"unique_opponents\": 6118,\n    \"white_games\": 3837,\n    \"first_game\": \"2025-02-06\",\n    \"last_game\": \"2025-12-31\"\n  },\n  \"rating\": {\n    \"min\": 1559,\n    \"max\": 2201,\n    \"start\": 1975,\n    \"end\": 2160\n  }\n}\n"
+        }
+      ]
     },
     {
       "id": "cell-14",
       "cell_type": "markdown",
-      "source": "## Longest streaks\n\nOne pass over the sorted plays builds consecutive win/loss runs; draws\nbreak both. `streaks` keeps the two maxima \u2014 the Wrapped \"hot streak\" and\n\"cold streak\" numbers.",
+      "source": "## Longest streaks\n\nOne pass over the sorted plays builds consecutive win/loss runs; draws\nbreak both. `streaks` keeps the two maxima — the Wrapped \"hot streak\" and\n\"cold streak\" numbers.",
       "metadata": {},
       "outputs": []
     },
@@ -114,13 +129,18 @@
       "cell_type": "code",
       "source": "# Consecutive-game win/loss runs across the whole year.\nlongest_win = cur_win = longest_loss = cur_loss = 0\nfor p in plays:\n    if p[\"outcome\"] == \"win\":\n        cur_win += 1\n        cur_loss = 0\n    elif p[\"outcome\"] == \"loss\":\n        cur_loss += 1\n        cur_win = 0\n    else:\n        cur_win = cur_loss = 0\n    longest_win = max(longest_win, cur_win)\n    longest_loss = max(longest_loss, cur_loss)\n\nstreaks = {\"longest_win\": longest_win, \"longest_loss\": longest_loss}\nprint(streaks)\n",
       "metadata": {},
-      "outputs": [],
-      "execution_count": 7
+      "execution_count": 7,
+      "outputs": [
+        {
+          "type": "text",
+          "text": "{'longest_win': 10, 'longest_loss': 15}\n"
+        }
+      ]
     },
     {
       "id": "cell-16",
       "cell_type": "markdown",
-      "source": "## Opponent cards\n\n`opp_agg` aggregates a W/D/L record per opponent. Four headline cards are\nderived:\n\n- **top_opponent** \u2014 most games played against.\n- **nemesis** \u2014 opponent with the most wins *against* you.\n- **rival** \u2014 losing record (score < 50%) over 5+ games.\n- **best_opponent** \u2014 highest score over 10+ games.\n\n`top_opponents` ships the ten most-played opponents for tables/charts.",
+      "source": "## Opponent cards\n\n`opp_agg` aggregates a W/D/L record per opponent. Four headline cards are\nderived:\n\n- **top_opponent** — most games played against.\n- **nemesis** — opponent with the most wins *against* you.\n- **rival** — losing record (score < 50%) over 5+ games.\n- **best_opponent** — highest score over 10+ games.\n\n`top_opponents` ships the ten most-played opponents for tables/charts.",
       "metadata": {},
       "outputs": []
     },
@@ -129,8 +149,13 @@
       "cell_type": "code",
       "source": "# Head-to-head records against every opponent.\nopp_agg = {}\nfor p in plays:\n    e = opp_agg.setdefault(p[\"opponent\"], {\n        \"username\": p[\"opponent\"], \"games\": 0, \"wins\": 0,\n        \"draws\": 0, \"losses\": 0, \"opponent_title\": p[\"opponent_title\"],\n    })\n    e[\"games\"] += 1\n    e[{\"win\": \"wins\", \"draw\": \"draws\", \"loss\": \"losses\"}[p[\"outcome\"]]] += 1\n\nfor e in opp_agg.values():\n    e[\"score\"] = round((e[\"wins\"] + 0.5 * e[\"draws\"]) / e[\"games\"], 4)\n    if not e[\"opponent_title\"]:\n        del e[\"opponent_title\"]\n\nby_games = sorted(opp_agg.values(), key=lambda e: (-e[\"games\"], e[\"username\"]))\n\ndef card(e):\n    if not e:\n        return None\n    return {\n        \"username\": e[\"username\"], \"games\": e[\"games\"], \"wins\": e[\"wins\"],\n        \"draws\": e[\"draws\"], \"losses\": e[\"losses\"], \"score\": e[\"score\"],\n    }\n\ntop_opponent = card(by_games[0] if by_games else None)\nnemesis = card(max(opp_agg.values(),\n                   key=lambda e: (e[\"losses\"], e[\"games\"]), default=None))\nrival = card(max((e for e in opp_agg.values()\n                  if e[\"games\"] >= 5 and e[\"score\"] < 0.5),\n                 key=lambda e: e[\"losses\"], default=None))\nregulars = [e for e in by_games if e[\"games\"] >= 10]\nbest_opponent = card(max(regulars, key=lambda e: e[\"score\"], default=None))\n\nopponents = {\n    \"top_opponent\": top_opponent,\n    \"nemesis\": nemesis,\n    \"rival\": rival,\n    \"best_opponent\": best_opponent,\n    \"top_opponents\": by_games[:10],\n}\nprint(json.dumps(opponents[\"top_opponent\"], indent=2))\n",
       "metadata": {},
-      "outputs": [],
-      "execution_count": 8
+      "execution_count": 8,
+      "outputs": [
+        {
+          "type": "text",
+          "text": "{\n  \"username\": \"stpetjjiiji\",\n  \"games\": 13,\n  \"wins\": 10,\n  \"draws\": 1,\n  \"losses\": 2,\n  \"score\": 0.8077\n}\n"
+        }
+      ]
     },
     {
       "id": "cell-18",
@@ -144,13 +169,18 @@
       "cell_type": "code",
       "source": "# Openings, time controls and the calendar.\nopening_agg = Counter(p[\"opening\"] for p in plays if p[\"opening\"])\nspeed_agg = Counter(p[\"speed\"] for p in plays)\nday_agg = Counter(p[\"ts\"] // 86400 for p in plays)\nweekday_agg = Counter(\n    datetime.fromtimestamp(p[\"ts\"], tz=timezone.utc).weekday() for p in plays)\nmonth_agg = Counter(month_key(p[\"ts\"]) for p in plays)\n\nopenings = {\n    \"favorite\": {\"name\": opening_agg.most_common(1)[0][0],\n                 \"games\": opening_agg.most_common(1)[0][1]}\n                if opening_agg else None,\n    \"top\": [{\"name\": k, \"games\": v} for k, v in opening_agg.most_common(5)],\n}\nspeeds = {\n    \"favorite\": {\"name\": speed_agg.most_common(1)[0][0],\n                 \"games\": speed_agg.most_common(1)[0][1]}\n              if speed_agg else None,\n    \"mix\": {k: speed_agg.get(k, 0) for k in SPEEDS},\n}\nbusiest_day, busiest_n = day_agg.most_common(1)[0] if day_agg else (0, 0)\ncalendar = {\n    \"busiest_day\": datetime.fromtimestamp(\n        busiest_day * 86400, tz=timezone.utc).strftime(\"%Y-%m-%d\")\n        if busiest_day else None,\n    \"busiest_day_games\": busiest_n,\n    \"top_weekday\": WEEKDAYS[weekday_agg.most_common(1)[0][0]]\n        if weekday_agg else None,\n    \"top_month\": month_agg.most_common(1)[0][0] if month_agg else None,\n}\nmonths = [{\"month\": m,\n           **wdl([p for p in plays if month_key(p[\"ts\"]) == m])}\n          for m in sorted(month_agg)]\nprint(json.dumps({\"openings\": openings, \"speeds\": speeds,\n                  \"calendar\": calendar}, indent=2)[:1200])\n",
       "metadata": {},
-      "outputs": [],
-      "execution_count": 9
+      "execution_count": 9,
+      "outputs": [
+        {
+          "type": "text",
+          "text": "{\n  \"openings\": {\n    \"favorite\": {\n      \"name\": \"Modern Defense With 1 E4 2.D4 Bg7 3.Nf3\",\n      \"games\": 523\n    },\n    \"top\": [\n      {\n        \"name\": \"Modern Defense With 1 E4 2.D4 Bg7 3.Nf3\",\n        \"games\": 523\n      },\n      {\n        \"name\": \"Nimzowitsch Larsen Attack Modern Variation 2.Bb2 Nc6\",\n        \"games\": 432\n      },\n      {\n        \"name\": \"Modern Defense Standard Line\",\n        \"games\": 345\n      },\n      {\n        \"name\": \"Nimzowitsch Larsen Attack Classical Variation 2.Bb2 C5\",\n        \"games\": 305\n      },\n      {\n        \"name\": \"Modern Defense With 1 D4 2.C4 Bg7 3.Nc3\",\n        \"games\": 283\n      }\n    ]\n  },\n  \"speeds\": {\n    \"favorite\": {\n      \"name\": \"bullet\",\n      \"games\": 4501\n    },\n    \"mix\": {\n      \"bullet\": 4501,\n      \"blitz\": 3125,\n      \"rapid\": 54,\n      \"daily\": 0,\n      \"-\": 0\n    }\n  },\n  \"calendar\": {\n    \"busiest_day\": \"2025-09-02\",\n    \"busiest_day_games\": 218,\n    \"top_weekday\": \"Friday\",\n    \"top_month\": \"2025-09\"\n  }\n}\n"
+        }
+      ]
     },
     {
       "id": "cell-20",
       "cell_type": "markdown",
-      "source": "## Write the payloads\n\nTwo JSON files under `data/`:\n\n- `{user}_wrapped_{year}.json` \u2014 the full recap (totals, rating, streaks,\n  opponent cards + top-10, openings, speeds, calendar, monthly timeline).\n- `{user}_wrapped_{year}_summary.json` \u2014 the compact card stats the static\n  site embeds.",
+      "source": "## Write the payloads\n\nTwo JSON files under `data/`:\n\n- `{user}_wrapped_{year}.json` — the full recap (totals, rating, streaks,\n  opponent cards + top-10, openings, speeds, calendar, monthly timeline).\n- `{user}_wrapped_{year}_summary.json` — the compact card stats the static\n  site embeds.",
       "metadata": {},
       "outputs": []
     },
@@ -159,13 +189,18 @@
       "cell_type": "code",
       "source": "slug = \"\".join(c for c in canonical.lower() if c.isalnum())\n\nplayer_json = {\n    \"format_version\": 1,\n    \"player\": canonical,\n    \"user\": USER,\n    \"year\": YEAR,\n    \"generated_at\": iso_now(),\n    \"totals\": totals,\n    \"rating\": rating,\n    \"streaks\": streaks,\n    \"opponents\": opponents,\n    \"openings\": openings,\n    \"speeds\": speeds,\n    \"calendar\": calendar,\n    \"months\": months,\n}\n(DATA_DIR / f\"{slug}_wrapped_{YEAR}.json\").write_text(\n    json.dumps(player_json, indent=2) + \"\\n\")\n\nsummary_json = {\n    \"format_version\": 1,\n    \"player\": canonical,\n    \"year\": YEAR,\n    \"generated_at\": iso_now(),\n    \"totals\": totals,\n    \"rating\": rating,\n    \"streaks\": streaks,\n    \"favorite_opening\": openings[\"favorite\"],\n    \"favorite_speed\": speeds[\"favorite\"],\n    \"top_opponent\": opponents[\"top_opponent\"],\n    \"nemesis\": opponents[\"nemesis\"],\n    \"best_opponent\": opponents[\"best_opponent\"],\n    \"calendar\": calendar,\n}\n(DATA_DIR / f\"{slug}_wrapped_{YEAR}_summary.json\").write_text(\n    json.dumps(summary_json, indent=2) + \"\\n\")\nprint(f\"Wrote {slug}_wrapped_{YEAR}.json and \"\n      f\"{slug}_wrapped_{YEAR}_summary.json\")\n",
       "metadata": {},
-      "outputs": [],
-      "execution_count": 10
+      "execution_count": 10,
+      "outputs": [
+        {
+          "type": "text",
+          "text": "Wrote redeyesdarknessmetaldrago_wrapped_2025.json and redeyesdarknessmetaldrago_wrapped_2025_summary.json\n"
+        }
+      ]
     },
     {
       "id": "cell-22",
       "cell_type": "markdown",
-      "source": "## Results summary\n\nA compact text recap \u2014 games, score, rating delta, streaks, favourite\nopening/speed, busiest day \u2014 printed at the end of the run.",
+      "source": "## Results summary\n\nA compact text recap — games, score, rating delta, streaks, favourite\nopening/speed, busiest day — printed at the end of the run.",
       "metadata": {},
       "outputs": []
     },
@@ -174,13 +209,18 @@
       "cell_type": "code",
       "source": "score_pct = totals[\"score\"] * 100\nfav_opening = openings[\"favorite\"][\"name\"] if openings[\"favorite\"] else \"-\"\nfav_speed = speeds[\"favorite\"][\"name\"] if speeds[\"favorite\"] else \"-\"\nprint(f\"\"\"\n================ chess.com Wrapped {YEAR} ================\n{canonical} played {totals['games']:,} games\n  {totals['wins']:,} wins / {totals['draws']:,} draws / {totals['losses']:,} losses\n  score {score_pct:.1f}%  |  rating {rating['start']} -> {rating['end']}\n  longest win streak {streaks['longest_win']}, longest loss streak {streaks['longest_loss']}\n  favorite opening: {fav_opening}\n  favorite speed:   {fav_speed}\n  busiest day:      {calendar['busiest_day']} ({calendar['busiest_day_games']} games)\n============================================================\"\"\")\n",
       "metadata": {},
-      "outputs": [],
-      "execution_count": 11
+      "execution_count": 11,
+      "outputs": [
+        {
+          "type": "text",
+          "text": "\n================ chess.com Wrapped 2025 ================\nredeyesdarknessmetaldrago played 7,680 games\n  3,601 wins / 732 draws / 3,347 losses\n  score 51.6%  |  rating 1975 -> 2160\n  longest win streak 10, longest loss streak 15\n  favorite opening: Modern Defense With 1 E4 2.D4 Bg7 3.Nf3\n  favorite speed:   bullet\n  busiest day:      2025-09-02 (218 games)\n============================================================\n"
+        }
+      ]
     },
     {
       "id": "cell-24",
       "cell_type": "markdown",
-      "source": "## How it works\n\n- `GET /player/{user}/games/archives` lists monthly archives; only\n  `/2025/` URLs are fetched.\n- Each archive JSON contains full game objects; the user's side is found\n  by username match and the opponent's side supplies rating/title.\n- Outcome comes from the user's own `result` string \u2014 see the\n  `outcome_for` cell for the exact draw set.\n- Payload filenames embed the canonical username and year, so running the\n  notebook for a different `USER`/`YEAR` never clobbers another recap.\n- Rust version: `mars/posts/rust/wrapped-2025.mars` \u2014 identical stats,\n  `ureq` + `serde_json`, no external crates beyond those two.",
+      "source": "## How it works\n\n- `GET /player/{user}/games/archives` lists monthly archives; only\n  `/2025/` URLs are fetched.\n- Each archive JSON contains full game objects; the user's side is found\n  by username match and the opponent's side supplies rating/title.\n- Outcome comes from the user's own `result` string — see the\n  `outcome_for` cell for the exact draw set.\n- Payload filenames embed the canonical username and year, so running the\n  notebook for a different `USER`/`YEAR` never clobbers another recap.\n- Rust version: `mars/posts/rust/wrapped-2025.mars` — identical stats,\n  `ureq` + `serde_json`, no external crates beyond those two.",
       "metadata": {},
       "outputs": []
     }
