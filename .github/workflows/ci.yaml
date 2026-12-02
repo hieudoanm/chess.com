@@ -57,6 +57,52 @@ jobs:
         with:
           path: packages/landing/out
 
+  extension-quality:
+    name: Extension - Quality
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
+
+      - name: Set up pnpm
+        uses: pnpm/action-setup@v6.1.1
+        with:
+          version: 12.23.0
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7.1.0
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+          cache-dependency-path: pnpm-lock.yaml
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Typecheck extension
+        working-directory: packages/extensions/browser
+        run: pnpm run typecheck
+
+      - name: Lint extension
+        working-directory: packages/extensions/browser
+        run: pnpm run lint:check
+
+      - name: Format check extension
+        working-directory: packages/extensions/browser
+        run: pnpm run format:check
+
+      - name: Test extension (coverage)
+        working-directory: packages/extensions/browser
+        run: pnpm run test:coverage
+
+      - name: Build extension (MV2 + MV3)
+        working-directory: packages/extensions/browser
+        run: make build
+
+      - name: Lint extension manifests (MV2)
+        working-directory: packages/extensions/browser
+        run: pnpm exec web-ext lint --source-dir dist/v2
+
   landing-deploy:
     name: Landing - Deploy
     needs: landing-build
