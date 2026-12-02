@@ -120,3 +120,19 @@ export const getArticle = (slug: string): Article | undefined => {
   if (!/^[a-z0-9-]+$/.test(slug)) return undefined;
   return getArticles().find((article) => article.slug === slug);
 };
+
+// Series key: posts are written per language (python-*, rust-*) and wrapped
+// posts carry a year suffix — both collapse to the shared topic name.
+export const seriesKey = (article: Article): string =>
+  article.name.replace(/-\d{4}$/, '');
+
+export const articleLang = (article: Article): 'python' | 'rust' | null => {
+  if (article.slug.startsWith('python-')) return 'python';
+  if (article.slug.startsWith('rust-')) return 'rust';
+  return null;
+};
+
+// Strip the "(Python Version)" / "(Rust Version)" suffix — redundant inside
+// a series where the language is shown as a badge.
+export const seriesTitle = (article: Article): string =>
+  article.title.replace(/ \((Python|Rust) Version\)$/, '');

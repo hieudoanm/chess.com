@@ -98,7 +98,9 @@ const RootLayout: FC<RootLayoutProps> = ({ children }) => (
     data-theme="chesscom"
     suppressHydrationWarning
     className={`scroll-smooth antialiased motion-reduce:scroll-auto ${inter.className}`}>
-    <body className="bg-base-100 text-base-content m-0 leading-relaxed">
+    <body
+      suppressHydrationWarning
+      className="bg-base-100 text-base-content m-0 leading-relaxed">
       <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
       <script
         type="application/ld+json"
