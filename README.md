@@ -61,7 +61,7 @@ curl -fsSL https://raw.githubusercontent.com/hieudoanm/chess.com/master/scripts/
 Or build and load it unpacked:
 
 ```bash
-cd packages/extensions/browser
+cd packages/extensions/browsers
 pnpm install
 make build        # produces dist/v2 (Firefox/legacy) and dist/v3 (MV3)
 make package      # zip + xpi + crx → download/
@@ -115,14 +115,14 @@ engine analysis on `lichess.org/analysis` is the supported alternative.
 ```text
 packages/
   landing/              # Next.js static site → GitHub Pages at /chess.com
-  extensions/browser/   # Chess Unlocked (Vite + TypeScript, MV2 + MV3)
+  extensions/browsers/   # Chess Unlocked (Vite + TypeScript, MV2 + MV3)
 ```
 
 - `packages/landing` — marketing page, downloads page, and Markdown articles
   (`md/posts/`) plus executable `.mars` notebooks (`mars/posts/`). Static
   export only; `basePath`/`assetPrefix` are `/chess.com` in production.
-- `packages/extensions/browser` — the extension itself (see its
-  [`README.md`](packages/extensions/browser/README.md) and `AGENTS.md`).
+- `packages/extensions/browsers` — the extension itself (see its
+  [`README.md`](packages/extensions/browsers/README.md) and `AGENTS.md`).
 
 ## Development
 
@@ -138,7 +138,7 @@ pnpm typecheck && pnpm lint && pnpm test
 Extension:
 
 ```bash
-cd packages/extensions/browser
+cd packages/extensions/browsers
 pnpm install
 pnpm run typecheck   # tsc --noEmit (strict, no any)
 pnpm run test        # vitest, 80% coverage thresholds

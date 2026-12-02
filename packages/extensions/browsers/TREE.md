@@ -1,10 +1,10 @@
-# TREE — packages/extensions/browser
+# TREE — packages/extensions/browsers
 
 Chess Unlocked — MV2/MV3 WebExtension replacing Chess.com premium features with
 Lichess.org equivalents. Built with Vite + TypeScript.
 
 ```
-packages/extensions/browser/
+packages/extensions/browsers/
 ├── AGENTS.md                  # spec
 ├── README.md
 ├── Makefile                   # build/package/lint/test/typecheck/clean

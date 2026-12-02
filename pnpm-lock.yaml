@@ -207,7 +207,7 @@ importers:
         specifier: 2.11.13
         version: 2.11.13
 
-  packages/extensions/browser:
+  packages/extensions/browsers:
     devDependencies:
       '@eslint/js':
         specifier: 10.0.1

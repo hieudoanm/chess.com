@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 
 const REPO = 'https://github.com/hieudoanm/chess.com';
 const RELEASES = `${REPO}/releases/latest/download`;
-const EXTENSION = `${REPO}/tree/master/packages/extensions/browser`;
+const EXTENSION = `${REPO}/tree/master/packages/extensions/browsers`;
 
 interface Asset {
   label: string;

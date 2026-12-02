@@ -4,7 +4,7 @@
 
 ```bash
 pnpm install && pnpm typecheck && pnpm lint && pnpm test && pnpm build
-cd packages/extensions/browser && make build && make package
+cd packages/extensions/browsers && make build && make package
 ```
 
 ## Releases
@@ -24,6 +24,7 @@ cd packages/extensions/browser && make build && make package
 ## Selector maintenance
 
 Chess.com changes its DOM regularly. When a feature disappears:
+
 1. Reproduce on chess.com, inspect the premium entry point.
 2. Update the feature's selector/regex map.
 3. Keep the fallback chain — never rely on a single selector.

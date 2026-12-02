@@ -80,40 +80,40 @@ jobs:
         run: pnpm install --frozen-lockfile
 
       - name: Typecheck extension
-        working-directory: packages/extensions/browser
+        working-directory: packages/extensions/browsers
         run: pnpm run typecheck
 
       - name: Lint extension
-        working-directory: packages/extensions/browser
+        working-directory: packages/extensions/browsers
         run: pnpm run lint:check
 
       - name: Format check extension
-        working-directory: packages/extensions/browser
+        working-directory: packages/extensions/browsers
         run: pnpm run format:check
 
       - name: Test extension (coverage)
-        working-directory: packages/extensions/browser
+        working-directory: packages/extensions/browsers
         run: pnpm run test:coverage
 
       - name: Build extension (MV2 + MV3)
-        working-directory: packages/extensions/browser
+        working-directory: packages/extensions/browsers
         run: make build
 
       - name: Lint extension manifests (MV2)
-        working-directory: packages/extensions/browser
+        working-directory: packages/extensions/browsers
         run: pnpm exec web-ext lint --source-dir dist/v2
 
       # dist/v2 + dist/v3 are already built — package them as
       # download/chess-unlocked-v{2,3}.{zip,xpi,crx}.
       - name: Package extension artifacts
-        working-directory: packages/extensions/browser
+        working-directory: packages/extensions/browsers
         run: make zip xpi crx
 
       - name: Upload extension artifacts
         uses: actions/upload-artifact@v7.0.2
         with:
           name: browser-extension
-          path: packages/extensions/browser/download
+          path: packages/extensions/browsers/download
           if-no-files-found: error
           retention-days: 7
 

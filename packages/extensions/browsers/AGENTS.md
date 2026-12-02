@@ -1,4 +1,4 @@
-# AGENTS.md — packages/extensions/browser
+# AGENTS.md — packages/extensions/browsers
 
 **Chess Unlocked** — open-source browser extension (Vite + TypeScript, MV2 +
 MV3) that replaces Chess.com premium features with free Lichess.org

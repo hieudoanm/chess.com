@@ -1,5 +1,5 @@
 {
-  "name": "@chess.com/browser-extension",
+  "name": "@chess.com/browser",
   "version": "0.0.1",
   "private": true,
   "description": "Chess Unlocked - replace Chess.com premium features with free Lichess.org alternatives",

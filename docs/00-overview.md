@@ -9,7 +9,7 @@ Product vision and scope for `chess.com`.
 - **Why it exists:** Chess.com gates analysis/training features behind
   paid tiers; Lichess offers them free — the extension bridges the two
   without modifying either service.
-- **Surfaces:** `packages/extensions/browser` (Vite + TypeScript →
+- **Surfaces:** `packages/extensions/browsers` (Vite + TypeScript →
   `dist/v2` MV2 + `dist/v3` MV3), `packages/landing` (Next.js static
   export → GitHub Pages at `/chess.com`).
 - **Scope boundary:** the extension enhances chess.com pages only; it does

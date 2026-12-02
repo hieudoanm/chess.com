@@ -2,7 +2,7 @@
 
 See [`architecture.md`](architecture.md) for detailed notes.
 
-- **`packages/extensions/browser`** — Vite + TypeScript extension. Feature
+- **`packages/extensions/browsers`** — Vite + TypeScript extension. Feature
   modules detect premium DOM entry points, extract FEN/PGN, and inject
   Lichess actions; `MutationObserver` keeps it alive across SPA navigations.
   Builds emit `dist/v2` (MV2/Firefox) and `dist/v3` (MV3/Chromium).

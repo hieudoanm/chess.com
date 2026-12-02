@@ -2,10 +2,10 @@
 
 ## Packages
 
-| Package                     | Role                                              |
-| --------------------------- | ------------------------------------------------- |
-| `packages/extensions/browser` | Chess Unlocked extension (Vite + TS → dist/v2 MV2, dist/v3 MV3) |
-| `packages/landing`          | Next.js 16 static site (App Router, `output: export`) |
+| Package                        | Role                                                            |
+| ------------------------------ | --------------------------------------------------------------- |
+| `packages/extensions/browsers` | Chess Unlocked extension (Vite + TS → dist/v2 MV2, dist/v3 MV3) |
+| `packages/landing`             | Next.js 16 static site (App Router, `output: export`)           |
 
 ## Extension pipeline
 
@@ -34,7 +34,7 @@ user settings ← chrome.storage.sync (per-feature toggles)
 ## Landing architecture
 
 - Static export only (`output: "export"`, `basePath/assetPrefix:
-  /chess.com`).
+/chess.com`).
 - Content as data: Markdown → `lib/articles.ts`; mini-app payloads are
   committed JSON under `src/components/apps/`; `.mars` notebooks generate
   data consumed at build time.

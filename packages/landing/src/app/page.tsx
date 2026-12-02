@@ -262,7 +262,7 @@ const HomePage: NextPage = () => (
             free Lichess.org alternatives.
           </p>
           <a
-            href={`${GITHUB}/tree/master/packages/extensions/browser`}
+            href={`${GITHUB}/tree/master/packages/extensions/browsers`}
             target="_blank"
             rel="noreferrer"
             className="btn btn-outline btn-sm">

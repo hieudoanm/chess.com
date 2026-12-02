@@ -19,7 +19,7 @@ chess.com/
 │   │   ├── md/posts/             # Markdown articles (frontmatter → lib/articles.ts)
 │   │   ├── mars/posts/           # executable .mars notebooks (Python, stdlib only)
 │   │   └── public/               # favicon, logo, og.png, robots/humans/llms.txt
-│   └── extensions/browser/       # Chess Unlocked (Vite + TypeScript, MV2 + MV3)
+│   └── extensions/browsers/       # Chess Unlocked (Vite + TypeScript, MV2 + MV3)
 └── scripts/                      # install.sh / install-local.sh for the extension
 ```
 
@@ -37,7 +37,7 @@ pnpm test           # vitest per package
 pnpm format         # prettier --write
 ```
 
-Extension specifics (`packages/extensions/browser`):
+Extension specifics (`packages/extensions/browsers`):
 
 ```bash
 make build          # vite builds + assembles dist/v2 (Firefox MV2) and dist/v3 (Chromium MV3)

@@ -12,7 +12,7 @@
 set -euo pipefail
 
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-BROWSER_DIR="$REPO_ROOT/packages/extensions/browser"
+BROWSER_DIR="$REPO_ROOT/packages/extensions/browsers"
 
 ts() { date '+%Y-%m-%dT%H:%M:%S%z'; }
 
