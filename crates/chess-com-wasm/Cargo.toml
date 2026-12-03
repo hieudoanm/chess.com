@@ -1,0 +1,17 @@
+[package]
+name = "chess-com-wasm"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+description = "wasm-bindgen wrapper around chess-com-core for in-browser analysis"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+chess-com-core = { path = "../chess-com-core" }
+serde.workspace = true
+serde_json.workspace = true
+wasm-bindgen.workspace = true

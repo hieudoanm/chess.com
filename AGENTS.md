@@ -20,6 +20,10 @@ chess.com/
 │   │   ├── mars/posts/           # executable .mars notebooks (Python, stdlib only)
 │   │   └── public/               # favicon, logo, og.png, robots/humans/llms.txt
 │   └── extensions/browsers/       # Chess Unlocked (Vite + TypeScript, MV2 + MV3)
+├── crates/                        # Rust workspace — chess.com Wrapped analysis
+│   ├── chess-com-core/            # I/O-free lib: archive JSON → WrappedReport
+│   ├── chess-com-cli/             # `chess-com` binary (analyze/json/report/export/doctor)
+│   └── chess-com-wasm/            # wasm-bindgen wrapper for in-browser analysis
 └── scripts/                      # install.sh / install-local.sh for the extension
 ```
 
@@ -50,6 +54,17 @@ Install the extension:
 ```bash
 ./scripts/install.sh [--chrome|--firefox] [DEST]        # prebuilt release artifacts
 ./scripts/install-local.sh [--chrome|--firefox] [DEST]  # builds from this checkout
+```
+
+Rust crates (from the repo root):
+
+```bash
+cargo build --workspace
+cargo test --workspace
+cargo clippy --workspace --all-targets -- -D warnings
+cargo fmt --all -- --check
+cargo run -p chess-com-cli -- analyze USER --year 2025
+make -C crates/chess-com-wasm build-wasm   # → crates/chess-com-wasm/pkg/
 ```
 
 ## Conventions

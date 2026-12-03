@@ -1,0 +1,12 @@
+[package]
+name = "chess-com-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+description = "chess.com public-API game parsing and Wrapped-style analysis (wasm-portable)"
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true

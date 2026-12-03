@@ -1,0 +1,22 @@
+[package]
+name = "chess-com-cli"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+description = "chess-com command-line interface"
+
+[[bin]]
+name = "chess-com"
+path = "src/main.rs"
+
+[dependencies]
+anyhow.workspace = true
+chess-com-core = { path = "../chess-com-core" }
+clap.workspace = true
+serde_json.workspace = true
+ureq.workspace = true
+
+[dev-dependencies]
+serde_json.workspace = true
