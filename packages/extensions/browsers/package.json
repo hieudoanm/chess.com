@@ -13,7 +13,8 @@
     "lint:check": "eslint .",
     "format": "prettier --cache --write .",
     "format:check": "prettier --cache --check .",
-    "package": "make package"
+    "package": "make package",
+    "safari": "make safari"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",
