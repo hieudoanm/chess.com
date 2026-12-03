@@ -255,17 +255,17 @@ print(json.dumps(sections_table, indent=2))
     "variant": "Chess",
     "variant_slug": "chess",
     "speed": "bullet",
-    "last_rating": 2061,
-    "rd": 16,
-    "last_played": "2026-11-30",
+    "last_rating": 2126,
+    "rd": 17,
+    "last_played": "2026-12-02",
     "best_rating": 2336,
     "best_date": "2026-10-03",
-    "wins": 16255,
-    "draws": 2363,
-    "losses": 14756,
-    "games": 33374,
-    "score_pct": 52.2,
-    "peak_delta": 275,
+    "wins": 16284,
+    "draws": 2366,
+    "losses": 14774,
+    "games": 33424,
+    "score_pct": 52.3,
+    "peak_delta": 210,
     "time_per_move": 0,
     "timeout_percent": 0
   },
@@ -386,15 +386,15 @@ print(json.dumps(by_variant_json, indent=2))
 {
   "Chess": {
     "slug": "chess",
-    "games": 40841,
-    "wins": 19876,
-    "draws": 3127,
-    "losses": 17838,
+    "games": 40891,
+    "wins": 19905,
+    "draws": 3130,
+    "losses": 17856,
     "score_pct": 52.5,
     "best_rating": 2336,
-    "last_played": "2026-11-30",
+    "last_played": "2026-12-02",
     "speeds": {
-      "bullet": 2061,
+      "bullet": 2126,
       "blitz": 2046,
       "rapid": 2006,
       "daily": 1273
@@ -517,7 +517,7 @@ print(json.dumps(summary, indent=2))
   "variants": 2,
   "sections": 5,
   "chess": {
-    "bullet": 2061,
+    "bullet": 2126,
     "blitz": 2046,
     "rapid": 2006,
     "daily": 1273
@@ -529,7 +529,7 @@ print(json.dumps(summary, indent=2))
     "tactics",
     "puzzle_rush"
   ],
-  "generated": "2026-12-01T11:19:14+00:00"
+  "generated": "2026-12-03T01:07:45+00:00"
 }
 ```
 
@@ -573,15 +573,15 @@ print(out2)
 ```
 
 ```text
-/Users/hieudoan/git/github.com/hieudoanm/chess.com/packages/landing/mars/posts/python/data/redeyesdarknessmetaldrago_variants.json
-/Users/hieudoan/git/github.com/hieudoanm/chess.com/packages/landing/mars/posts/python/data/redeyesdarknessmetaldrago_variants_summary.json
+/Users/hieudoan/git/github.com/hieudoanm/chess.com/packages/landing/mars/posts/data/redeyesdarknessmetaldrago_variants.json
+/Users/hieudoan/git/github.com/hieudoanm/chess.com/packages/landing/mars/posts/data/redeyesdarknessmetaldrago_variants_summary.json
 ```
 
 ## Results summary
 
-A compact text recap — variants covered, standard-chess ratings per speed, and
-trainer highlights — for scanning notebook output without opening the JSON
-payloads.
+The final cell prints a compact recap — headline metrics plus the key breakdown
+tables — as GitHub-flavoured markdown tables (via `pandas` `to_markdown`, which
+needs `tabulate`), so the exported post shows the numbers as real tables.
 
 ```python
 print(f"{canonical}: {len(by_variant)} variants, {len(chess_sections)} sections")
@@ -589,16 +589,87 @@ for sp in ["bullet", "blitz", "rapid", "daily"]:
     print(f"  chess {sp}: {chess_last(sp)}")
 for k, sec in trainer_sections:
     print(f"  trainer {k}: {json.dumps(sec)}")
+
+
+# --- Markdown recap (rendered as tables in the exported post) ---
+import pandas as pd
+
+def _pct(x):
+    return f"{x * 100:.1f}%" if x is not None else "-"
+
+print(f"\n### {canonical} — Variants\n")
+sp = ["bullet", "blitz", "rapid", "daily"]
+chess = pd.DataFrame({"Speed": sp, "Last rating": [chess_last(s) for s in sp]})
+print(chess.to_markdown(index=False))
+
+if sections_table:
+    st = pd.DataFrame([
+        {"Variant": s["variant"], "Speed": s["speed"],
+         "Last": s["last_rating"], "Best": s["best_rating"],
+         "W": s["wins"], "D": s["draws"], "L": s["losses"],
+         "Score %": s["score_pct"], "Peak Δ": s["peak_delta"],
+         "Last played": s["last_played"]}
+        for s in sections_table])
+    print("\n### Sections\n")
+    print(st.to_markdown(index=False))
+
+if by_variant_json:
+    bv = pd.DataFrame([
+        {"Variant": k, "Games": v["games"], "W": v["wins"],
+         "D": v["draws"], "L": v["losses"], "Score %": v["score_pct"],
+         "Best": v["best_rating"], "Last played": v["last_played"]}
+        for k, v in by_variant_json.items()])
+    print("\n### By variant\n")
+    print(bv.to_markdown(index=False))
+
+if trainers_json:
+    tr = pd.DataFrame([{"Trainer": k, "Data": json.dumps(v)}
+                       for k, v in trainers_json.items()])
+    print("\n### Trainers\n")
+    print(tr.to_markdown(index=False))
 ```
 
 ```text
 redeyesdarknessmetaldrago: 2 variants, 5 sections
-  chess bullet: 2061
+  chess bullet: 2126
   chess blitz: 2046
   chess rapid: 2006
   chess daily: 1273
   trainer tactics: {"highest": {"rating": 2165, "date": 1795818026}, "lowest": {"rating": 1910, "date": 1779678452}}
   trainer puzzle_rush: {"best": {"total_attempts": 50, "score": 47}}
+
+### redeyesdarknessmetaldrago — Variants
+
+| Speed   |   Last rating |
+|:--------|--------------:|
+| bullet  |          2126 |
+| blitz   |          2046 |
+| rapid   |          2006 |
+| daily   |          1273 |
+
+### Sections
+
+| Variant   | Speed   |   Last |   Best |     W |    D |     L |   Score % |   Peak Δ | Last played   |
+|:----------|:--------|-------:|-------:|------:|-----:|------:|----------:|---------:|:--------------|
+| Chess     | blitz   |   2046 |   2201 |  3161 |  661 |  2759 |      53.1 |      155 | 2026-10-12    |
+| Chess     | bullet  |   2126 |   2336 | 16284 | 2366 | 14774 |      52.3 |      210 | 2026-12-02    |
+| Chess     | daily   |   1273 |   1309 |    37 |    7 |    18 |      65.3 |       36 | 2024-07-31    |
+| Chess     | rapid   |   2006 |   2071 |   423 |   96 |   305 |      57.2 |       65 | 2026-11-01    |
+| Chess960  | daily   |    747 |    747 |     4 |    1 |     0 |      90   |        0 | 2023-05-11    |
+
+### By variant
+
+| Variant   |   Games |     W |    D |     L |   Score % |   Best | Last played   |
+|:----------|--------:|------:|-----:|------:|----------:|-------:|:--------------|
+| Chess     |   40891 | 19905 | 3130 | 17856 |      52.5 |   2336 | 2026-12-02    |
+| Chess960  |       5 |     4 |    1 |     0 |      90   |    747 | 2023-05-11    |
+
+### Trainers
+
+| Trainer     | Data                                                                                                  |
+|:------------|:------------------------------------------------------------------------------------------------------|
+| tactics     | {"highest": {"rating": 2165, "date": "2026-11-27"}, "lowest": {"rating": 1910, "date": "2026-05-25"}} |
+| puzzle_rush | {"best": {"score": 47, "total_attempts": 50}}                                                         |
 ```
 
 ## How it works

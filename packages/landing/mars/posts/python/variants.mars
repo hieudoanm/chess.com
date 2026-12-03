@@ -2,7 +2,15 @@
   "format_version": 2,
   "metadata": {
     "title": "chess.com - Variants",
-    "language": "python"
+    "language": "python",
+    "frontmatter": {
+      "author": "hieudoan",
+      "date": "2026-12-01",
+      "description": "Performance across Chess.com variants — standard, Chess960, and whatever else the stats endpoint reports — plus tactics and Puzzle Rush, from the public API.",
+      "order": "7",
+      "tags": "['chess', 'mini-apps', 'mars', 'python', 'chess.com', 'variants']",
+      "title": "chess.com Variants (Python Version)"
+    }
   },
   "cells": [
     {
@@ -113,7 +121,7 @@
       "outputs": [
         {
           "type": "text",
-          "text": "[\n  {\n    \"key\": \"chess_blitz\",\n    \"variant\": \"Chess\",\n    \"variant_slug\": \"chess\",\n    \"speed\": \"blitz\",\n    \"last_rating\": 2046,\n    \"rd\": 69,\n    \"last_played\": \"2026-10-12\",\n    \"best_rating\": 2201,\n    \"best_date\": \"2025-12-31\",\n    \"wins\": 3161,\n    \"draws\": 661,\n    \"losses\": 2759,\n    \"games\": 6581,\n    \"score_pct\": 53.1,\n    \"peak_delta\": 155,\n    \"time_per_move\": 0,\n    \"timeout_percent\": 0\n  },\n  {\n    \"key\": \"chess_bullet\",\n    \"variant\": \"Chess\",\n    \"variant_slug\": \"chess\",\n    \"speed\": \"bullet\",\n    \"last_rating\": 2061,\n    \"rd\": 16,\n    \"last_played\": \"2026-11-30\",\n    \"best_rating\": 2336,\n    \"best_date\": \"2026-10-03\",\n    \"wins\": 16255,\n    \"draws\": 2363,\n    \"losses\": 14756,\n    \"games\": 33374,\n    \"score_pct\": 52.2,\n    \"peak_delta\": 275,\n    \"time_per_move\": 0,\n    \"timeout_percent\": 0\n  },\n  {\n    \"key\": \"chess_daily\",\n    \"variant\": \"Chess\",\n    \"variant_slug\": \"chess\",\n    \"speed\": \"daily\",\n    \"last_rating\": 1273,\n    \"rd\": 61,\n    \"last_played\": \"2024-07-31\",\n    \"best_rating\": 1309,\n    \"best_date\": \"2023-03-10\",\n    \"wins\": 37,\n    \"draws\": 7,\n    \"losses\": 18,\n    \"games\": 62,\n    \"score_pct\": 65.3,\n    \"peak_delta\": 36,\n    \"time_per_move\": 13341,\n    \"timeout_percent\": 0\n  },\n  {\n    \"key\": \"chess_rapid\",\n    \"variant\": \"Chess\",\n    \"variant_slug\": \"chess\",\n    \"speed\": \"rapid\",\n    \"last_rating\": 2006,\n    \"rd\": 41,\n    \"last_played\": \"2026-11-01\",\n    \"best_rating\": 2071,\n    \"best_date\": \"2025-05-19\",\n    \"wins\": 423,\n    \"draws\": 96,\n    \"losses\": 305,\n    \"games\": 824,\n    \"score_pct\": 57.2,\n    \"peak_delta\": 65,\n    \"time_per_move\": 0,\n    \"timeout_percent\": 0\n  },\n  {\n    \"key\": \"chess960_daily\",\n    \"variant\": \"Chess960\",\n    \"variant_slug\": \"chess960\",\n    \"speed\": \"daily\",\n    \"last_rating\": 747,\n    \"rd\": 199,\n    \"last_played\": \"2023-05-11\",\n    \"best_rating\": 747,\n    \"best_date\": \"2023-05-11\",\n    \"wins\": 4,\n    \"draws\": 1,\n    \"losses\": 0,\n    \"games\": 5,\n    \"score_pct\": 90.0,\n    \"peak_delta\": 0,\n    \"time_per_move\": 13341,\n    \"timeout_percent\": 0\n  }\n]\n"
+          "text": "[\n  {\n    \"key\": \"chess_blitz\",\n    \"variant\": \"Chess\",\n    \"variant_slug\": \"chess\",\n    \"speed\": \"blitz\",\n    \"last_rating\": 2046,\n    \"rd\": 69,\n    \"last_played\": \"2026-10-12\",\n    \"best_rating\": 2201,\n    \"best_date\": \"2025-12-31\",\n    \"wins\": 3161,\n    \"draws\": 661,\n    \"losses\": 2759,\n    \"games\": 6581,\n    \"score_pct\": 53.1,\n    \"peak_delta\": 155,\n    \"time_per_move\": 0,\n    \"timeout_percent\": 0\n  },\n  {\n    \"key\": \"chess_bullet\",\n    \"variant\": \"Chess\",\n    \"variant_slug\": \"chess\",\n    \"speed\": \"bullet\",\n    \"last_rating\": 2126,\n    \"rd\": 17,\n    \"last_played\": \"2026-12-02\",\n    \"best_rating\": 2336,\n    \"best_date\": \"2026-10-03\",\n    \"wins\": 16284,\n    \"draws\": 2366,\n    \"losses\": 14774,\n    \"games\": 33424,\n    \"score_pct\": 52.3,\n    \"peak_delta\": 210,\n    \"time_per_move\": 0,\n    \"timeout_percent\": 0\n  },\n  {\n    \"key\": \"chess_daily\",\n    \"variant\": \"Chess\",\n    \"variant_slug\": \"chess\",\n    \"speed\": \"daily\",\n    \"last_rating\": 1273,\n    \"rd\": 61,\n    \"last_played\": \"2024-07-31\",\n    \"best_rating\": 1309,\n    \"best_date\": \"2023-03-10\",\n    \"wins\": 37,\n    \"draws\": 7,\n    \"losses\": 18,\n    \"games\": 62,\n    \"score_pct\": 65.3,\n    \"peak_delta\": 36,\n    \"time_per_move\": 13341,\n    \"timeout_percent\": 0\n  },\n  {\n    \"key\": \"chess_rapid\",\n    \"variant\": \"Chess\",\n    \"variant_slug\": \"chess\",\n    \"speed\": \"rapid\",\n    \"last_rating\": 2006,\n    \"rd\": 41,\n    \"last_played\": \"2026-11-01\",\n    \"best_rating\": 2071,\n    \"best_date\": \"2025-05-19\",\n    \"wins\": 423,\n    \"draws\": 96,\n    \"losses\": 305,\n    \"games\": 824,\n    \"score_pct\": 57.2,\n    \"peak_delta\": 65,\n    \"time_per_move\": 0,\n    \"timeout_percent\": 0\n  },\n  {\n    \"key\": \"chess960_daily\",\n    \"variant\": \"Chess960\",\n    \"variant_slug\": \"chess960\",\n    \"speed\": \"daily\",\n    \"last_rating\": 747,\n    \"rd\": 199,\n    \"last_played\": \"2023-05-11\",\n    \"best_rating\": 747,\n    \"best_date\": \"2023-05-11\",\n    \"wins\": 4,\n    \"draws\": 1,\n    \"losses\": 0,\n    \"games\": 5,\n    \"score_pct\": 90.0,\n    \"peak_delta\": 0,\n    \"time_per_move\": 13341,\n    \"timeout_percent\": 0\n  }\n]\n"
         }
       ]
     },
@@ -133,7 +141,7 @@
       "outputs": [
         {
           "type": "text",
-          "text": "{\n  \"Chess\": {\n    \"slug\": \"chess\",\n    \"games\": 40841,\n    \"wins\": 19876,\n    \"draws\": 3127,\n    \"losses\": 17838,\n    \"score_pct\": 52.5,\n    \"best_rating\": 2336,\n    \"last_played\": \"2026-11-30\",\n    \"speeds\": {\n      \"bullet\": 2061,\n      \"blitz\": 2046,\n      \"rapid\": 2006,\n      \"daily\": 1273\n    },\n    \"sections\": [\n      \"chess_blitz\",\n      \"chess_bullet\",\n      \"chess_daily\",\n      \"chess_rapid\"\n    ]\n  },\n  \"Chess960\": {\n    \"slug\": \"chess960\",\n    \"games\": 5,\n    \"wins\": 4,\n    \"draws\": 1,\n    \"losses\": 0,\n    \"score_pct\": 90.0,\n    \"best_rating\": 747,\n    \"last_played\": \"2023-05-11\",\n    \"speeds\": {\n      \"daily\": 747\n    },\n    \"sections\": [\n      \"chess960_daily\"\n    ]\n  }\n}\n"
+          "text": "{\n  \"Chess\": {\n    \"slug\": \"chess\",\n    \"games\": 40891,\n    \"wins\": 19905,\n    \"draws\": 3130,\n    \"losses\": 17856,\n    \"score_pct\": 52.5,\n    \"best_rating\": 2336,\n    \"last_played\": \"2026-12-02\",\n    \"speeds\": {\n      \"bullet\": 2126,\n      \"blitz\": 2046,\n      \"rapid\": 2006,\n      \"daily\": 1273\n    },\n    \"sections\": [\n      \"chess_blitz\",\n      \"chess_bullet\",\n      \"chess_daily\",\n      \"chess_rapid\"\n    ]\n  },\n  \"Chess960\": {\n    \"slug\": \"chess960\",\n    \"games\": 5,\n    \"wins\": 4,\n    \"draws\": 1,\n    \"losses\": 0,\n    \"score_pct\": 90.0,\n    \"best_rating\": 747,\n    \"last_played\": \"2023-05-11\",\n    \"speeds\": {\n      \"daily\": 747\n    },\n    \"sections\": [\n      \"chess960_daily\"\n    ]\n  }\n}\n"
         }
       ]
     },
@@ -173,7 +181,7 @@
       "outputs": [
         {
           "type": "text",
-          "text": "{\n  \"player\": \"redeyesdarknessmetaldrago\",\n  \"variants\": 2,\n  \"sections\": 5,\n  \"chess\": {\n    \"bullet\": 2061,\n    \"blitz\": 2046,\n    \"rapid\": 2006,\n    \"daily\": 1273\n  },\n  \"nonstandard_variants\": [\n    \"Chess960\"\n  ],\n  \"trainers\": [\n    \"tactics\",\n    \"puzzle_rush\"\n  ],\n  \"generated\": \"2026-12-01T11:19:14+00:00\"\n}\n"
+          "text": "{\n  \"player\": \"redeyesdarknessmetaldrago\",\n  \"variants\": 2,\n  \"sections\": 5,\n  \"chess\": {\n    \"bullet\": 2126,\n    \"blitz\": 2046,\n    \"rapid\": 2006,\n    \"daily\": 1273\n  },\n  \"nonstandard_variants\": [\n    \"Chess960\"\n  ],\n  \"trainers\": [\n    \"tactics\",\n    \"puzzle_rush\"\n  ],\n  \"generated\": \"2026-12-03T01:07:45+00:00\"\n}\n"
         }
       ]
     },
@@ -193,27 +201,27 @@
       "outputs": [
         {
           "type": "text",
-          "text": "/Users/hieudoan/git/github.com/hieudoanm/chess.com/packages/landing/mars/posts/python/data/redeyesdarknessmetaldrago_variants.json\n/Users/hieudoan/git/github.com/hieudoanm/chess.com/packages/landing/mars/posts/python/data/redeyesdarknessmetaldrago_variants_summary.json\n"
+          "text": "/Users/hieudoan/git/github.com/hieudoanm/chess.com/packages/landing/mars/posts/data/redeyesdarknessmetaldrago_variants.json\n/Users/hieudoan/git/github.com/hieudoanm/chess.com/packages/landing/mars/posts/data/redeyesdarknessmetaldrago_variants_summary.json\n"
         }
       ]
     },
     {
       "id": "cell-22",
       "cell_type": "markdown",
-      "source": "## Results summary\n\nA compact text recap — variants covered, standard-chess ratings per\nspeed, and trainer highlights — for scanning notebook output without\nopening the JSON payloads.\n",
+      "source": "## Results summary\n\nThe final cell prints a compact recap — headline metrics plus the key\nbreakdown tables — as GitHub-flavoured markdown tables (via `pandas`\n`to_markdown`, which needs `tabulate`), so the exported post shows the\nnumbers as real tables.",
       "metadata": {},
       "outputs": []
     },
     {
       "id": "cell-23",
       "cell_type": "code",
-      "source": "print(f\"{canonical}: {len(by_variant)} variants, {len(chess_sections)} sections\")\nfor sp in [\"bullet\", \"blitz\", \"rapid\", \"daily\"]:\n    print(f\"  chess {sp}: {chess_last(sp)}\")\nfor k, sec in trainer_sections:\n    print(f\"  trainer {k}: {json.dumps(sec)}\")\n",
+      "source": "print(f\"{canonical}: {len(by_variant)} variants, {len(chess_sections)} sections\")\nfor sp in [\"bullet\", \"blitz\", \"rapid\", \"daily\"]:\n    print(f\"  chess {sp}: {chess_last(sp)}\")\nfor k, sec in trainer_sections:\n    print(f\"  trainer {k}: {json.dumps(sec)}\")\n\n\n# --- Markdown recap (rendered as tables in the exported post) ---\nimport pandas as pd\n\ndef _pct(x):\n    return f\"{x * 100:.1f}%\" if x is not None else \"-\"\n\nprint(f\"\\n### {canonical} — Variants\\n\")\nsp = [\"bullet\", \"blitz\", \"rapid\", \"daily\"]\nchess = pd.DataFrame({\"Speed\": sp, \"Last rating\": [chess_last(s) for s in sp]})\nprint(chess.to_markdown(index=False))\n\nif sections_table:\n    st = pd.DataFrame([\n        {\"Variant\": s[\"variant\"], \"Speed\": s[\"speed\"],\n         \"Last\": s[\"last_rating\"], \"Best\": s[\"best_rating\"],\n         \"W\": s[\"wins\"], \"D\": s[\"draws\"], \"L\": s[\"losses\"],\n         \"Score %\": s[\"score_pct\"], \"Peak Δ\": s[\"peak_delta\"],\n         \"Last played\": s[\"last_played\"]}\n        for s in sections_table])\n    print(\"\\n### Sections\\n\")\n    print(st.to_markdown(index=False))\n\nif by_variant_json:\n    bv = pd.DataFrame([\n        {\"Variant\": k, \"Games\": v[\"games\"], \"W\": v[\"wins\"],\n         \"D\": v[\"draws\"], \"L\": v[\"losses\"], \"Score %\": v[\"score_pct\"],\n         \"Best\": v[\"best_rating\"], \"Last played\": v[\"last_played\"]}\n        for k, v in by_variant_json.items()])\n    print(\"\\n### By variant\\n\")\n    print(bv.to_markdown(index=False))\n\nif trainers_json:\n    tr = pd.DataFrame([{\"Trainer\": k, \"Data\": json.dumps(v)}\n                       for k, v in trainers_json.items()])\n    print(\"\\n### Trainers\\n\")\n    print(tr.to_markdown(index=False))\n",
       "metadata": {},
       "execution_count": 11,
       "outputs": [
         {
           "type": "text",
-          "text": "redeyesdarknessmetaldrago: 2 variants, 5 sections\n  chess bullet: 2061\n  chess blitz: 2046\n  chess rapid: 2006\n  chess daily: 1273\n  trainer tactics: {\"highest\": {\"rating\": 2165, \"date\": 1795818026}, \"lowest\": {\"rating\": 1910, \"date\": 1779678452}}\n  trainer puzzle_rush: {\"best\": {\"total_attempts\": 50, \"score\": 47}}\n"
+          "text": "redeyesdarknessmetaldrago: 2 variants, 5 sections\n  chess bullet: 2126\n  chess blitz: 2046\n  chess rapid: 2006\n  chess daily: 1273\n  trainer tactics: {\"highest\": {\"rating\": 2165, \"date\": 1795818026}, \"lowest\": {\"rating\": 1910, \"date\": 1779678452}}\n  trainer puzzle_rush: {\"best\": {\"total_attempts\": 50, \"score\": 47}}\n\n### redeyesdarknessmetaldrago — Variants\n\n| Speed   |   Last rating |\n|:--------|--------------:|\n| bullet  |          2126 |\n| blitz   |          2046 |\n| rapid   |          2006 |\n| daily   |          1273 |\n\n### Sections\n\n| Variant   | Speed   |   Last |   Best |     W |    D |     L |   Score % |   Peak Δ | Last played   |\n|:----------|:--------|-------:|-------:|------:|-----:|------:|----------:|---------:|:--------------|\n| Chess     | blitz   |   2046 |   2201 |  3161 |  661 |  2759 |      53.1 |      155 | 2026-10-12    |\n| Chess     | bullet  |   2126 |   2336 | 16284 | 2366 | 14774 |      52.3 |      210 | 2026-12-02    |\n| Chess     | daily   |   1273 |   1309 |    37 |    7 |    18 |      65.3 |       36 | 2024-07-31    |\n| Chess     | rapid   |   2006 |   2071 |   423 |   96 |   305 |      57.2 |       65 | 2026-11-01    |\n| Chess960  | daily   |    747 |    747 |     4 |    1 |     0 |      90   |        0 | 2023-05-11    |\n\n### By variant\n\n| Variant   |   Games |     W |    D |     L |   Score % |   Best | Last played   |\n|:----------|--------:|------:|-----:|------:|----------:|-------:|:--------------|\n| Chess     |   40891 | 19905 | 3130 | 17856 |      52.5 |   2336 | 2026-12-02    |\n| Chess960  |       5 |     4 |    1 |     0 |      90   |    747 | 2023-05-11    |\n\n### Trainers\n\n| Trainer     | Data                                                                                                  |\n|:------------|:------------------------------------------------------------------------------------------------------|\n| tactics     | {\"highest\": {\"rating\": 2165, \"date\": \"2026-11-27\"}, \"lowest\": {\"rating\": 1910, \"date\": \"2026-05-25\"}} |\n| puzzle_rush | {\"best\": {\"score\": 47, \"total_attempts\": 50}}                                                         |\n"
         }
       ]
     },

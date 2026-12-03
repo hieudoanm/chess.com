@@ -352,8 +352,8 @@ println!("Archives to scan: {}", archives.len());
 
 ```text
 Player: redeyesdarknessmetaldrago (Hieu Doan)
-Ratings: {'daily': 1273, 'rapid': 2006, 'bullet': 2081, 'blitz': 2046}
-Archives to scan: 54
+Ratings: {'daily': 1273, 'rapid': 2006, 'bullet': 2126, 'blitz': 2046}
+Archives to scan: 55
 ```
 
 ## Normalise each game
@@ -370,8 +370,8 @@ let user_lower = canonical.to_lowercase();
 
 ```text
 Player: redeyesdarknessmetaldrago (Hieu Doan)
-Ratings: {'daily': 1273, 'rapid': 2006, 'bullet': 2081, 'blitz': 2046}
-Archives to scan: 54
+Ratings: {'daily': 1273, 'rapid': 2006, 'bullet': 2126, 'blitz': 2046}
+Archives to scan: 55
 ```
 
 ### `fetch_archive`
@@ -396,8 +396,8 @@ fn fetch_archive(url: &str) -> Vec<serde_json::Value> {
 
 ```text
 Player: redeyesdarknessmetaldrago (Hieu Doan)
-Ratings: {'daily': 1273, 'rapid': 2006, 'bullet': 2081, 'blitz': 2046}
-Archives to scan: 54
+Ratings: {'daily': 1273, 'rapid': 2006, 'bullet': 2126, 'blitz': 2046}
+Archives to scan: 55
 ```
 
 ### `normalize`
@@ -447,8 +447,8 @@ fn normalize(g: &serde_json::Value, user_lower: &str) -> Option<serde_json::Valu
 
 ```text
 Player: redeyesdarknessmetaldrago (Hieu Doan)
-Ratings: {'daily': 1273, 'rapid': 2006, 'bullet': 2081, 'blitz': 2046}
-Archives to scan: 54
+Ratings: {'daily': 1273, 'rapid': 2006, 'bullet': 2126, 'blitz': 2046}
+Archives to scan: 55
 ```
 
 ## Scan all archives
@@ -508,9 +508,9 @@ println!("Games analysed: {}", games.len());
 
 ```text
 Player: redeyesdarknessmetaldrago (Hieu Doan)
-Ratings: {'daily': 1273, 'rapid': 2006, 'bullet': 2081, 'blitz': 2046}
-Archives to scan: 54
-Games analysed: 40893
+Ratings: {'daily': 1273, 'rapid': 2006, 'bullet': 2126, 'blitz': 2046}
+Archives to scan: 55
+Games analysed: 40974
 ```
 
 ## Core W/D/L splits
@@ -541,9 +541,9 @@ fn wdl(rows: &[&serde_json::Value]) -> serde_json::Value {
 
 ```text
 Player: redeyesdarknessmetaldrago (Hieu Doan)
-Ratings: {'daily': 1273, 'rapid': 2006, 'bullet': 2081, 'blitz': 2046}
-Archives to scan: 54
-Games analysed: 40893
+Ratings: {'daily': 1273, 'rapid': 2006, 'bullet': 2126, 'blitz': 2046}
+Archives to scan: 55
+Games analysed: 40974
 ```
 
 ### `mean`
@@ -563,9 +563,9 @@ fn mean(vals: Vec<f64>) -> serde_json::Value {
 
 ```text
 Player: redeyesdarknessmetaldrago (Hieu Doan)
-Ratings: {'daily': 1273, 'rapid': 2006, 'bullet': 2081, 'blitz': 2046}
-Archives to scan: 54
-Games analysed: 40893
+Ratings: {'daily': 1273, 'rapid': 2006, 'bullet': 2126, 'blitz': 2046}
+Archives to scan: 55
+Games analysed: 40974
 ```
 
 ## Apply the core splits
@@ -596,9 +596,9 @@ for c in ["white", "black"] {
 
 ```text
 Player: redeyesdarknessmetaldrago (Hieu Doan)
-Ratings: {'daily': 1273, 'rapid': 2006, 'bullet': 2081, 'blitz': 2046}
-Archives to scan: 54
-Games analysed: 40893
+Ratings: {'daily': 1273, 'rapid': 2006, 'bullet': 2126, 'blitz': 2046}
+Archives to scan: 55
+Games analysed: 40974
 ```
 
 ## Opening performance
@@ -651,9 +651,9 @@ by_opening.sort_by(|a, b| {
 
 ```text
 Player: redeyesdarknessmetaldrago (Hieu Doan)
-Ratings: {'daily': 1273, 'rapid': 2006, 'bullet': 2081, 'blitz': 2046}
-Archives to scan: 54
-Games analysed: 40893
+Ratings: {'daily': 1273, 'rapid': 2006, 'bullet': 2126, 'blitz': 2046}
+Archives to scan: 55
+Games analysed: 40974
 ```
 
 ## Accuracy profile
@@ -700,9 +700,9 @@ let accuracy = json!({
 
 ```text
 Player: redeyesdarknessmetaldrago (Hieu Doan)
-Ratings: {'daily': 1273, 'rapid': 2006, 'bullet': 2081, 'blitz': 2046}
-Archives to scan: 54
-Games analysed: 40893
+Ratings: {'daily': 1273, 'rapid': 2006, 'bullet': 2126, 'blitz': 2046}
+Archives to scan: 55
+Games analysed: 40974
 ```
 
 ## Rating history
@@ -741,9 +741,9 @@ for cls in &rating_class_order {
 
 ```text
 Player: redeyesdarknessmetaldrago (Hieu Doan)
-Ratings: {'daily': 1273, 'rapid': 2006, 'bullet': 2081, 'blitz': 2046}
-Archives to scan: 54
-Games analysed: 40893
+Ratings: {'daily': 1273, 'rapid': 2006, 'bullet': 2126, 'blitz': 2046}
+Archives to scan: 55
+Games analysed: 40974
 ```
 
 ## Monthly form and streaks
@@ -819,9 +819,9 @@ let streaks = json!({
 
 ```text
 Player: redeyesdarknessmetaldrago (Hieu Doan)
-Ratings: {'daily': 1273, 'rapid': 2006, 'bullet': 2081, 'blitz': 2046}
-Archives to scan: 54
-Games analysed: 40893
+Ratings: {'daily': 1273, 'rapid': 2006, 'bullet': 2126, 'blitz': 2046}
+Archives to scan: 55
+Games analysed: 40974
 ```
 
 ## Write the payloads
@@ -901,10 +901,10 @@ println!("({}, {})", games.len(), totals);
 
 ```text
 Player: redeyesdarknessmetaldrago (Hieu Doan)
-Ratings: {'daily': 1273, 'rapid': 2006, 'bullet': 2081, 'blitz': 2046}
-Archives to scan: 54
-Games analysed: 40893
-(40893, {"games":40893,"wins":19909,"draws":3121,"losses":17863,"score":0.525})
+Ratings: {'daily': 1273, 'rapid': 2006, 'bullet': 2126, 'blitz': 2046}
+Archives to scan: 55
+Games analysed: 40974
+(40974, {"games":40974,"wins":19952,"draws":3125,"losses":17897,"score":0.5251})
 ```
 
 ## Strengths, weaknesses and whimsical stats
@@ -940,10 +940,10 @@ fn class_label(c: &str) -> &str {
 
 ```text
 Player: redeyesdarknessmetaldrago (Hieu Doan)
-Ratings: {'daily': 1273, 'rapid': 2006, 'bullet': 2081, 'blitz': 2046}
-Archives to scan: 54
-Games analysed: 40893
-(40893, {"games":40893,"wins":19909,"draws":3121,"losses":17863,"score":0.525})
+Ratings: {'daily': 1273, 'rapid': 2006, 'bullet': 2126, 'blitz': 2046}
+Archives to scan: 55
+Games analysed: 40974
+(40974, {"games":40974,"wins":19952,"draws":3125,"losses":17897,"score":0.5251})
 ```
 
 ### `wdl_named`
@@ -966,10 +966,10 @@ fn wdl_named(name: &str, s: &serde_json::Value) -> serde_json::Value {
 
 ```text
 Player: redeyesdarknessmetaldrago (Hieu Doan)
-Ratings: {'daily': 1273, 'rapid': 2006, 'bullet': 2081, 'blitz': 2046}
-Archives to scan: 54
-Games analysed: 40893
-(40893, {"games":40893,"wins":19909,"draws":3121,"losses":17863,"score":0.525})
+Ratings: {'daily': 1273, 'rapid': 2006, 'bullet': 2126, 'blitz': 2046}
+Archives to scan: 55
+Games analysed: 40974
+(40974, {"games":40974,"wins":19952,"draws":3125,"losses":17897,"score":0.5251})
 ```
 
 ### `best_row`
@@ -1002,10 +1002,10 @@ fn best_row(rows: &[serde_json::Value], min_games: i64) -> serde_json::Value {
 
 ```text
 Player: redeyesdarknessmetaldrago (Hieu Doan)
-Ratings: {'daily': 1273, 'rapid': 2006, 'bullet': 2081, 'blitz': 2046}
-Archives to scan: 54
-Games analysed: 40893
-(40893, {"games":40893,"wins":19909,"draws":3121,"losses":17863,"score":0.525})
+Ratings: {'daily': 1273, 'rapid': 2006, 'bullet': 2126, 'blitz': 2046}
+Archives to scan: 55
+Games analysed: 40974
+(40974, {"games":40974,"wins":19952,"draws":3125,"losses":17897,"score":0.5251})
 ```
 
 ### `worst_row`
@@ -1038,10 +1038,10 @@ fn worst_row(rows: &[serde_json::Value], min_games: i64) -> serde_json::Value {
 
 ```text
 Player: redeyesdarknessmetaldrago (Hieu Doan)
-Ratings: {'daily': 1273, 'rapid': 2006, 'bullet': 2081, 'blitz': 2046}
-Archives to scan: 54
-Games analysed: 40893
-(40893, {"games":40893,"wins":19909,"draws":3121,"losses":17863,"score":0.525})
+Ratings: {'daily': 1273, 'rapid': 2006, 'bullet': 2126, 'blitz': 2046}
+Archives to scan: 55
+Games analysed: 40974
+(40974, {"games":40974,"wins":19952,"draws":3125,"losses":17897,"score":0.5251})
 ```
 
 ## Time-of-day and style splits
@@ -1088,10 +1088,10 @@ let by_style = json!({
 
 ```text
 Player: redeyesdarknessmetaldrago (Hieu Doan)
-Ratings: {'daily': 1273, 'rapid': 2006, 'bullet': 2081, 'blitz': 2046}
-Archives to scan: 54
-Games analysed: 40893
-(40893, {"games":40893,"wins":19909,"draws":3121,"losses":17863,"score":0.525})
+Ratings: {'daily': 1273, 'rapid': 2006, 'bullet': 2126, 'blitz': 2046}
+Archives to scan: 55
+Games analysed: 40974
+(40974, {"games":40974,"wins":19952,"draws":3125,"losses":17897,"score":0.5251})
 ```
 
 ## Opponent country enrichment
@@ -1121,10 +1121,10 @@ let top_opponents: Vec<String> = eligible.iter().map(|(u, _)| u.clone()).collect
 
 ```text
 Player: redeyesdarknessmetaldrago (Hieu Doan)
-Ratings: {'daily': 1273, 'rapid': 2006, 'bullet': 2081, 'blitz': 2046}
-Archives to scan: 54
-Games analysed: 40893
-(40893, {"games":40893,"wins":19909,"draws":3121,"losses":17863,"score":0.525})
+Ratings: {'daily': 1273, 'rapid': 2006, 'bullet': 2126, 'blitz': 2046}
+Archives to scan: 55
+Games analysed: 40974
+(40974, {"games":40974,"wins":19952,"draws":3125,"losses":17897,"score":0.5251})
 ```
 
 ### `fetch_country_code`
@@ -1152,10 +1152,10 @@ fn fetch_country_code(username: &str) -> (String, Option<String>) {
 
 ```text
 Player: redeyesdarknessmetaldrago (Hieu Doan)
-Ratings: {'daily': 1273, 'rapid': 2006, 'bullet': 2093, 'blitz': 2046}
-Archives to scan: 54
-Games analysed: 40893
-(40893, {"games":40893,"wins":19909,"draws":3121,"losses":17863,"score":0.525})
+Ratings: {'daily': 1273, 'rapid': 2006, 'bullet': 2126, 'blitz': 2046}
+Archives to scan: 55
+Games analysed: 40974
+(40974, {"games":40974,"wins":19952,"draws":3125,"losses":17897,"score":0.5251})
 ```
 
 ## Fetch country codes
@@ -1178,10 +1178,10 @@ codes.dedup();
 
 ```text
 Player: redeyesdarknessmetaldrago (Hieu Doan)
-Ratings: {'daily': 1273, 'rapid': 2006, 'bullet': 2093, 'blitz': 2046}
-Archives to scan: 54
-Games analysed: 40896
-(40896, {"games":40896,"wins":19911,"draws":3121,"losses":17864,"score":0.525})
+Ratings: {'daily': 1273, 'rapid': 2006, 'bullet': 2126, 'blitz': 2046}
+Archives to scan: 55
+Games analysed: 40974
+(40974, {"games":40974,"wins":19952,"draws":3125,"losses":17897,"score":0.5251})
 ```
 
 ### `fetch_country_name`
@@ -1203,10 +1203,10 @@ fn fetch_country_name(code: &str) -> (String, String) {
 
 ```text
 Player: redeyesdarknessmetaldrago (Hieu Doan)
-Ratings: {'daily': 1273, 'rapid': 2006, 'bullet': 2093, 'blitz': 2046}
-Archives to scan: 54
-Games analysed: 40896
-(40896, {"games":40896,"wins":19911,"draws":3121,"losses":17864,"score":0.525})
+Ratings: {'daily': 1273, 'rapid': 2006, 'bullet': 2126, 'blitz': 2046}
+Archives to scan: 55
+Games analysed: 40974
+(40974, {"games":40974,"wins":19952,"draws":3125,"losses":17897,"score":0.5251})
 ```
 
 ## Aggregate by opponent country
@@ -1271,10 +1271,10 @@ let country_coverage = json!({
 
 ```text
 Player: redeyesdarknessmetaldrago (Hieu Doan)
-Ratings: {'daily': 1273, 'rapid': 2006, 'bullet': 2093, 'blitz': 2046}
-Archives to scan: 54
-Games analysed: 40896
-(40896, {"games":40896,"wins":19911,"draws":3121,"losses":17864,"score":0.525})
+Ratings: {'daily': 1273, 'rapid': 2006, 'bullet': 2126, 'blitz': 2046}
+Archives to scan: 55
+Games analysed: 40974
+(40974, {"games":40974,"wins":19952,"draws":3125,"losses":17897,"score":0.5251})
 ```
 
 ## Callouts and profile
@@ -1403,14 +1403,163 @@ println!(
     serde_json::to_string_pretty(&insights["insights_profile"]["weaknesses"]).unwrap()
 );
 println!("{}", country_coverage);
+
+// --- Markdown recap (rendered as tables in the exported post) ---
+fn md_num(n: i64) -> String {
+    let s = n.to_string();
+    let mut out = String::new();
+    for (i, c) in s.chars().enumerate() {
+        if i > 0 && (s.len() - i) % 3 == 0 {
+            out.push(',');
+        }
+        out.push(c);
+    }
+    out
+}
+
+fn md_table(headers: &[&str], rows: &[Vec<String>]) -> String {
+    let mut s = String::new();
+    s.push_str("| ");
+    s.push_str(&headers.join(" | "));
+    s.push_str(" |\n|");
+    for _ in headers {
+        s.push_str(" --- |");
+    }
+    s.push('\n');
+    for r in rows {
+        s.push_str("| ");
+        s.push_str(&r.join(" | "));
+        s.push_str(" |\n");
+    }
+    s
+}
+
+fn jnum(v: &serde_json::Value, k: &str) -> String {
+    v.get(k)
+        .and_then(|x| x.as_i64())
+        .map(|n| n.to_string())
+        .unwrap_or_else(|| "-".into())
+}
+
+println!("\n### {canonical} — Insights\n");
+let t = &totals;
+let headline = md_table(
+    &["Metric", "Value"],
+    &[
+        vec!["Games".into(), md_num(jget(t, "games").as_i64().unwrap_or(0))],
+        vec!["W / D / L".into(), format!("{} / {} / {}", md_num(jget(t, "wins").as_i64().unwrap_or(0)), md_num(jget(t, "draws").as_i64().unwrap_or(0)), md_num(jget(t, "losses").as_i64().unwrap_or(0)))],
+        vec!["Score".into(), format!("{:.1}%", jget(t, "score").as_f64().unwrap_or(0.0) * 100.0)],
+        vec!["Accuracy mean".into(), jget(&accuracy, "mean").as_f64().map(|v| format!("{v:.1}")).unwrap_or_else(|| "-".into())],
+        vec!["Accuracy games".into(), md_num(jget(&accuracy, "games").as_i64().unwrap_or(0))],
+    ],
+);
+println!("{headline}");
+
+let class_label = |c: &str| -> String {
+    c.chars().next().map(|f| f.to_uppercase().collect::<String>() + &c[1..]).unwrap_or_default()
+};
+let null_v = serde_json::Value::Null;
+let mut split_rows: Vec<Vec<String>> = Vec::new();
+for c in CLASS_ORDER {
+    let s = by_class.get(c).unwrap_or(&null_v);
+    if jget(s, "games").as_i64().unwrap_or(0) > 0 {
+        split_rows.push(vec![
+            class_label(c),
+            md_num(jget(s, "games").as_i64().unwrap_or(0)),
+            md_num(jget(s, "wins").as_i64().unwrap_or(0)),
+            md_num(jget(s, "draws").as_i64().unwrap_or(0)),
+            md_num(jget(s, "losses").as_i64().unwrap_or(0)),
+            format!("{:.1}%", jget(s, "score").as_f64().unwrap_or(0.0) * 100.0),
+        ]);
+    }
+}
+for (c, label) in [("white", "White"), ("black", "Black")] {
+    let s = by_color.get(c).unwrap_or(&null_v);
+    if jget(s, "games").as_i64().unwrap_or(0) > 0 {
+        split_rows.push(vec![
+            label.to_string(),
+            md_num(jget(s, "games").as_i64().unwrap_or(0)),
+            md_num(jget(s, "wins").as_i64().unwrap_or(0)),
+            md_num(jget(s, "draws").as_i64().unwrap_or(0)),
+            md_num(jget(s, "losses").as_i64().unwrap_or(0)),
+            format!("{:.1}%", jget(s, "score").as_f64().unwrap_or(0.0) * 100.0),
+        ]);
+    }
+}
+for p in DAYPARTS {
+    let s = jget(&insights, "by_time_of_day").get(p).unwrap_or(&null_v);
+    if jget(s, "games").as_i64().unwrap_or(0) > 0 {
+        split_rows.push(vec![
+            class_label(p),
+            md_num(jget(s, "games").as_i64().unwrap_or(0)),
+            md_num(jget(s, "wins").as_i64().unwrap_or(0)),
+            md_num(jget(s, "draws").as_i64().unwrap_or(0)),
+            md_num(jget(s, "losses").as_i64().unwrap_or(0)),
+            format!("{:.1}%", jget(s, "score").as_f64().unwrap_or(0.0) * 100.0),
+        ]);
+    }
+}
+if !split_rows.is_empty() {
+    println!("\n### Record by split\n");
+    println!("{}", md_table(&["Split", "Games", "W", "D", "L", "Score"], &split_rows));
+}
+
+let prof = &summary["insights_profile"];
+let fmt_call = |r: &serde_json::Value| -> String {
+    if r.is_null() {
+        return "-".into();
+    }
+    let nm = jstr(r, "name");
+    let nm = if nm.is_empty() { jstr(r, "country") } else { nm };
+    let g = jget(r, "games").as_i64().unwrap_or(0);
+    let sc = jget(r, "score").as_f64().unwrap_or(0.0) * 100.0;
+    if nm.is_empty() {
+        "-".into()
+    } else {
+        format!("{} ({}g, {:.1}%)", nm, g, sc)
+    }
+};
+let aspects = ["time_control", "colour", "opening", "time_of_day_utc", "style", "country"];
+let asp_rows: Vec<Vec<String>> = aspects
+    .iter()
+    .map(|a| {
+        vec![
+            a.replace('_', " "),
+            fmt_call(&prof["strengths"][*a]),
+            fmt_call(&prof["weaknesses"][*a]),
+        ]
+    })
+    .collect();
+println!("\n### Strengths vs weaknesses\n");
+println!("{}", md_table(&["Aspect", "Strength", "Weakness"], &asp_rows));
+
+let cr_rows: Vec<Vec<String>> = country_rows
+    .iter()
+    .take(15)
+    .map(|r| {
+        vec![
+            jstr(r, "name").to_string(),
+            jstr(r, "code").to_string(),
+            md_num(jget(r, "games").as_i64().unwrap_or(0)),
+            md_num(jget(r, "wins").as_i64().unwrap_or(0)),
+            md_num(jget(r, "draws").as_i64().unwrap_or(0)),
+            md_num(jget(r, "losses").as_i64().unwrap_or(0)),
+            format!("{:.1}%", jget(r, "score").as_f64().unwrap_or(0.0) * 100.0),
+        ]
+    })
+    .collect();
+if !cr_rows.is_empty() {
+    println!("\n### Opponent countries\n");
+    println!("{}", md_table(&["Country", "Code", "Games", "W", "D", "L", "Score"], &cr_rows));
+}
 ```
 
 ```text
 Player: redeyesdarknessmetaldrago (Hieu Doan)
-Ratings: {'daily': 1273, 'rapid': 2006, 'bullet': 2093, 'blitz': 2046}
-Archives to scan: 54
-Games analysed: 40896
-(40896, {"games":40896,"wins":19911,"draws":3121,"losses":17864,"score":0.525})
+Ratings: {'daily': 1273, 'rapid': 2006, 'bullet': 2126, 'blitz': 2046}
+Archives to scan: 55
+Games analysed: 40974
+(40974, {"games":40974,"wins":19952,"draws":3125,"losses":17897,"score":0.5251})
 Strengths: {
   "time_control": {
     "name": "Daily",
@@ -1422,11 +1571,11 @@ Strengths: {
   },
   "colour": {
     "name": "White",
-    "games": 20446,
-    "wins": 10363,
-    "draws": 1654,
-    "losses": 8429,
-    "score": 0.5473
+    "games": 20484,
+    "wins": 10385,
+    "draws": 1656,
+    "losses": 8443,
+    "score": 0.5474
   },
   "opening": {
     "name": "Giuoco Piano Game Giuoco Pianissimo Italian Four Knights Variation 5...o O",
@@ -1446,11 +1595,11 @@ Strengths: {
   },
   "style": {
     "name": "Wild games",
-    "games": 20442,
-    "wins": 10141,
-    "draws": 1583,
-    "losses": 8718,
-    "score": 0.5348
+    "games": 20479,
+    "wins": 10163,
+    "draws": 1584,
+    "losses": 8732,
+    "score": 0.5349
   },
   "country": {
     "name": "Seychelles",
@@ -1465,18 +1614,18 @@ Strengths: {
 Weaknesses: {
   "time_control": {
     "name": "Bullet",
-    "games": 33349,
-    "wins": 16243,
-    "draws": 2358,
-    "losses": 14748,
-    "score": 0.5224
+    "games": 33427,
+    "wins": 16284,
+    "draws": 2362,
+    "losses": 14781,
+    "score": 0.5225
   },
   "colour": {
     "name": "Black",
-    "games": 20450,
-    "wins": 9548,
-    "draws": 1467,
-    "losses": 9435,
+    "games": 20490,
+    "wins": 9567,
+    "draws": 1469,
+    "losses": 9454,
     "score": 0.5028
   },
   "opening": {
@@ -1489,19 +1638,19 @@ Weaknesses: {
   },
   "time_of_day_utc": {
     "name": "Night",
-    "games": 10630,
-    "wins": 5100,
-    "draws": 784,
-    "losses": 4746,
-    "score": 0.5167
+    "games": 10664,
+    "wins": 5120,
+    "draws": 785,
+    "losses": 4759,
+    "score": 0.5169
   },
   "style": {
     "name": "Solid games",
-    "games": 20454,
-    "wins": 9770,
-    "draws": 1538,
-    "losses": 9146,
-    "score": 0.5153
+    "games": 20495,
+    "wins": 9789,
+    "draws": 1541,
+    "losses": 9165,
+    "score": 0.5152
   },
   "country": {
     "name": "Uzbekistan",
@@ -1513,7 +1662,68 @@ Weaknesses: {
     "score": 0.2
   }
 }
-{"opponents":200,"games":3008}
+{"opponents":200,"games":3009}
+
+### redeyesdarknessmetaldrago — Insights
+
+| Metric | Value |
+| --- | --- |
+| Games | 40,974 |
+| W / D / L | 19,952 / 3,125 / 17,897 |
+| Score | 52.5% |
+| Accuracy mean | 74.2 |
+| Accuracy games | 938 |
+
+
+### Record by split
+
+| Split | Games | W | D | L | Score |
+| --- | --- | --- | --- | --- | --- |
+| Bullet | 33,427 | 16,284 | 2,362 | 14,781 | 52.2% |
+| Blitz | 6,652 | 3,202 | 660 | 2,790 | 53.1% |
+| Rapid | 825 | 423 | 95 | 307 | 57.0% |
+| Daily | 70 | 43 | 8 | 19 | 67.1% |
+| White | 20,484 | 10,385 | 1,656 | 8,443 | 54.7% |
+| Black | 20,490 | 9,567 | 1,469 | 9,454 | 50.3% |
+| Night | 10,664 | 5,120 | 785 | 4,759 | 51.7% |
+| Morning | 18,327 | 9,067 | 1,355 | 7,905 | 53.2% |
+| Afternoon | 10,371 | 4,991 | 821 | 4,559 | 52.1% |
+| Evening | 1,612 | 774 | 164 | 674 | 53.1% |
+
+
+### Strengths vs weaknesses
+
+| Aspect | Strength | Weakness |
+| --- | --- | --- |
+| time control | Daily (70g, 67.1%) | Bullet (33427g, 52.2%) |
+| colour | White (20484g, 54.7%) | Black (20490g, 50.3%) |
+| opening | Giuoco Piano Game Giuoco Pianissimo Italian Four Knights Variation 5...o O (23g, 84.8%) | Modern Defense With 1 D4 2.bf4 Bg7 3.e3 (154g, 37.3%) |
+| time of day utc | Morning (18327g, 53.2%) | Night (10664g, 51.7%) |
+| style | Wild games (20479g, 53.5%) | Solid games (20495g, 51.5%) |
+| country | Seychelles (12g, 91.7%) | Uzbekistan (10g, 20.0%) |
+
+
+### Opponent countries
+
+| Country | Code | Games | W | D | L | Score |
+| --- | --- | --- | --- | --- | --- | --- |
+| United States | US | 413 | 211 | 22 | 180 | 53.8% |
+| India | IN | 201 | 94 | 16 | 91 | 50.7% |
+| Vietnam | VN | 176 | 93 | 9 | 74 | 55.4% |
+| Australia | AU | 171 | 84 | 14 | 73 | 53.2% |
+| Brazil | BR | 126 | 59 | 16 | 51 | 53.2% |
+| Greece | GR | 119 | 61 | 10 | 48 | 55.5% |
+| Italy | IT | 119 | 64 | 2 | 53 | 54.6% |
+| Philippines | PH | 118 | 62 | 8 | 48 | 55.9% |
+| Finland | FI | 82 | 55 | 15 | 12 | 76.2% |
+| Indonesia | ID | 77 | 46 | 3 | 28 | 61.7% |
+| Ukraine | UA | 77 | 41 | 2 | 34 | 54.5% |
+| Romania | RO | 74 | 31 | 6 | 37 | 46.0% |
+| France | FR | 71 | 40 | 5 | 26 | 59.9% |
+| Germany | DE | 70 | 32 | 3 | 35 | 47.9% |
+| Russia | RU | 62 | 38 | 3 | 21 | 63.7% |
+
+()
 ```
 
 ## How it works

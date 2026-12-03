@@ -299,7 +299,7 @@ print(json.dumps(summary, indent=2))
     "best_placement": 1,
     "best_name": "GI\u1ea2I GIAO L\u01afU CLUB"
   },
-  "generated": "2026-12-01T11:19:01+00:00"
+  "generated": "2026-12-03T01:03:16+00:00"
 }
 ```
 
@@ -707,14 +707,15 @@ print(out2)
 ```
 
 ```text
-/Users/hieudoan/git/github.com/hieudoanm/chess.com/packages/landing/mars/posts/python/data/redeyesdarknessmetaldrago_arenas.json
-/Users/hieudoan/git/github.com/hieudoanm/chess.com/packages/landing/mars/posts/python/data/redeyesdarknessmetaldrago_arenas_summary.json
+/Users/hieudoan/git/github.com/hieudoanm/chess.com/packages/landing/mars/posts/data/redeyesdarknessmetaldrago_arenas.json
+/Users/hieudoan/git/github.com/hieudoanm/chess.com/packages/landing/mars/posts/data/redeyesdarknessmetaldrago_arenas_summary.json
 ```
 
 ## Results summary
 
-A compact text recap of the headline numbers — useful when scanning the notebook
-output without opening the JSON payloads.
+The final cell prints a compact recap — headline metrics plus the key breakdown
+tables — as GitHub-flavoured markdown tables (via `pandas` `to_markdown`, which
+needs `tabulate`), so the exported post shows the numbers as real tables.
 
 ```python
 print(f"{canonical}: {len(finished)} finished arenas, "
@@ -722,11 +723,94 @@ print(f"{canonical}: {len(finished)} finished arenas, "
       f"{totals['wins']:,}W-{totals['draws']:,}D-{totals['losses']:,}L")
 print(f"Podium: {totals['podium']}, top-10%: {totals['top_pct']}, "
       f"median placement pct: {median_pct * 100:.1f}%")
+
+
+# --- Markdown recap (rendered as tables in the exported post) ---
+import pandas as pd
+
+def _pct(x):
+    return f"{x * 100:.1f}%" if x is not None else "-"
+
+print(f"\n### {canonical} — Arenas\n")
+headline = pd.DataFrame({
+    "Metric": ["Finished arenas", "In progress", "Registered",
+               "Points", "W / D / L", "Podium finishes",
+               "Top-10% finishes", "Median placement", "Best placement"],
+    "Value": [
+        f"{len(finished):,}",
+        f"{summary['counts']['in_progress']:,}",
+        f"{summary['counts']['registered']:,}",
+        f"{totals['points']:,}",
+        f"{totals['wins']:,} / {totals['draws']:,} / {totals['losses']:,}",
+        f"{totals['podium']:,}",
+        f"{totals['top_pct']:,} of {totals['pct_n']:,}",
+        f"{median_pct * 100:.1f}%",
+        f"{totals['best_placement']} — {totals['best_name']}"
+        if totals["best_placement"] else "-",
+    ],
+})
+print(headline.to_markdown(index=False))
+
+if breakdowns["by_time_class"]:
+    tc = pd.DataFrame([
+        {"Time class": k, "Arenas": v["arenas"], "W": v["wins"],
+         "D": v["draws"], "L": v["losses"], "Points": v["points"],
+         "Avg placement %": f"{v['avg_placement_pct'] * 100:.1f}%"}
+        for k, v in breakdowns["by_time_class"].items()])
+    print("\n### By time class\n")
+    print(tc.to_markdown(index=False))
+
+if timeline["biggest"]:
+    big = pd.DataFrame([
+        {"Arena": b["name"], "Players": b["total_players"],
+         "Placement": b["placement"] or "-",
+         "Points": b["points"], "Finished": b["finish_date"]}
+        for b in timeline["biggest"]])
+    print("\n### Biggest fields\n")
+    print(big.to_markdown(index=False))
 ```
 
 ```text
 redeyesdarknessmetaldrago: 21 finished arenas, 98 points, record 69W-9D-57L
 Podium: 4, top-10%: 7, median placement pct: 15.2%
+
+### redeyesdarknessmetaldrago — Arenas
+
+| Metric           | Value                  |
+|:-----------------|:-----------------------|
+| Finished arenas  | 21                     |
+| In progress      | 0                      |
+| Registered       | 0                      |
+| Points           | 98                     |
+| W / D / L        | 69 / 9 / 57            |
+| Podium finishes  | 4                      |
+| Top-10% finishes | 7 of 21                |
+| Median placement | 15.2%                  |
+| Best placement   | 1 — GIẢI GIAO LƯU CLUB |
+
+### By time class
+
+| Time class   |   Arenas |   W |   D |   L |   Points | Avg placement %   |
+|:-------------|---------:|----:|----:|----:|---------:|:------------------|
+| blitz        |        9 |  26 |   4 |  18 |        0 | 24.1%             |
+| bullet       |       10 |  27 |   2 |  32 |        0 | 27.1%             |
+| daily        |        1 |   1 |   0 |   3 |       19 | 4.8%              |
+| unknown      |        1 |  15 |   3 |   4 |       79 | 0.3%              |
+
+### Biggest fields
+
+| Arena                                   |   Players |   Placement |   Points | Finished   |
+|:----------------------------------------|----------:|------------:|---------:|:-----------|
+| 2022-chess-com-daily-chess-championship |     33633 |         110 |       79 |            |
+| Discord Việt Nam :)                     |       250 |          12 |       19 | 2023-08-16 |
+| 3|0 Blitz                               |       144 |           2 |        0 | 2025-10-03 |
+| 5|0 Blitz                               |        98 |          31 |        0 | 2021-12-28 |
+| 5|0 Blitz                               |        98 |          65 |        0 | 2022-01-05 |
+| 2|1 Bullet                              |        92 |          14 |        0 | 2022-01-12 |
+| 5|0 Blitz                               |        90 |          11 |        0 | 2022-01-05 |
+| 5|0 Blitz                               |        72 |           3 |        0 | 2021-12-25 |
+| 1|0 Bullet                              |        64 |          40 |        0 | 2021-12-27 |
+| 2|1 Bullet                              |        54 |          10 |        0 | 2021-12-25 |
 ```
 
 ## How it works

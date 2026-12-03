@@ -2,7 +2,15 @@
   "format_version": 2,
   "metadata": {
     "title": "chess.com - Wrapped 2026",
-    "language": "python"
+    "language": "python",
+    "frontmatter": {
+      "author": "hieudoan",
+      "date": "2026-12-02",
+      "description": "Spotify-Wrapped-style recap of 2026: 13,703 games, 51.7% score, rating 2167→2110, streaks, nemesis/rival cards and favourite openings — rebuilt from the public chess.com archives by Python Mars notebook `wrapped-2026`.",
+      "order": "17",
+      "tags": "['chess', 'mini-apps', 'mars', 'python', 'chess.com', 'wrapped']",
+      "title": "chess.com Wrapped 2026 (Python Version)"
+    }
   },
   "cells": [
     {
@@ -93,7 +101,7 @@
       "outputs": [
         {
           "type": "text",
-          "text": "Games in 2026: 13,703\n"
+          "text": "Games in 2026: 13,714\n"
         }
       ]
     },
@@ -113,7 +121,7 @@
       "outputs": [
         {
           "type": "text",
-          "text": "{\n  \"totals\": {\n    \"games\": 13703,\n    \"wins\": 6543,\n    \"draws\": 1085,\n    \"losses\": 6075,\n    \"score\": 0.5171,\n    \"rated_games\": 13701,\n    \"unique_opponents\": 8337,\n    \"white_games\": 6854,\n    \"first_game\": \"2026-01-03\",\n    \"last_game\": \"2026-12-01\"\n  },\n  \"rating\": {\n    \"min\": 1883,\n    \"max\": 2336,\n    \"start\": 2167,\n    \"end\": 2110\n  }\n}\n"
+          "text": "{\n  \"totals\": {\n    \"games\": 13714,\n    \"wins\": 6549,\n    \"draws\": 1086,\n    \"losses\": 6079,\n    \"score\": 0.5171,\n    \"rated_games\": 13712,\n    \"unique_opponents\": 8339,\n    \"white_games\": 6859,\n    \"first_game\": \"2026-01-03\",\n    \"last_game\": \"2026-12-02\"\n  },\n  \"rating\": {\n    \"min\": 1883,\n    \"max\": 2336,\n    \"start\": 2167,\n    \"end\": 2126\n  }\n}\n"
         }
       ]
     },
@@ -173,7 +181,7 @@
       "outputs": [
         {
           "type": "text",
-          "text": "{\n  \"openings\": {\n    \"favorite\": {\n      \"name\": \"Modern Defense With 1 E4 2.D4 Bg7 3.Nf3\",\n      \"games\": 826\n    },\n    \"top\": [\n      {\n        \"name\": \"Modern Defense With 1 E4 2.D4 Bg7 3.Nf3\",\n        \"games\": 826\n      },\n      {\n        \"name\": \"Nimzowitsch Larsen Attack Modern Variation 2.Bb2 Nc6\",\n        \"games\": 659\n      },\n      {\n        \"name\": \"Modern Defense Standard Line\",\n        \"games\": 618\n      },\n      {\n        \"name\": \"Nimzowitsch Larsen Attack Classical Variation 2.Bb2 C6\",\n        \"games\": 594\n      },\n      {\n        \"name\": \"Nimzowitsch Larsen Attack Classical Variation 2.Bb2 Nf6\",\n        \"games\": 484\n      }\n    ]\n  },\n  \"speeds\": {\n    \"favorite\": {\n      \"name\": \"bullet\",\n      \"games\": 13472\n    },\n    \"mix\": {\n      \"bullet\": 13472,\n      \"blitz\": 198,\n      \"rapid\": 33,\n      \"daily\": 0,\n      \"-\": 0\n    }\n  },\n  \"calendar\": {\n    \"busiest_day\": \"2026-06-11\",\n    \"busiest_day_games\": 186,\n    \"top_weekday\": \"Monday\",\n    \"top_month\": \"2026-06\"\n  }\n}\n"
+          "text": "{\n  \"openings\": {\n    \"favorite\": {\n      \"name\": \"Modern Defense With 1 E4 2.D4 Bg7 3.Nf3\",\n      \"games\": 826\n    },\n    \"top\": [\n      {\n        \"name\": \"Modern Defense With 1 E4 2.D4 Bg7 3.Nf3\",\n        \"games\": 826\n      },\n      {\n        \"name\": \"Nimzowitsch Larsen Attack Modern Variation 2.Bb2 Nc6\",\n        \"games\": 660\n      },\n      {\n        \"name\": \"Modern Defense Standard Line\",\n        \"games\": 621\n      },\n      {\n        \"name\": \"Nimzowitsch Larsen Attack Classical Variation 2.Bb2 C6\",\n        \"games\": 594\n      },\n      {\n        \"name\": \"Nimzowitsch Larsen Attack Classical Variation 2.Bb2 Nf6\",\n        \"games\": 485\n      }\n    ]\n  },\n  \"speeds\": {\n    \"favorite\": {\n      \"name\": \"bullet\",\n      \"games\": 13483\n    },\n    \"mix\": {\n      \"bullet\": 13483,\n      \"blitz\": 198,\n      \"rapid\": 33,\n      \"daily\": 0,\n      \"-\": 0\n    }\n  },\n  \"calendar\": {\n    \"busiest_day\": \"2026-06-11\",\n    \"busiest_day_games\": 186,\n    \"top_weekday\": \"Monday\",\n    \"top_month\": \"2026-06\"\n  }\n}\n"
         }
       ]
     },
@@ -200,20 +208,20 @@
     {
       "id": "cell-22",
       "cell_type": "markdown",
-      "source": "## Results summary\n\nA compact text recap — games, score, rating delta, streaks, favourite\nopening/speed, busiest day — printed at the end of the run.",
+      "source": "## Results summary\n\nThe final cell prints a compact recap — headline metrics plus the key\nbreakdown tables — as GitHub-flavoured markdown tables (via `pandas`\n`to_markdown`, which needs `tabulate`), so the exported post shows the\nnumbers as real tables.",
       "metadata": {},
       "outputs": []
     },
     {
       "id": "cell-23",
       "cell_type": "code",
-      "source": "score_pct = totals[\"score\"] * 100\nfav_opening = openings[\"favorite\"][\"name\"] if openings[\"favorite\"] else \"-\"\nfav_speed = speeds[\"favorite\"][\"name\"] if speeds[\"favorite\"] else \"-\"\nprint(f\"\"\"\n================ chess.com Wrapped {YEAR} ================\n{canonical} played {totals['games']:,} games\n  {totals['wins']:,} wins / {totals['draws']:,} draws / {totals['losses']:,} losses\n  score {score_pct:.1f}%  |  rating {rating['start']} -> {rating['end']}\n  longest win streak {streaks['longest_win']}, longest loss streak {streaks['longest_loss']}\n  favorite opening: {fav_opening}\n  favorite speed:   {fav_speed}\n  busiest day:      {calendar['busiest_day']} ({calendar['busiest_day_games']} games)\n============================================================\"\"\")\n",
+      "source": "score_pct = totals[\"score\"] * 100\nfav_opening = openings[\"favorite\"][\"name\"] if openings[\"favorite\"] else \"-\"\nfav_speed = speeds[\"favorite\"][\"name\"] if speeds[\"favorite\"] else \"-\"\nprint(f\"\"\"\n================ chess.com Wrapped {YEAR} ================\n{canonical} played {totals['games']:,} games\n  {totals['wins']:,} wins / {totals['draws']:,} draws / {totals['losses']:,} losses\n  score {score_pct:.1f}%  |  rating {rating['start']} -> {rating['end']}\n  longest win streak {streaks['longest_win']}, longest loss streak {streaks['longest_loss']}\n  favorite opening: {fav_opening}\n  favorite speed:   {fav_speed}\n  busiest day:      {calendar['busiest_day']} ({calendar['busiest_day_games']} games)\n============================================================\"\"\")\n\n\n# --- Markdown recap (rendered as tables in the exported post) ---\nimport pandas as pd\n\ndef _pct(x):\n    return f\"{x * 100:.1f}%\" if x is not None else \"-\"\n\nscore_pct = totals[\"score\"] * 100\nfav_opening = openings[\"favorite\"][\"name\"] if openings[\"favorite\"] else \"-\"\nfav_speed = speeds[\"favorite\"][\"name\"] if speeds[\"favorite\"] else \"-\"\n\nheadline = pd.DataFrame({\n    \"Metric\": [\n        \"Games\", \"W / D / L\", \"Score\", \"Rating (start → end)\", \"Rating range\",\n        \"Longest win streak\", \"Longest loss streak\", \"Unique opponents\",\n        \"Games as White\", \"First → last game\", \"Favourite opening\",\n        \"Favourite speed\", \"Busiest day\", \"Top weekday\", \"Top month\",\n    ],\n    \"Value\": [\n        f\"{totals['games']:,}\",\n        f\"{totals['wins']:,} / {totals['draws']:,} / {totals['losses']:,}\",\n        f\"{score_pct:.1f}%\",\n        f\"{rating['start'] or '-'} → {rating['end'] or '-'}\",\n        f\"{rating['min'] or '-'}–{rating['max'] or '-'}\",\n        streaks[\"longest_win\"], streaks[\"longest_loss\"],\n        f\"{totals['unique_opponents']:,}\", f\"{totals['white_games']:,}\",\n        f\"{totals['first_game'] or '-'} → {totals['last_game'] or '-'}\",\n        fav_opening, fav_speed,\n        (f\"{calendar['busiest_day']} ({calendar['busiest_day_games']:,} games)\"\n         if calendar[\"busiest_day\"] else \"-\"),\n        calendar[\"top_weekday\"] or \"-\",\n        calendar[\"top_month\"] or \"-\",\n    ],\n})\nprint(f\"\\n### chess.com Wrapped {YEAR} — {canonical}\\n\")\nprint(headline.to_markdown(index=False))\n\nopp = pd.DataFrame([\n    {\"#\": i + 1, \"Opponent\": e[\"username\"], \"Games\": e[\"games\"],\n     \"W\": e[\"wins\"], \"D\": e[\"draws\"], \"L\": e[\"losses\"],\n     \"Score\": _pct(e[\"score\"])}\n    for i, e in enumerate(opponents[\"top_opponents\"])\n])\nif len(opp):\n    print(\"\\n### Top opponents\\n\")\n    print(opp.to_markdown(index=False))\n\nif months:\n    mt = pd.DataFrame(months).rename(columns={\n        \"month\": \"Month\", \"games\": \"Games\", \"wins\": \"W\",\n        \"draws\": \"D\", \"losses\": \"L\", \"score\": \"Score\"})\n    mt[\"Score\"] = (mt[\"Score\"] * 100).map(lambda v: f\"{v:.1f}%\")\n    print(\"\\n### Monthly timeline\\n\")\n    print(mt[[\"Month\", \"Games\", \"W\", \"D\", \"L\", \"Score\"]].to_markdown(index=False))\n",
       "metadata": {},
       "execution_count": 11,
       "outputs": [
         {
           "type": "text",
-          "text": "\n================ chess.com Wrapped 2026 ================\nredeyesdarknessmetaldrago played 13,703 games\n  6,543 wins / 1,085 draws / 6,075 losses\n  score 51.7%  |  rating 2167 -> 2110\n  longest win streak 11, longest loss streak 12\n  favorite opening: Modern Defense With 1 E4 2.D4 Bg7 3.Nf3\n  favorite speed:   bullet\n  busiest day:      2026-06-11 (186 games)\n============================================================\n"
+          "text": "\n================ chess.com Wrapped 2026 ================\nredeyesdarknessmetaldrago played 13,714 games\n  6,549 wins / 1,086 draws / 6,079 losses\n  score 51.7%  |  rating 2167 -> 2126\n  longest win streak 11, longest loss streak 12\n  favorite opening: Modern Defense With 1 E4 2.D4 Bg7 3.Nf3\n  favorite speed:   bullet\n  busiest day:      2026-06-11 (186 games)\n============================================================\n\n### chess.com Wrapped 2026 — redeyesdarknessmetaldrago\n\n| Metric               | Value                                   |\n|:---------------------|:----------------------------------------|\n| Games                | 13,714                                  |\n| W / D / L            | 6,549 / 1,086 / 6,079                   |\n| Score                | 51.7%                                   |\n| Rating (start → end) | 2167 → 2126                             |\n| Rating range         | 1883–2336                               |\n| Longest win streak   | 11                                      |\n| Longest loss streak  | 12                                      |\n| Unique opponents     | 8,339                                   |\n| Games as White       | 6,859                                   |\n| First → last game    | 2026-01-03 → 2026-12-02                 |\n| Favourite opening    | Modern Defense With 1 E4 2.D4 Bg7 3.Nf3 |\n| Favourite speed      | bullet                                  |\n| Busiest day          | 2026-06-11 (186 games)                  |\n| Top weekday          | Monday                                  |\n| Top month            | 2026-06                                 |\n\n### Top opponents\n\n|   # | Opponent       |   Games |   W |   D |   L | Score   |\n|----:|:---------------|--------:|----:|----:|----:|:--------|\n|   1 | wannabeeplayer |      61 |  42 |  13 |   6 | 79.5%   |\n|   2 | podgeeeee      |      46 |  29 |   1 |  16 | 64.1%   |\n|   3 | aaaalexzz      |      42 |  21 |   9 |  12 | 60.7%   |\n|   4 | khoidangvu     |      41 |  29 |   1 |  11 | 72.0%   |\n|   5 | AleCom87       |      40 |  19 |   1 |  20 | 48.8%   |\n|   6 | DaviLan        |      40 |  28 |   6 |   6 | 77.5%   |\n|   7 | TRITWN         |      32 |  21 |   2 |   9 | 68.8%   |\n|   8 | niviola03      |      30 |  11 |   2 |  17 | 40.0%   |\n|   9 | dagrakak10     |      27 |  16 |   2 |   9 | 63.0%   |\n|  10 | OMFSStudent    |      25 |   5 |   1 |  19 | 22.0%   |\n\n### Monthly timeline\n\n| Month   |   Games |    W |   D |    L | Score   |\n|:--------|--------:|-----:|----:|-----:|:--------|\n| 2026-01 |     609 |  281 |  44 |  284 | 49.8%   |\n| 2026-02 |    1270 |  608 | 102 |  560 | 51.9%   |\n| 2026-03 |     421 |  200 |  23 |  198 | 50.2%   |\n| 2026-04 |    1058 |  508 |  83 |  467 | 51.9%   |\n| 2026-05 |     829 |  395 |  65 |  369 | 51.6%   |\n| 2026-06 |    2578 | 1257 | 199 | 1122 | 52.6%   |\n| 2026-07 |    1789 |  855 | 152 |  782 | 52.0%   |\n| 2026-08 |    1273 |  607 |  98 |  568 | 51.5%   |\n| 2026-09 |     984 |  458 |  84 |  442 | 50.8%   |\n| 2026-10 |    1722 |  813 | 148 |  761 | 51.5%   |\n| 2026-11 |    1131 |  538 |  85 |  508 | 51.3%   |\n| 2026-12 |      50 |   29 |   3 |   18 | 61.0%   |\n"
         }
       ]
     },

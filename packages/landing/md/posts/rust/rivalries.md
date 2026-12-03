@@ -273,7 +273,7 @@ println!("{}: {} archives", USER, archives.len());
 ```
 
 ```text
-RedEyesDarknessMetalDrago: 54 archives
+RedEyesDarknessMetalDrago: 55 archives
 ```
 
 ## Scan archives for the user's games
@@ -326,7 +326,7 @@ fn scan_archive(url: &str, user_lower: &str) -> Vec<Rec> {
 ```
 
 ```text
-RedEyesDarknessMetalDrago: 54 archives
+RedEyesDarknessMetalDrago: 55 archives
 ```
 
 ## Scan all archives
@@ -381,8 +381,8 @@ println!("{}: {} games total", USER, games.len());
 ```
 
 ```text
-RedEyesDarknessMetalDrago: 54 archives
-RedEyesDarknessMetalDrago: 40876 games total
+RedEyesDarknessMetalDrago: 55 archives
+RedEyesDarknessMetalDrago: 40974 games total
 ```
 
 ## Aggregate results per opponent
@@ -446,8 +446,8 @@ for o in &mut opponents {
 ```
 
 ```text
-RedEyesDarknessMetalDrago: 54 archives
-RedEyesDarknessMetalDrago: 40876 games total
+RedEyesDarknessMetalDrago: 55 archives
+RedEyesDarknessMetalDrago: 40974 games total
 ```
 
 ## Rank the opponents
@@ -498,9 +498,9 @@ println!("({}, {})", opponents.len(), contenders.len());
 ```
 
 ```text
-RedEyesDarknessMetalDrago: 54 archives
-RedEyesDarknessMetalDrago: 40876 games total
-(24698, 1060)
+RedEyesDarknessMetalDrago: 55 archives
+RedEyesDarknessMetalDrago: 40974 games total
+(24730, 1066)
 ```
 
 ## Enrich opponent profiles
@@ -558,9 +558,9 @@ for (k, prof) in shown_order.iter().zip(profiles.iter()) {
 ```
 
 ```text
-RedEyesDarknessMetalDrago: 54 archives
-RedEyesDarknessMetalDrago: 40876 games total
-(24698, 1060)
+RedEyesDarknessMetalDrago: 55 archives
+RedEyesDarknessMetalDrago: 40974 games total
+(24730, 1066)
 ```
 
 ## Build and write the payload
@@ -623,15 +623,17 @@ out
 ```
 
 ```text
-RedEyesDarknessMetalDrago: 54 archives
-RedEyesDarknessMetalDrago: 40876 games total
-(24698, 1060)
-"/Users/hieudoan/git/github.com/hieudoanm/chess.com/packages/landing/mars/posts/rust/data/redeyesdarknessmetaldrago_rivalries.json"
+RedEyesDarknessMetalDrago: 55 archives
+RedEyesDarknessMetalDrago: 40974 games total
+(24730, 1066)
+"/Users/hieudoan/git/github.com/hieudoanm/chess.com/packages/landing/mars/posts/data/redeyesdarknessmetaldrago_rivalries.json"
 ```
 
 ## Results summary
 
-Text recap of the headline rivalries for quick scanning.
+The final cell prints a compact recap — headline metrics plus the key breakdown
+tables — as GitHub-flavoured markdown pipe tables, so the exported post shows
+the numbers as real tables.
 
 ```rust
 fn commas(n: i64) -> String {
@@ -688,13 +690,90 @@ for o in payload["worst"].as_array().unwrap().iter().take(5) {
         jstr(o, "opponent")
     );
 }
+
+// --- Markdown recap (rendered as tables in the exported post) ---
+fn md_num(n: i64) -> String {
+    let s = n.to_string();
+    let mut out = String::new();
+    for (i, c) in s.chars().enumerate() {
+        if i > 0 && (s.len() - i) % 3 == 0 {
+            out.push(',');
+        }
+        out.push(c);
+    }
+    out
+}
+
+fn md_table(headers: &[&str], rows: &[Vec<String>]) -> String {
+    let mut s = String::new();
+    s.push_str("| ");
+    s.push_str(&headers.join(" | "));
+    s.push_str(" |\n|");
+    for _ in headers {
+        s.push_str(" --- |");
+    }
+    s.push('\n');
+    for r in rows {
+        s.push_str("| ");
+        s.push_str(&r.join(" | "));
+        s.push_str(" |\n");
+    }
+    s
+}
+
+fn jnum(v: &serde_json::Value, k: &str) -> String {
+    v.get(k)
+        .and_then(|x| x.as_i64())
+        .map(|n| n.to_string())
+        .unwrap_or_else(|| "-".into())
+}
+
+println!("\n### {USER} — Rivalries\n");
+println!("{} distinct opponents across {} games\n", payload["opponents"], commas(games.len() as i64));
+
+fn opp_cells(o: &serde_json::Value) -> Vec<String> {
+    vec![
+        jstr(o, "opponent").to_string(),
+        md_num(jget(o, "games").as_i64().unwrap_or(0)),
+        md_num(jget(o, "wins").as_i64().unwrap_or(0)),
+        md_num(jget(o, "draws").as_i64().unwrap_or(0)),
+        md_num(jget(o, "losses").as_i64().unwrap_or(0)),
+        format!("{:.1}%", jget(o, "score").as_f64().unwrap_or(0.0) * 100.0),
+        jstr(o, "first_date").to_string(),
+        jstr(o, "last_date").to_string(),
+    ]
+}
+
+let mut cards: Vec<Vec<String>> = Vec::new();
+for (label, key) in [("Most played", "most_played"), ("Dead heat", "dead_heat"), ("Beat me most", "beat_me_most")] {
+    let o = &payload[key];
+    if !o.is_null() {
+        let mut row = vec![label.to_string()];
+        row.extend(opp_cells(o));
+        cards.push(row);
+    }
+}
+if !cards.is_empty() {
+    println!("### Callouts\n");
+    println!("{}", md_table(&["Card", "Opponent", "Games", "W", "D", "L", "Score", "First", "Last"], &cards));
+}
+
+for (title, key) in [("I score against them most", "best"), ("They score against me most", "worst")] {
+    if let Some(arr) = payload[key].as_array() {
+        let rows: Vec<Vec<String>> = arr.iter().take(10).map(opp_cells).collect();
+        if !rows.is_empty() {
+            println!("\n### {title}\n");
+            println!("{}", md_table(&["Opponent", "Games", "W", "D", "L", "Score", "First", "Last"], &rows));
+        }
+    }
+}
 ```
 
 ```text
-RedEyesDarknessMetalDrago: 54 archives
-RedEyesDarknessMetalDrago: 40876 games total
-(24698, 1060)
-RedEyesDarknessMetalDrago: 24698 distinct opponents, 40,876 games
+RedEyesDarknessMetalDrago: 55 archives
+RedEyesDarknessMetalDrago: 40974 games total
+(24730, 1066)
+RedEyesDarknessMetalDrago: 24730 distinct opponents, 40,974 games
 
 Callouts:
   Most played    wannabeeplayer            62g  score  76.6%
@@ -711,9 +790,53 @@ I score against them most (top 5):
 They score against me most (top 5):
     0.0%  (  8g)  ashwinikumar1081
     0.0%  (  8g)  L8_Blooming_CHESS_Prodigy
+    0.0%  (  7g)  bekim009
     0.0%  (  7g)  davidammi
     0.0%  (  6g)  Alex_kot
-    0.0%  (  6g)  bekim009
+
+### RedEyesDarknessMetalDrago — Rivalries
+
+24730 distinct opponents across 40,974 games
+
+### Callouts
+
+| Card | Opponent | Games | W | D | L | Score | First | Last |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Most played | wannabeeplayer | 62 | 43 | 9 | 10 | 76.6% | 2025-09-20 | 2026-06-11 |
+| Dead heat | Tham4242 | 27 | 13 | 1 | 13 | 50.0% | 2025-09-10 | 2026-11-20 |
+| Beat me most | ashwinikumar1081 | 8 | 0 | 0 | 8 | 0.0% | 2022-10-06 | 2023-07-25 |
+
+
+### I score against them most
+
+| Opponent | Games | W | D | L | Score | First | Last |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| BigMac9011 | 12 | 12 | 0 | 0 | 100.0% | 2022-12-24 | 2022-12-24 |
+| astgmtmr | 8 | 8 | 0 | 0 | 100.0% | 2021-10-14 | 2021-10-14 |
+| Jay8877 | 8 | 8 | 0 | 0 | 100.0% | 2021-10-15 | 2021-10-15 |
+| jrphoner | 6 | 6 | 0 | 0 | 100.0% | 2025-08-20 | 2026-08-17 |
+| Melvin01 | 6 | 6 | 0 | 0 | 100.0% | 2023-04-10 | 2023-04-10 |
+| sambhav | 6 | 6 | 0 | 0 | 100.0% | 2022-03-17 | 2022-07-03 |
+| shrish2020 | 6 | 6 | 0 | 0 | 100.0% | 2022-04-21 | 2023-02-21 |
+| 1chidi | 5 | 5 | 0 | 0 | 100.0% | 2022-06-07 | 2022-10-10 |
+| Crocodile2025 | 5 | 5 | 0 | 0 | 100.0% | 2025-08-21 | 2026-09-13 |
+| pdx4343 | 5 | 5 | 0 | 0 | 100.0% | 2022-03-31 | 2023-01-11 |
+
+
+### They score against me most
+
+| Opponent | Games | W | D | L | Score | First | Last |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| ashwinikumar1081 | 8 | 0 | 0 | 8 | 0.0% | 2022-10-06 | 2023-07-25 |
+| L8_Blooming_CHESS_Prodigy | 8 | 0 | 0 | 8 | 0.0% | 2026-04-18 | 2026-09-14 |
+| bekim009 | 7 | 0 | 0 | 7 | 0.0% | 2025-04-27 | 2026-12-02 |
+| davidammi | 7 | 0 | 0 | 7 | 0.0% | 2024-07-24 | 2026-11-24 |
+| Alex_kot | 6 | 0 | 0 | 6 | 0.0% | 2025-08-23 | 2026-02-24 |
+| studenteyasmin | 6 | 0 | 0 | 6 | 0.0% | 2022-04-21 | 2022-12-25 |
+| Amnay86 | 5 | 0 | 0 | 5 | 0.0% | 2026-06-03 | 2026-11-14 |
+| anandpaxon | 5 | 0 | 0 | 5 | 0.0% | 2024-01-22 | 2026-04-06 |
+| denreyyyyy | 5 | 0 | 0 | 5 | 0.0% | 2026-07-06 | 2026-07-15 |
+| Dexo_Chess | 5 | 0 | 0 | 5 | 0.0% | 2026-03-06 | 2026-06-04 |
 ```
 
 ## How it works

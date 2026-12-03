@@ -387,17 +387,17 @@ Chess sections: 5, trainers: 2
     "variant": "Chess",
     "variant_slug": "chess",
     "speed": "bullet",
-    "last_rating": 2061,
-    "rd": 16,
-    "last_played": "2026-11-30",
+    "last_rating": 2126,
+    "rd": 17,
+    "last_played": "2026-12-02",
     "best_rating": 2336,
     "best_date": "2026-10-03",
-    "wins": 16255,
-    "draws": 2363,
-    "losses": 14756,
-    "games": 33374,
-    "score_pct": 52.2,
-    "peak_delta": 275,
+    "wins": 16284,
+    "draws": 2366,
+    "losses": 14774,
+    "games": 33424,
+    "score_pct": 52.3,
+    "peak_delta": 210,
     "time_per_move": 0,
     "timeout_percent": 0
   },
@@ -573,17 +573,17 @@ Chess sections: 5, trainers: 2
     "variant": "Chess",
     "variant_slug": "chess",
     "speed": "bullet",
-    "last_rating": 2061,
-    "rd": 16,
-    "last_played": "2026-11-30",
+    "last_rating": 2126,
+    "rd": 17,
+    "last_played": "2026-12-02",
     "best_rating": 2336,
     "best_date": "2026-10-03",
-    "wins": 16255,
-    "draws": 2363,
-    "losses": 14756,
-    "games": 33374,
-    "score_pct": 52.2,
-    "peak_delta": 275,
+    "wins": 16284,
+    "draws": 2366,
+    "losses": 14774,
+    "games": 33424,
+    "score_pct": 52.3,
+    "peak_delta": 210,
     "time_per_move": 0,
     "timeout_percent": 0
   },
@@ -648,15 +648,15 @@ Chess sections: 5, trainers: 2
 {
   "Chess": {
     "slug": "chess",
-    "games": 40841,
-    "wins": 19876,
-    "draws": 3127,
-    "losses": 17838,
+    "games": 40891,
+    "wins": 19905,
+    "draws": 3130,
+    "losses": 17856,
     "score_pct": 52.5,
     "best_rating": 2336,
-    "last_played": "2026-11-30",
+    "last_played": "2026-12-02",
     "speeds": {
-      "bullet": 2061,
+      "bullet": 2126,
       "blitz": 2046,
       "rapid": 2006,
       "daily": 1273
@@ -767,17 +767,17 @@ Chess sections: 5, trainers: 2
     "variant": "Chess",
     "variant_slug": "chess",
     "speed": "bullet",
-    "last_rating": 2061,
-    "rd": 16,
-    "last_played": "2026-11-30",
+    "last_rating": 2126,
+    "rd": 17,
+    "last_played": "2026-12-02",
     "best_rating": 2336,
     "best_date": "2026-10-03",
-    "wins": 16255,
-    "draws": 2363,
-    "losses": 14756,
-    "games": 33374,
-    "score_pct": 52.2,
-    "peak_delta": 275,
+    "wins": 16284,
+    "draws": 2366,
+    "losses": 14774,
+    "games": 33424,
+    "score_pct": 52.3,
+    "peak_delta": 210,
     "time_per_move": 0,
     "timeout_percent": 0
   },
@@ -842,15 +842,15 @@ Chess sections: 5, trainers: 2
 {
   "Chess": {
     "slug": "chess",
-    "games": 40841,
-    "wins": 19876,
-    "draws": 3127,
-    "losses": 17838,
+    "games": 40891,
+    "wins": 19905,
+    "draws": 3130,
+    "losses": 17856,
     "score_pct": 52.5,
     "best_rating": 2336,
-    "last_played": "2026-11-30",
+    "last_played": "2026-12-02",
     "speeds": {
-      "bullet": 2061,
+      "bullet": 2126,
       "blitz": 2046,
       "rapid": 2006,
       "daily": 1273
@@ -973,17 +973,17 @@ Chess sections: 5, trainers: 2
     "variant": "Chess",
     "variant_slug": "chess",
     "speed": "bullet",
-    "last_rating": 2061,
-    "rd": 16,
-    "last_played": "2026-11-30",
+    "last_rating": 2126,
+    "rd": 17,
+    "last_played": "2026-12-02",
     "best_rating": 2336,
     "best_date": "2026-10-03",
-    "wins": 16255,
-    "draws": 2363,
-    "losses": 14756,
-    "games": 33374,
-    "score_pct": 52.2,
-    "peak_delta": 275,
+    "wins": 16284,
+    "draws": 2366,
+    "losses": 14774,
+    "games": 33424,
+    "score_pct": 52.3,
+    "peak_delta": 210,
     "time_per_move": 0,
     "timeout_percent": 0
   },
@@ -1048,15 +1048,15 @@ Chess sections: 5, trainers: 2
 {
   "Chess": {
     "slug": "chess",
-    "games": 40841,
-    "wins": 19876,
-    "draws": 3127,
-    "losses": 17838,
+    "games": 40891,
+    "wins": 19905,
+    "draws": 3130,
+    "losses": 17856,
     "score_pct": 52.5,
     "best_rating": 2336,
-    "last_played": "2026-11-30",
+    "last_played": "2026-12-02",
     "speeds": {
-      "bullet": 2061,
+      "bullet": 2126,
       "blitz": 2046,
       "rapid": 2006,
       "daily": 1273
@@ -1108,7 +1108,7 @@ Chess sections: 5, trainers: 2
   "variants": 2,
   "sections": 5,
   "chess": {
-    "bullet": 2061,
+    "bullet": 2126,
     "blitz": 2046,
     "rapid": 2006,
     "daily": 1273
@@ -1120,7 +1120,7 @@ Chess sections: 5, trainers: 2
     "tactics",
     "puzzle_rush"
   ],
-  "generated": "2026-12-01T10:57:17+00:00"
+  "generated": "2026-12-03T01:31:01+00:00"
 }
 ```
 
@@ -1201,17 +1201,17 @@ Chess sections: 5, trainers: 2
     "variant": "Chess",
     "variant_slug": "chess",
     "speed": "bullet",
-    "last_rating": 2061,
-    "rd": 16,
-    "last_played": "2026-11-30",
+    "last_rating": 2126,
+    "rd": 17,
+    "last_played": "2026-12-02",
     "best_rating": 2336,
     "best_date": "2026-10-03",
-    "wins": 16255,
-    "draws": 2363,
-    "losses": 14756,
-    "games": 33374,
-    "score_pct": 52.2,
-    "peak_delta": 275,
+    "wins": 16284,
+    "draws": 2366,
+    "losses": 14774,
+    "games": 33424,
+    "score_pct": 52.3,
+    "peak_delta": 210,
     "time_per_move": 0,
     "timeout_percent": 0
   },
@@ -1276,15 +1276,15 @@ Chess sections: 5, trainers: 2
 {
   "Chess": {
     "slug": "chess",
-    "games": 40841,
-    "wins": 19876,
-    "draws": 3127,
-    "losses": 17838,
+    "games": 40891,
+    "wins": 19905,
+    "draws": 3130,
+    "losses": 17856,
     "score_pct": 52.5,
     "best_rating": 2336,
-    "last_played": "2026-11-30",
+    "last_played": "2026-12-02",
     "speeds": {
-      "bullet": 2061,
+      "bullet": 2126,
       "blitz": 2046,
       "rapid": 2006,
       "daily": 1273
@@ -1336,7 +1336,7 @@ Chess sections: 5, trainers: 2
   "variants": 2,
   "sections": 5,
   "chess": {
-    "bullet": 2061,
+    "bullet": 2126,
     "blitz": 2046,
     "rapid": 2006,
     "daily": 1273
@@ -1348,7 +1348,7 @@ Chess sections: 5, trainers: 2
     "tactics",
     "puzzle_rush"
   ],
-  "generated": "2026-12-01T10:57:18+00:00"
+  "generated": "2026-12-03T01:31:02+00:00"
 }
 /Users/hieudoan/git/github.com/hieudoanm/chess.com/packages/landing/mars/posts/rust/data/redeyesdarknessmetaldrago_variants.json
 /Users/hieudoan/git/github.com/hieudoanm/chess.com/packages/landing/mars/posts/rust/data/redeyesdarknessmetaldrago_variants_summary.json
@@ -1356,9 +1356,9 @@ Chess sections: 5, trainers: 2
 
 ## Results summary
 
-A compact text recap — variants covered, standard-chess ratings per speed, and
-trainer highlights — for scanning notebook output without opening the JSON
-payloads.
+The final cell prints a compact recap — headline metrics plus the key breakdown
+tables — as GitHub-flavoured markdown pipe tables, so the exported post shows
+the numbers as real tables.
 
 ```rust
 println!(
@@ -1372,6 +1372,103 @@ for sp in ["bullet", "blitz", "rapid", "daily"] {
 }
 for (k, sec) in &trainer_sections {
     println!("  trainer {k}: {}", serde_json::to_string(sec).unwrap());
+}
+
+
+// --- Markdown recap (rendered as tables in the exported post) ---
+fn md_num(n: i64) -> String {
+    let s = n.to_string();
+    let mut out = String::new();
+    for (i, c) in s.chars().enumerate() {
+        if i > 0 && (s.len() - i) % 3 == 0 {
+            out.push(',');
+        }
+        out.push(c);
+    }
+    out
+}
+
+fn md_table(headers: &[&str], rows: &[Vec<String>]) -> String {
+    let mut s = String::new();
+    s.push_str("| ");
+    s.push_str(&headers.join(" | "));
+    s.push_str(" |\n|");
+    for _ in headers {
+        s.push_str(" --- |");
+    }
+    s.push('\n');
+    for r in rows {
+        s.push_str("| ");
+        s.push_str(&r.join(" | "));
+        s.push_str(" |\n");
+    }
+    s
+}
+
+fn jnum(v: &serde_json::Value, k: &str) -> String {
+    v.get(k)
+        .and_then(|x| x.as_i64())
+        .map(|n| n.to_string())
+        .unwrap_or_else(|| "-".into())
+}
+
+println!("\n### {canonical} — Variants\n");
+let sp = ["bullet", "blitz", "rapid", "daily"];
+let chess_rows: Vec<Vec<String>> = sp
+    .iter()
+    .map(|s| vec![s.to_string(), chess_last(s).to_string()])
+    .collect();
+println!("{}", md_table(&["Speed", "Last rating"], &chess_rows));
+
+let st_rows: Vec<Vec<String>> = sections_table
+    .iter()
+    .map(|s| {
+        vec![
+            jstr(s, "variant").to_string(),
+            jstr(s, "speed").to_string(),
+            jget(s, "last_rating").to_string(),
+            jget(s, "best_rating").to_string(),
+            md_num(jget(s, "wins").as_i64().unwrap_or(0)),
+            md_num(jget(s, "draws").as_i64().unwrap_or(0)),
+            md_num(jget(s, "losses").as_i64().unwrap_or(0)),
+            jget(s, "score_pct").to_string(),
+            jget(s, "peak_delta").to_string(),
+            jstr(s, "last_played").to_string(),
+        ]
+    })
+    .collect();
+if !st_rows.is_empty() {
+    println!("\n### Sections\n");
+    println!("{}", md_table(&["Variant", "Speed", "Last", "Best", "W", "D", "L", "Score %", "Peak Δ", "Last played"], &st_rows));
+}
+
+let bv_rows: Vec<Vec<String>> = by_variant_json
+    .iter()
+    .map(|(k, v)| {
+        vec![
+            k.clone(),
+            md_num(jget(v, "games").as_i64().unwrap_or(0)),
+            md_num(jget(v, "wins").as_i64().unwrap_or(0)),
+            md_num(jget(v, "draws").as_i64().unwrap_or(0)),
+            md_num(jget(v, "losses").as_i64().unwrap_or(0)),
+            jget(v, "score_pct").to_string(),
+            jget(v, "best_rating").to_string(),
+            jstr(v, "last_played").to_string(),
+        ]
+    })
+    .collect();
+if !bv_rows.is_empty() {
+    println!("\n### By variant\n");
+    println!("{}", md_table(&["Variant", "Games", "W", "D", "L", "Score %", "Best", "Last played"], &bv_rows));
+}
+
+let tr_rows: Vec<Vec<String>> = trainers_json
+    .iter()
+    .map(|(k, v)| vec![k.clone(), serde_json::to_string(v).unwrap()])
+    .collect();
+if !tr_rows.is_empty() {
+    println!("\n### Trainers\n");
+    println!("{}", md_table(&["Trainer", "Data"], &tr_rows));
 }
 ```
 
@@ -1411,17 +1508,17 @@ Chess sections: 5, trainers: 2
     "variant": "Chess",
     "variant_slug": "chess",
     "speed": "bullet",
-    "last_rating": 2061,
-    "rd": 16,
-    "last_played": "2026-11-30",
+    "last_rating": 2126,
+    "rd": 17,
+    "last_played": "2026-12-02",
     "best_rating": 2336,
     "best_date": "2026-10-03",
-    "wins": 16255,
-    "draws": 2363,
-    "losses": 14756,
-    "games": 33374,
-    "score_pct": 52.2,
-    "peak_delta": 275,
+    "wins": 16284,
+    "draws": 2366,
+    "losses": 14774,
+    "games": 33424,
+    "score_pct": 52.3,
+    "peak_delta": 210,
     "time_per_move": 0,
     "timeout_percent": 0
   },
@@ -1486,15 +1583,15 @@ Chess sections: 5, trainers: 2
 {
   "Chess": {
     "slug": "chess",
-    "games": 40841,
-    "wins": 19876,
-    "draws": 3127,
-    "losses": 17838,
+    "games": 40891,
+    "wins": 19905,
+    "draws": 3130,
+    "losses": 17856,
     "score_pct": 52.5,
     "best_rating": 2336,
-    "last_played": "2026-11-30",
+    "last_played": "2026-12-02",
     "speeds": {
-      "bullet": 2061,
+      "bullet": 2126,
       "blitz": 2046,
       "rapid": 2006,
       "daily": 1273
@@ -1546,7 +1643,7 @@ Chess sections: 5, trainers: 2
   "variants": 2,
   "sections": 5,
   "chess": {
-    "bullet": 2061,
+    "bullet": 2126,
     "blitz": 2046,
     "rapid": 2006,
     "daily": 1273
@@ -1558,17 +1655,55 @@ Chess sections: 5, trainers: 2
     "tactics",
     "puzzle_rush"
   ],
-  "generated": "2026-12-01T10:57:19+00:00"
+  "generated": "2026-12-03T01:31:02+00:00"
 }
 /Users/hieudoan/git/github.com/hieudoanm/chess.com/packages/landing/mars/posts/rust/data/redeyesdarknessmetaldrago_variants.json
 /Users/hieudoan/git/github.com/hieudoanm/chess.com/packages/landing/mars/posts/rust/data/redeyesdarknessmetaldrago_variants_summary.json
 redeyesdarknessmetaldrago: 2 variants, 5 sections
-  chess bullet: 2061
+  chess bullet: 2126
   chess blitz: 2046
   chess rapid: 2006
   chess daily: 1273
   trainer tactics: {"highest":{"rating":2165,"date":1795818026},"lowest":{"rating":1910,"date":1779678452}}
   trainer puzzle_rush: {"best":{"total_attempts":50,"score":47}}
+
+### redeyesdarknessmetaldrago — Variants
+
+| Speed | Last rating |
+| --- | --- |
+| bullet | 2126 |
+| blitz | 2046 |
+| rapid | 2006 |
+| daily | 1273 |
+
+
+### Sections
+
+| Variant | Speed | Last | Best | W | D | L | Score % | Peak Δ | Last played |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Chess | blitz | 2046 | 2201 | 3,161 | 661 | 2,759 | 53.1 | 155 | 2026-10-12 |
+| Chess | bullet | 2126 | 2336 | 16,284 | 2,366 | 14,774 | 52.3 | 210 | 2026-12-02 |
+| Chess | daily | 1273 | 1309 | 37 | 7 | 18 | 65.3 | 36 | 2024-07-31 |
+| Chess | rapid | 2006 | 2071 | 423 | 96 | 305 | 57.2 | 65 | 2026-11-01 |
+| Chess960 | daily | 747 | 747 | 4 | 1 | 0 | 90.0 | 0 | 2023-05-11 |
+
+
+### By variant
+
+| Variant | Games | W | D | L | Score % | Best | Last played |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Chess | 40,891 | 19,905 | 3,130 | 17,856 | 52.5 | 2336 | 2026-12-02 |
+| Chess960 | 5 | 4 | 1 | 0 | 90.0 | 747 | 2023-05-11 |
+
+
+### Trainers
+
+| Trainer | Data |
+| --- | --- |
+| tactics | {"highest":{"rating":2165,"date":"2026-11-27"},"lowest":{"rating":1910,"date":"2026-05-25"}} |
+| puzzle_rush | {"best":{"score":47,"total_attempts":50}} |
+
+()
 ```
 
 ## How it works

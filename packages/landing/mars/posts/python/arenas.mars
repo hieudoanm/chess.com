@@ -2,7 +2,15 @@
   "format_version": 2,
   "metadata": {
     "title": "chess.com - Arenas",
-    "language": "python"
+    "language": "python",
+    "frontmatter": {
+      "author": "hieudoan",
+      "date": "2026-12-01",
+      "description": "A Chess.com Arena history — placements, points, formats and time controls across every finished tournament, computed from the public API.",
+      "order": "5",
+      "tags": "['chess', 'mini-apps', 'mars', 'python', 'chess.com', 'arenas']",
+      "title": "chess.com Arenas (Python Version)"
+    }
   },
   "cells": [
     {
@@ -113,7 +121,7 @@
       "outputs": [
         {
           "type": "text",
-          "text": "{\n  \"player\": \"redeyesdarknessmetaldrago\",\n  \"counts\": {\n    \"finished\": 21,\n    \"in_progress\": 0,\n    \"registered\": 0\n  },\n  \"totals\": {\n    \"wins\": 69,\n    \"draws\": 9,\n    \"losses\": 57,\n    \"points\": 98,\n    \"podium\": 4,\n    \"top_pct\": 7,\n    \"pct_games\": 21,\n    \"avg_placement_pct\": 0.2348,\n    \"best_placement\": 1,\n    \"best_name\": \"GI\\u1ea2I GIAO L\\u01afU CLUB\"\n  },\n  \"generated\": \"2026-12-01T11:19:01+00:00\"\n}\n"
+          "text": "{\n  \"player\": \"redeyesdarknessmetaldrago\",\n  \"counts\": {\n    \"finished\": 21,\n    \"in_progress\": 0,\n    \"registered\": 0\n  },\n  \"totals\": {\n    \"wins\": 69,\n    \"draws\": 9,\n    \"losses\": 57,\n    \"points\": 98,\n    \"podium\": 4,\n    \"top_pct\": 7,\n    \"pct_games\": 21,\n    \"avg_placement_pct\": 0.2348,\n    \"best_placement\": 1,\n    \"best_name\": \"GI\\u1ea2I GIAO L\\u01afU CLUB\"\n  },\n  \"generated\": \"2026-12-03T01:03:16+00:00\"\n}\n"
         }
       ]
     },
@@ -213,27 +221,27 @@
       "outputs": [
         {
           "type": "text",
-          "text": "/Users/hieudoan/git/github.com/hieudoanm/chess.com/packages/landing/mars/posts/python/data/redeyesdarknessmetaldrago_arenas.json\n/Users/hieudoan/git/github.com/hieudoanm/chess.com/packages/landing/mars/posts/python/data/redeyesdarknessmetaldrago_arenas_summary.json\n"
+          "text": "/Users/hieudoan/git/github.com/hieudoanm/chess.com/packages/landing/mars/posts/data/redeyesdarknessmetaldrago_arenas.json\n/Users/hieudoan/git/github.com/hieudoanm/chess.com/packages/landing/mars/posts/data/redeyesdarknessmetaldrago_arenas_summary.json\n"
         }
       ]
     },
     {
       "id": "cell-24",
       "cell_type": "markdown",
-      "source": "## Results summary\n\nA compact text recap of the headline numbers — useful when scanning the\nnotebook output without opening the JSON payloads.\n",
+      "source": "## Results summary\n\nThe final cell prints a compact recap — headline metrics plus the key\nbreakdown tables — as GitHub-flavoured markdown tables (via `pandas`\n`to_markdown`, which needs `tabulate`), so the exported post shows the\nnumbers as real tables.",
       "metadata": {},
       "outputs": []
     },
     {
       "id": "cell-25",
       "cell_type": "code",
-      "source": "print(f\"{canonical}: {len(finished)} finished arenas, \"\n      f\"{totals['points']:,} points, record \"\n      f\"{totals['wins']:,}W-{totals['draws']:,}D-{totals['losses']:,}L\")\nprint(f\"Podium: {totals['podium']}, top-10%: {totals['top_pct']}, \"\n      f\"median placement pct: {median_pct * 100:.1f}%\")\n",
+      "source": "print(f\"{canonical}: {len(finished)} finished arenas, \"\n      f\"{totals['points']:,} points, record \"\n      f\"{totals['wins']:,}W-{totals['draws']:,}D-{totals['losses']:,}L\")\nprint(f\"Podium: {totals['podium']}, top-10%: {totals['top_pct']}, \"\n      f\"median placement pct: {median_pct * 100:.1f}%\")\n\n\n# --- Markdown recap (rendered as tables in the exported post) ---\nimport pandas as pd\n\ndef _pct(x):\n    return f\"{x * 100:.1f}%\" if x is not None else \"-\"\n\nprint(f\"\\n### {canonical} — Arenas\\n\")\nheadline = pd.DataFrame({\n    \"Metric\": [\"Finished arenas\", \"In progress\", \"Registered\",\n               \"Points\", \"W / D / L\", \"Podium finishes\",\n               \"Top-10% finishes\", \"Median placement\", \"Best placement\"],\n    \"Value\": [\n        f\"{len(finished):,}\",\n        f\"{summary['counts']['in_progress']:,}\",\n        f\"{summary['counts']['registered']:,}\",\n        f\"{totals['points']:,}\",\n        f\"{totals['wins']:,} / {totals['draws']:,} / {totals['losses']:,}\",\n        f\"{totals['podium']:,}\",\n        f\"{totals['top_pct']:,} of {totals['pct_n']:,}\",\n        f\"{median_pct * 100:.1f}%\",\n        f\"{totals['best_placement']} — {totals['best_name']}\"\n        if totals[\"best_placement\"] else \"-\",\n    ],\n})\nprint(headline.to_markdown(index=False))\n\nif breakdowns[\"by_time_class\"]:\n    tc = pd.DataFrame([\n        {\"Time class\": k, \"Arenas\": v[\"arenas\"], \"W\": v[\"wins\"],\n         \"D\": v[\"draws\"], \"L\": v[\"losses\"], \"Points\": v[\"points\"],\n         \"Avg placement %\": f\"{v['avg_placement_pct'] * 100:.1f}%\"}\n        for k, v in breakdowns[\"by_time_class\"].items()])\n    print(\"\\n### By time class\\n\")\n    print(tc.to_markdown(index=False))\n\nif timeline[\"biggest\"]:\n    big = pd.DataFrame([\n        {\"Arena\": b[\"name\"], \"Players\": b[\"total_players\"],\n         \"Placement\": b[\"placement\"] or \"-\",\n         \"Points\": b[\"points\"], \"Finished\": b[\"finish_date\"]}\n        for b in timeline[\"biggest\"]])\n    print(\"\\n### Biggest fields\\n\")\n    print(big.to_markdown(index=False))\n",
       "metadata": {},
       "execution_count": 12,
       "outputs": [
         {
           "type": "text",
-          "text": "redeyesdarknessmetaldrago: 21 finished arenas, 98 points, record 69W-9D-57L\nPodium: 4, top-10%: 7, median placement pct: 15.2%\n"
+          "text": "redeyesdarknessmetaldrago: 21 finished arenas, 98 points, record 69W-9D-57L\nPodium: 4, top-10%: 7, median placement pct: 15.2%\n\n### redeyesdarknessmetaldrago — Arenas\n\n| Metric           | Value                  |\n|:-----------------|:-----------------------|\n| Finished arenas  | 21                     |\n| In progress      | 0                      |\n| Registered       | 0                      |\n| Points           | 98                     |\n| W / D / L        | 69 / 9 / 57            |\n| Podium finishes  | 4                      |\n| Top-10% finishes | 7 of 21                |\n| Median placement | 15.2%                  |\n| Best placement   | 1 — GIẢI GIAO LƯU CLUB |\n\n### By time class\n\n| Time class   |   Arenas |   W |   D |   L |   Points | Avg placement %   |\n|:-------------|---------:|----:|----:|----:|---------:|:------------------|\n| blitz        |        9 |  26 |   4 |  18 |        0 | 24.1%             |\n| bullet       |       10 |  27 |   2 |  32 |        0 | 27.1%             |\n| daily        |        1 |   1 |   0 |   3 |       19 | 4.8%              |\n| unknown      |        1 |  15 |   3 |   4 |       79 | 0.3%              |\n\n### Biggest fields\n\n| Arena                                   |   Players |   Placement |   Points | Finished   |\n|:----------------------------------------|----------:|------------:|---------:|:-----------|\n| 2022-chess-com-daily-chess-championship |     33633 |         110 |       79 |            |\n| Discord Việt Nam :)                     |       250 |          12 |       19 | 2023-08-16 |\n| 3|0 Blitz                               |       144 |           2 |        0 | 2025-10-03 |\n| 5|0 Blitz                               |        98 |          31 |        0 | 2021-12-28 |\n| 5|0 Blitz                               |        98 |          65 |        0 | 2022-01-05 |\n| 2|1 Bullet                              |        92 |          14 |        0 | 2022-01-12 |\n| 5|0 Blitz                               |        90 |          11 |        0 | 2022-01-05 |\n| 5|0 Blitz                               |        72 |           3 |        0 | 2021-12-25 |\n| 1|0 Bullet                              |        64 |          40 |        0 | 2021-12-27 |\n| 2|1 Bullet                              |        54 |          10 |        0 | 2021-12-25 |\n"
         }
       ]
     },

@@ -1,7 +1,6 @@
 ---
 title: 'chess.com Clubs (Python Version)'
-description:
-  'A Chess.com club portfolio — membership history, club sizes, activity and how each club's average rating compares to yours, from the public API.'
+description: 'A Chess.com club portfolio — membership history, club sizes, activity and how each club's average rating compares to yours, from the public API.'
 author: 'hieudoan'
 date: '2026-12-01'
 order: 6
@@ -267,12 +266,12 @@ print(json.dumps(summary, indent=2))
   "with_details": 5,
   "active": 2,
   "dormant": 3,
-  "total_members": 252583,
+  "total_members": 254365,
   "largest": {
     "name": "Chess.com Community",
-    "members": 205831
+    "members": 207579
   },
-  "generated": "2026-12-01T11:19:05+00:00"
+  "generated": "2026-12-03T01:03:40+00:00"
 }
 ```
 
@@ -314,13 +313,13 @@ print(json.dumps(clubs_table, indent=2))
     "name": "Chess.com Community",
     "slug": "chess-com-community",
     "url": "https://www.chess.com/club/chess-com-community",
-    "members": 205831,
+    "members": 207579,
     "size_rank": 1,
     "country": "XX",
     "avg_daily_rating": 0,
     "rating_delta": null,
     "created": "2023-05-18",
-    "last_activity": "2026-12-01",
+    "last_activity": "2026-12-02",
     "days_since_activity": 0,
     "admins": 17,
     "visibility": "public",
@@ -330,14 +329,14 @@ print(json.dumps(clubs_table, indent=2))
     "name": "Chess.com Developer Community",
     "slug": "chess-com-developer-community",
     "url": "https://www.chess.com/club/chess-com-developer-community",
-    "members": 23523,
+    "members": 23551,
     "size_rank": 2,
     "country": "XX",
     "avg_daily_rating": 867,
     "rating_delta": 406,
     "created": "2017-07-17",
     "last_activity": "2024-12-16",
-    "days_since_activity": 714,
+    "days_since_activity": 716,
     "admins": 6,
     "visibility": "public",
     "joined": "2023-01-19"
@@ -353,7 +352,7 @@ print(json.dumps(clubs_table, indent=2))
     "rating_delta": 229,
     "created": "2022-10-20",
     "last_activity": "2022-10-20",
-    "days_since_activity": 1503,
+    "days_since_activity": 1504,
     "admins": 1,
     "visibility": "private",
     "joined": "2022-10-20"
@@ -369,7 +368,7 @@ print(json.dumps(clubs_table, indent=2))
     "rating_delta": 332,
     "created": "2022-03-28",
     "last_activity": "2023-09-25",
-    "days_since_activity": 1162,
+    "days_since_activity": 1164,
     "admins": 2,
     "visibility": "public",
     "joined": "2022-09-13"
@@ -378,14 +377,14 @@ print(json.dumps(clubs_table, indent=2))
     "name": "Vietnam Group",
     "slug": "vietnam-group",
     "url": "https://www.chess.com/club/vietnam-group",
-    "members": 23039,
+    "members": 23045,
     "size_rank": 3,
     "country": "VN",
     "avg_daily_rating": 739,
     "rating_delta": 534,
     "created": "2009-01-06",
     "last_activity": "2026-10-22",
-    "days_since_activity": 39,
+    "days_since_activity": 41,
     "admins": 5,
     "visibility": "public",
     "joined": "2022-08-22"
@@ -515,14 +514,15 @@ print(out2)
 ```
 
 ```text
-/Users/hieudoan/git/github.com/hieudoanm/chess.com/packages/landing/mars/posts/python/data/redeyesdarknessmetaldrago_clubs.json
-/Users/hieudoan/git/github.com/hieudoanm/chess.com/packages/landing/mars/posts/python/data/redeyesdarknessmetaldrago_clubs_summary.json
+/Users/hieudoan/git/github.com/hieudoanm/chess.com/packages/landing/mars/posts/data/redeyesdarknessmetaldrago_clubs.json
+/Users/hieudoan/git/github.com/hieudoanm/chess.com/packages/landing/mars/posts/data/redeyesdarknessmetaldrago_clubs_summary.json
 ```
 
 ## Results summary
 
-A compact text recap of the headline numbers — useful when scanning the notebook
-output without opening the JSON payloads.
+The final cell prints a compact recap — headline metrics plus the key breakdown
+tables — as GitHub-flavoured markdown tables (via `pandas` `to_markdown`, which
+needs `tabulate`), so the exported post shows the numbers as real tables.
 
 ```python
 print(f"{canonical}: {len(rows)} clubs, {total_members:,} members total, {active} active")
@@ -530,11 +530,69 @@ if biggest:
     print(f"Largest: {biggest['m']['name']} "
           f"({(biggest['d'] or {}).get('members_count', 0):,} members, "
           f"avg daily {(biggest['d'] or {}).get('avg_daily_rating', 0)})")
+
+
+# --- Markdown recap (rendered as tables in the exported post) ---
+import pandas as pd
+
+def _pct(x):
+    return f"{x * 100:.1f}%" if x is not None else "-"
+
+print(f"\n### {canonical} — Clubs\n")
+headline = pd.DataFrame({
+    "Metric": ["Clubs", "With details", "Active (90d)", "Dormant",
+               "Total members", "Daily rating", "Largest club"],
+    "Value": [
+        f"{len(rows):,}",
+        f"{summary['with_details']:,}",
+        f"{active:,}",
+        f"{summary['dormant']:,}",
+        f"{total_members:,}",
+        daily_rating or "-",
+        f"{summary['largest']['name']} ({summary['largest']['members']:,} members)"
+        if summary["largest"] else "-",
+    ],
+})
+print(headline.to_markdown(index=False))
+
+if clubs_table:
+    ct = pd.DataFrame([
+        {"Club": c["name"], "Members": c["members"], "Rank": c["size_rank"],
+         "Country": c["country"] or "-",
+         "Avg daily": c["avg_daily_rating"] or "-",
+         "Δ vs you": (f"{c['rating_delta']:+d}"
+                      if c["rating_delta"] is not None else "-"),
+         "Last activity": c["last_activity"] or "-"}
+        for c in sorted(clubs_table, key=lambda c: c["size_rank"])[:15]])
+    print("\n### Top clubs by size\n")
+    print(ct.to_markdown(index=False))
 ```
 
 ```text
-redeyesdarknessmetaldrago: 5 clubs, 252,583 members total, 2 active
-Largest: Chess.com Community (205,831 members, avg daily 0)
+redeyesdarknessmetaldrago: 5 clubs, 254,365 members total, 2 active
+Largest: Chess.com Community (207,579 members, avg daily 0)
+
+### redeyesdarknessmetaldrago — Clubs
+
+| Metric        | Value                                 |
+|:--------------|:--------------------------------------|
+| Clubs         | 5                                     |
+| With details  | 5                                     |
+| Active (90d)  | 2                                     |
+| Dormant       | 3                                     |
+| Total members | 254,365                               |
+| Daily rating  | 1273                                  |
+| Largest club  | Chess.com Community (207,579 members) |
+
+### Top clubs by size
+
+| Club                          |   Members |   Rank | Country   | Avg daily   | Δ vs you   | Last activity   |
+|:------------------------------|----------:|-------:|:----------|:------------|:-----------|:----------------|
+| Chess.com Community           |    207579 |      1 | XX        | -           | -          | 2026-12-02      |
+| Chess.com Developer Community |     23551 |      2 | XX        | 867         | +406       | 2024-12-16      |
+| Vietnam Group                 |     23045 |      3 | VN        | 739         | +534       | 2026-10-22      |
+| Rapid chess club              |       167 |      4 | VN        | 941         | +332       | 2023-09-25      |
+| RMIT Chess Club Vietnam       |        23 |      5 | VN        | 1044        | +229       | 2022-10-20      |
 ```
 
 ## How it works

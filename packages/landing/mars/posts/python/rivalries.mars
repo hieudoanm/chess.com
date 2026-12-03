@@ -2,7 +2,15 @@
   "format_version": 2,
   "metadata": {
     "title": "chess.com - Rivalries",
-    "language": "python"
+    "language": "python",
+    "frontmatter": {
+      "author": "hieudoan",
+      "date": "2026-11-29",
+      "description": "Who a Chess.com player faces the most — most played opponents, dead heats, best scores, and worst matchups, computed from the public API.",
+      "order": "1",
+      "tags": "['chess', 'mini-apps', 'mars', 'python', 'chess.com']",
+      "title": "chess.com Rivalries (Python Version)"
+    }
   },
   "cells": [
     {
@@ -148,7 +156,7 @@
       "outputs": [
         {
           "type": "text",
-          "text": "RedEyesDarknessMetalDrago: 54 archives\n"
+          "text": "RedEyesDarknessMetalDrago: 55 archives\n"
         }
       ]
     },
@@ -190,7 +198,7 @@
       "outputs": [
         {
           "type": "text",
-          "text": "RedEyesDarknessMetalDrago: 40867 games total\n"
+          "text": "RedEyesDarknessMetalDrago: 40974 games total\n"
         }
       ]
     },
@@ -225,7 +233,7 @@
       "outputs": [
         {
           "type": "text",
-          "text": "(24696, 1059)"
+          "text": "(24730, 1066)"
         }
       ]
     },
@@ -267,20 +275,20 @@
     {
       "id": "cell-33",
       "cell_type": "markdown",
-      "source": "## Results summary\n\nText recap of the headline rivalries for quick scanning.",
+      "source": "## Results summary\n\nThe final cell prints a compact recap — headline metrics plus the key\nbreakdown tables — as GitHub-flavoured markdown tables (via `pandas`\n`to_markdown`, which needs `tabulate`), so the exported post shows the\nnumbers as real tables.",
       "metadata": {},
       "outputs": []
     },
     {
       "id": "cell-34",
       "cell_type": "code",
-      "source": "print(f\"{USER}: {payload['opponents']} distinct opponents, \"\n      f\"{len(games):,} games\")\nprint(\"\\nCallouts:\")\nfor label, o in [(\"Most played\", payload[\"most_played\"]),\n                 (\"Dead heat\", payload[\"dead_heat\"]),\n                 (\"Beat me most\", payload[\"beat_me_most\"])]:\n    if o:\n        print(f\"  {label:14} {o['opponent']:24} \"\n              f\"{o['games']:>3}g  score {o['score'] * 100:5.1f}%\")\nprint(\"\\nI score against them most (top 5):\")\nfor o in payload[\"best\"][:5]:\n    print(f\"  {o['score'] * 100:5.1f}%  ({o['games']:>3}g)  {o['opponent']}\")\nprint(\"\\nThey score against me most (top 5):\")\nfor o in payload[\"worst\"][:5]:\n    print(f\"  {o['score'] * 100:5.1f}%  ({o['games']:>3}g)  {o['opponent']}\")",
+      "source": "print(f\"{USER}: {payload['opponents']} distinct opponents, \"\n      f\"{len(games):,} games\")\nprint(\"\\nCallouts:\")\nfor label, o in [(\"Most played\", payload[\"most_played\"]),\n                 (\"Dead heat\", payload[\"dead_heat\"]),\n                 (\"Beat me most\", payload[\"beat_me_most\"])]:\n    if o:\n        print(f\"  {label:14} {o['opponent']:24} \"\n              f\"{o['games']:>3}g  score {o['score'] * 100:5.1f}%\")\nprint(\"\\nI score against them most (top 5):\")\nfor o in payload[\"best\"][:5]:\n    print(f\"  {o['score'] * 100:5.1f}%  ({o['games']:>3}g)  {o['opponent']}\")\nprint(\"\\nThey score against me most (top 5):\")\nfor o in payload[\"worst\"][:5]:\n    print(f\"  {o['score'] * 100:5.1f}%  ({o['games']:>3}g)  {o['opponent']}\")\n\n# --- Markdown recap (rendered as tables in the exported post) ---\nimport pandas as pd\n\ndef _pct(x):\n    return f\"{x * 100:.1f}%\" if x is not None else \"-\"\n\nprint(f\"\\n### {USER} — Rivalries\\n\")\nprint(f\"{payload['opponents']:,} distinct opponents across {len(games):,} games\\n\")\n\ndef _opp_row(o):\n    return {\"Opponent\": o[\"opponent\"], \"Games\": o[\"games\"],\n            \"W\": o[\"wins\"], \"D\": o[\"draws\"], \"L\": o[\"losses\"],\n            \"Score\": _pct(o[\"score\"]),\n            \"First\": o.get(\"first_date\") or \"-\",\n            \"Last\": o.get(\"last_date\") or \"-\"}\n\ncards = [{\"Card\": label, \"Opponent\": o[\"opponent\"], \"Games\": o[\"games\"],\n          \"Score\": _pct(o[\"score\"])}\n         for label, o in [(\"Most played\", payload[\"most_played\"]),\n                          (\"Dead heat\", payload[\"dead_heat\"]),\n                          (\"Beat me most\", payload[\"beat_me_most\"])] if o]\nif cards:\n    print(\"### Callouts\\n\")\n    print(pd.DataFrame(cards).to_markdown(index=False))\n\nif payload[\"best\"]:\n    print(\"\\n### I score against them most\\n\")\n    print(pd.DataFrame([_opp_row(o) for o in payload[\"best\"][:10]])\n          .to_markdown(index=False))\nif payload[\"worst\"]:\n    print(\"\\n### They score against me most\\n\")\n    print(pd.DataFrame([_opp_row(o) for o in payload[\"worst\"][:10]])\n          .to_markdown(index=False))\n",
       "metadata": {},
       "execution_count": 16,
       "outputs": [
         {
           "type": "text",
-          "text": "RedEyesDarknessMetalDrago: 24696 distinct opponents, 40,867 games\n\nCallouts:\n  Most played    wannabeeplayer            62g  score  76.6%\n  Dead heat      Tham4242                  27g  score  50.0%\n  Beat me most   ashwinikumar1081           8g  score   0.0%\n\nI score against them most (top 5):\n  100.0%  ( 12g)  BigMac9011\n  100.0%  (  8g)  astgmtmr\n  100.0%  (  8g)  Jay8877\n  100.0%  (  6g)  jrphoner\n  100.0%  (  6g)  Melvin01\n\nThey score against me most (top 5):\n    0.0%  (  8g)  ashwinikumar1081\n    0.0%  (  8g)  L8_Blooming_CHESS_Prodigy\n    0.0%  (  7g)  davidammi\n    0.0%  (  6g)  Alex_kot\n    0.0%  (  6g)  bekim009\n"
+          "text": "RedEyesDarknessMetalDrago: 24730 distinct opponents, 40,974 games\n\nCallouts:\n  Most played    wannabeeplayer            62g  score  76.6%\n  Dead heat      Tham4242                  27g  score  50.0%\n  Beat me most   ashwinikumar1081           8g  score   0.0%\n\nI score against them most (top 5):\n  100.0%  ( 12g)  BigMac9011\n  100.0%  (  8g)  astgmtmr\n  100.0%  (  8g)  Jay8877\n  100.0%  (  6g)  jrphoner\n  100.0%  (  6g)  Melvin01\n\nThey score against me most (top 5):\n    0.0%  (  8g)  ashwinikumar1081\n    0.0%  (  8g)  L8_Blooming_CHESS_Prodigy\n    0.0%  (  7g)  bekim009\n    0.0%  (  7g)  davidammi\n    0.0%  (  6g)  Alex_kot\n\n### RedEyesDarknessMetalDrago — Rivalries\n\n24,730 distinct opponents across 40,974 games\n\n### Callouts\n\n| Card         | Opponent         |   Games | Score   |\n|:-------------|:-----------------|--------:|:--------|\n| Most played  | wannabeeplayer   |      62 | 76.6%   |\n| Dead heat    | Tham4242         |      27 | 50.0%   |\n| Beat me most | ashwinikumar1081 |       8 | 0.0%    |\n\n### I score against them most\n\n| Opponent      |   Games |   W |   D |   L | Score   | First      | Last       |\n|:--------------|--------:|----:|----:|----:|:--------|:-----------|:-----------|\n| BigMac9011    |      12 |  12 |   0 |   0 | 100.0%  | 2022-12-24 | 2022-12-24 |\n| astgmtmr      |       8 |   8 |   0 |   0 | 100.0%  | 2021-10-14 | 2021-10-14 |\n| Jay8877       |       8 |   8 |   0 |   0 | 100.0%  | 2021-10-15 | 2021-10-15 |\n| jrphoner      |       6 |   6 |   0 |   0 | 100.0%  | 2025-08-20 | 2026-08-17 |\n| Melvin01      |       6 |   6 |   0 |   0 | 100.0%  | 2023-04-10 | 2023-04-10 |\n| sambhav       |       6 |   6 |   0 |   0 | 100.0%  | 2022-03-17 | 2022-07-03 |\n| shrish2020    |       6 |   6 |   0 |   0 | 100.0%  | 2022-04-21 | 2023-02-21 |\n| 1chidi        |       5 |   5 |   0 |   0 | 100.0%  | 2022-06-07 | 2022-10-10 |\n| Crocodile2025 |       5 |   5 |   0 |   0 | 100.0%  | 2025-08-21 | 2026-09-13 |\n| pdx4343       |       5 |   5 |   0 |   0 | 100.0%  | 2022-03-31 | 2023-01-11 |\n\n### They score against me most\n\n| Opponent                  |   Games |   W |   D |   L | Score   | First      | Last       |\n|:--------------------------|--------:|----:|----:|----:|:--------|:-----------|:-----------|\n| ashwinikumar1081          |       8 |   0 |   0 |   8 | 0.0%    | 2022-10-06 | 2023-07-25 |\n| L8_Blooming_CHESS_Prodigy |       8 |   0 |   0 |   8 | 0.0%    | 2026-04-18 | 2026-09-14 |\n| bekim009                  |       7 |   0 |   0 |   7 | 0.0%    | 2025-04-27 | 2026-12-02 |\n| davidammi                 |       7 |   0 |   0 |   7 | 0.0%    | 2024-07-24 | 2026-11-24 |\n| Alex_kot                  |       6 |   0 |   0 |   6 | 0.0%    | 2025-08-23 | 2026-02-24 |\n| studenteyasmin            |       6 |   0 |   0 |   6 | 0.0%    | 2022-04-21 | 2022-12-25 |\n| Amnay86                   |       5 |   0 |   0 |   5 | 0.0%    | 2026-06-03 | 2026-11-14 |\n| anandpaxon                |       5 |   0 |   0 |   5 | 0.0%    | 2024-01-22 | 2026-04-06 |\n| denreyyyyy                |       5 |   0 |   0 |   5 | 0.0%    | 2026-07-06 | 2026-07-15 |\n| Dexo_Chess                |       5 |   0 |   0 |   5 | 0.0%    | 2026-03-06 | 2026-06-04 |\n"
         }
       ]
     },

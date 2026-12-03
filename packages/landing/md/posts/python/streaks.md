@@ -126,7 +126,7 @@ print(f"Archives to scan: {len(archives)}")
 
 ```text
 Player: redeyesdarknessmetaldrago (Hieu Doan)
-Archives to scan: 54
+Archives to scan: 55
 ```
 
 ## Scan archives into day buckets
@@ -189,8 +189,8 @@ print(f"Active days: {len(sorted_days):,}")
 ```
 
 ```text
-Games analysed: 40,924
-Active days: 1,264
+Games analysed: 40,974
+Active days: 1,266
 ```
 
 ## Streaks and gaps
@@ -247,9 +247,9 @@ print(json.dumps(streaks, indent=2))
 ```text
 {
   "current": {
-    "days": 22,
+    "days": 24,
     "alive": true,
-    "last_active": "2026-11-30"
+    "last_active": "2026-12-02"
   },
   "longest": {
     "start": "2026-03-27",
@@ -292,11 +292,11 @@ print(json.dumps(volume, indent=2))
 
 ```text
 {
-  "games": 40924,
-  "rated": 40914,
+  "games": 40974,
+  "rated": 40964,
   "casual": 10,
-  "active_days": 1264,
-  "span_days": 1875,
+  "active_days": 1266,
+  "span_days": 1877,
   "games_per_active_day": 32.4,
   "active_day_pct": 67.4,
   "busiest_day": {
@@ -335,8 +335,8 @@ print(json.dumps(rhythm, indent=2))
 {
   "by_weekday": {
     "Mon": 6905,
-    "Tue": 5795,
-    "Wed": 5661,
+    "Tue": 5834,
+    "Wed": 5672,
     "Thu": 6804,
     "Fri": 5981,
     "Sat": 5467,
@@ -356,17 +356,17 @@ print(json.dumps(rhythm, indent=2))
     "10": 3642,
     "11": 2790,
     "12": 2626,
-    "13": 2407,
+    "13": 2408,
     "14": 2006,
     "15": 1379,
     "16": 1228,
     "17": 724,
     "18": 611,
-    "19": 528,
+    "19": 535,
     "20": 272,
-    "21": 186,
-    "22": 135,
-    "23": 117
+    "21": 194,
+    "22": 166,
+    "23": 120
   },
   "by_month": {
     "2021-10": 503,
@@ -422,7 +422,8 @@ print(json.dumps(rhythm, indent=2))
     "2026-08": 1273,
     "2026-09": 984,
     "2026-10": 1722,
-    "2026-11": 1131
+    "2026-11": 1131,
+    "2026-12": 50
   }
 }
 ```
@@ -457,14 +458,14 @@ print(json.dumps(speed_by_weekday, indent=2))
     "-": 15
   },
   "Tue": {
-    "bullet": 4987,
+    "bullet": 5026,
     "blitz": 694,
     "rapid": 104,
     "daily": 0,
     "-": 10
   },
   "Wed": {
-    "bullet": 4790,
+    "bullet": 4801,
     "blitz": 827,
     "rapid": 35,
     "daily": 0,
@@ -577,14 +578,15 @@ print(out2)
 ```
 
 ```text
-/Users/hieudoan/git/github.com/hieudoanm/chess.com/packages/landing/mars/posts/python/data/redeyesdarknessmetaldrago_streaks.json
-/Users/hieudoan/git/github.com/hieudoanm/chess.com/packages/landing/mars/posts/python/data/redeyesdarknessmetaldrago_streaks_summary.json
+/Users/hieudoan/git/github.com/hieudoanm/chess.com/packages/landing/mars/posts/data/redeyesdarknessmetaldrago_streaks.json
+/Users/hieudoan/git/github.com/hieudoanm/chess.com/packages/landing/mars/posts/data/redeyesdarknessmetaldrago_streaks_summary.json
 ```
 
 ## Results summary
 
-A compact text recap — games, active days, current/longest streak and the
-busiest day — for scanning notebook output without opening the JSON payloads.
+The final cell prints a compact recap — headline metrics plus the key breakdown
+tables — as GitHub-flavoured markdown tables (via `pandas` `to_markdown`, which
+needs `tabulate`), so the exported post shows the numbers as real tables.
 
 ```python
 print(f"{canonical}: {total_games:,} games over {active_days:,} active days "
@@ -598,13 +600,135 @@ if longest:
     print(f"Longest streak: {longest['days']} days ({lj['start']} → {lj['end']})")
 if busiest_day is not None:
     print(f"Busiest day: {fmt_date(busiest_day * 86400)} ({busiest_games:,} games)")
+
+
+# --- Markdown recap (rendered as tables in the exported post) ---
+import pandas as pd
+
+def _pct(x):
+    return f"{x * 100:.1f}%" if x is not None else "-"
+
+print(f"\n### {canonical} — Streaks\n")
+print(pd.DataFrame({
+    "Metric": ["Games", "Active days", "Day-span coverage",
+               "Games / active day", "Current streak", "Longest streak",
+               "Longest gap", "Busiest day"],
+    "Value": [
+        f"{total_games:,}", f"{active_days:,}",
+        f"{volume['active_day_pct']:.1f}%", volume["games_per_active_day"],
+        (f"{current['days']}d"
+         f"{' (alive)' if current['alive'] else ' (broken)'}")
+        if current else "-",
+        (f"{longest['days']}d ({run_json(longest)['start']} → "
+         f"{run_json(longest)['end']})") if longest else "-",
+        f"{streaks['longest_gap_days']:,}d",
+        (f"{fmt_date(busiest_day * 86400)} ({busiest_games:,} games)"
+         if busiest_day is not None else "-"),
+    ],
+}).to_markdown(index=False))
+
+wd = pd.DataFrame([{"Weekday": d, "Games": rhythm["by_weekday"][d]}
+                   for d in rhythm["by_weekday"]])
+print("\n### Games by weekday (UTC)\n")
+print(wd.to_markdown(index=False))
+
+if rhythm["by_month"]:
+    mo = pd.DataFrame([{"Month": m, "Games": rhythm["by_month"][m]}
+                       for m in rhythm["by_month"]])
+    print("\n### Games by month (UTC)\n")
+    print(mo.to_markdown(index=False))
 ```
 
 ```text
-redeyesdarknessmetaldrago: 40,924 games over 1,264 active days (67.4% of 1,875-day span)
-Current streak: 22 days (alive)
+redeyesdarknessmetaldrago: 40,974 games over 1,266 active days (67.4% of 1,877-day span)
+Current streak: 24 days (alive)
 Longest streak: 148 days (2026-03-27 → 2026-08-21)
 Busiest day: 2023-12-25 (218 games)
+
+### redeyesdarknessmetaldrago — Streaks
+
+| Metric             | Value                          |
+|:-------------------|:-------------------------------|
+| Games              | 40,974                         |
+| Active days        | 1,266                          |
+| Day-span coverage  | 67.4%                          |
+| Games / active day | 32.4                           |
+| Current streak     | 24d (alive)                    |
+| Longest streak     | 148d (2026-03-27 → 2026-08-21) |
+| Longest gap        | 172d                           |
+| Busiest day        | 2023-12-25 (218 games)         |
+
+### Games by weekday (UTC)
+
+| Weekday   |   Games |
+|:----------|--------:|
+| Mon       |    6905 |
+| Tue       |    5834 |
+| Wed       |    5672 |
+| Thu       |    6804 |
+| Fri       |    5981 |
+| Sat       |    5467 |
+| Sun       |    4311 |
+
+### Games by month (UTC)
+
+| Month   |   Games |
+|:--------|--------:|
+| 2021-10 |     503 |
+| 2021-11 |     381 |
+| 2021-12 |    1004 |
+| 2022-01 |    1058 |
+| 2022-02 |     443 |
+| 2022-03 |     377 |
+| 2022-04 |     760 |
+| 2022-05 |     781 |
+| 2022-06 |    1580 |
+| 2022-07 |     487 |
+| 2022-08 |     882 |
+| 2022-09 |    1017 |
+| 2022-10 |     861 |
+| 2022-11 |     242 |
+| 2022-12 |     457 |
+| 2023-01 |    1115 |
+| 2023-02 |     614 |
+| 2023-03 |     383 |
+| 2023-04 |     579 |
+| 2023-05 |     493 |
+| 2023-06 |     350 |
+| 2023-07 |     743 |
+| 2023-08 |    1038 |
+| 2023-09 |     515 |
+| 2023-10 |       1 |
+| 2023-11 |      77 |
+| 2023-12 |    1444 |
+| 2024-01 |    1216 |
+| 2024-07 |      11 |
+| 2024-08 |      33 |
+| 2024-09 |     110 |
+| 2024-10 |      25 |
+| 2025-02 |     347 |
+| 2025-03 |     849 |
+| 2025-04 |     835 |
+| 2025-05 |     404 |
+| 2025-06 |     121 |
+| 2025-07 |     250 |
+| 2025-08 |     791 |
+| 2025-09 |    1370 |
+| 2025-10 |     703 |
+| 2025-11 |     800 |
+| 2025-12 |    1210 |
+| 2026-01 |     609 |
+| 2026-02 |    1270 |
+| 2026-03 |     421 |
+| 2026-04 |    1058 |
+| 2026-05 |     829 |
+| 2026-06 |    2578 |
+| 2026-07 |    1789 |
+| 2026-08 |    1273 |
+| 2026-09 |     984 |
+| 2026-10 |    1722 |
+| 2026-11 |    1131 |
+| 2026-12 |      50 |
 ```
 
 ## How it works

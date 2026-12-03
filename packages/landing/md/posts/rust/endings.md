@@ -1,7 +1,6 @@
 ---
 title: 'chess.com Endings (Rust Version)'
-description:
-  'How games end — checkmates, resignations, flags and every draw reason — across a player's archive, from the public chess.com API.'
+description: 'How games end — checkmates, resignations, flags and every draw reason — across a player's archive, from the public chess.com API.'
 author: 'hieudoan'
 date: '2026-12-01'
 order: 10
@@ -243,7 +242,7 @@ println!("Archives to scan: {}", archives.len());
 
 ```text
 Player: redeyesdarknessmetaldrago (Hieu Doan)
-Archives to scan: 54
+Archives to scan: 55
 ```
 
 ## Scan archives into ending records
@@ -348,7 +347,7 @@ where
 
 ```text
 Player: redeyesdarknessmetaldrago (Hieu Doan)
-Archives to scan: 54
+Archives to scan: 55
 ```
 
 ## Aggregate all endings
@@ -390,19 +389,19 @@ println!("{}", serde_json::to_string_pretty(&by_method_json).unwrap());
 
 ```text
 Player: redeyesdarknessmetaldrago (Hieu Doan)
-Archives to scan: 54
-Games analysed: 40924
+Archives to scan: 55
+Games analysed: 40974
 {
   "mate": {
-    "games": 7236,
+    "games": 7247,
     "pct": 17.7
   },
   "resign": {
-    "games": 16292,
+    "games": 16304,
     "pct": 39.8
   },
   "flag": {
-    "games": 13917,
+    "games": 13941,
     "pct": 34.0
   },
   "abandon": {
@@ -414,7 +413,7 @@ Games analysed: 40924
     "pct": 0.3
   },
   "repetition": {
-    "games": 1617,
+    "games": 1620,
     "pct": 4.0
   },
   "insufficient": {
@@ -479,19 +478,19 @@ println!("{}", serde_json::to_string_pretty(&outcomes_json).unwrap());
 
 ```text
 Player: redeyesdarknessmetaldrago (Hieu Doan)
-Archives to scan: 54
-Games analysed: 40924
+Archives to scan: 55
+Games analysed: 40974
 {
   "mate": {
-    "games": 7236,
+    "games": 7247,
     "pct": 17.7
   },
   "resign": {
-    "games": 16292,
+    "games": 16304,
     "pct": 39.8
   },
   "flag": {
-    "games": 13917,
+    "games": 13941,
     "pct": 34.0
   },
   "abandon": {
@@ -503,7 +502,7 @@ Games analysed: 40924
     "pct": 0.3
   },
   "repetition": {
-    "games": 1617,
+    "games": 1620,
     "pct": 4.0
   },
   "insufficient": {
@@ -525,18 +524,18 @@ Games analysed: 40924
 }
 {
   "win": {
-    "games": 19923,
+    "games": 19952,
     "methods": {
       "flag": {
-        "games": 9216,
+        "games": 9231,
         "pct": 46.3
       },
       "resign": {
-        "games": 6800,
+        "games": 6806,
         "pct": 34.1
       },
       "mate": {
-        "games": 3631,
+        "games": 3639,
         "pct": 18.2
       },
       "abandon": {
@@ -546,18 +545,18 @@ Games analysed: 40924
     }
   },
   "loss": {
-    "games": 17879,
+    "games": 17897,
     "methods": {
       "resign": {
-        "games": 9492,
+        "games": 9498,
         "pct": 53.1
       },
       "flag": {
-        "games": 4701,
+        "games": 4710,
         "pct": 26.3
       },
       "mate": {
-        "games": 3605,
+        "games": 3608,
         "pct": 20.2
       },
       "abandon": {
@@ -571,10 +570,10 @@ Games analysed: 40924
     }
   },
   "draw": {
-    "games": 3122,
+    "games": 3125,
     "methods": {
       "repetition": {
-        "games": 1617,
+        "games": 1620,
         "pct": 51.8
       },
       "flag_vs_material": {
@@ -587,7 +586,7 @@ Games analysed: 40924
       },
       "stalemate": {
         "games": 317,
-        "pct": 10.2
+        "pct": 10.1
       },
       "agree": {
         "games": 111,
@@ -654,19 +653,19 @@ println!("{}", serde_json::to_string_pretty(&by_color).unwrap());
 
 ```text
 Player: redeyesdarknessmetaldrago (Hieu Doan)
-Archives to scan: 54
-Games analysed: 40924
+Archives to scan: 55
+Games analysed: 40974
 {
   "mate": {
-    "games": 7236,
+    "games": 7247,
     "pct": 17.7
   },
   "resign": {
-    "games": 16292,
+    "games": 16304,
     "pct": 39.8
   },
   "flag": {
-    "games": 13917,
+    "games": 13941,
     "pct": 34.0
   },
   "abandon": {
@@ -678,7 +677,7 @@ Games analysed: 40924
     "pct": 0.3
   },
   "repetition": {
-    "games": 1617,
+    "games": 1620,
     "pct": 4.0
   },
   "insufficient": {
@@ -700,18 +699,18 @@ Games analysed: 40924
 }
 {
   "win": {
-    "games": 19923,
+    "games": 19952,
     "methods": {
       "flag": {
-        "games": 9216,
+        "games": 9231,
         "pct": 46.3
       },
       "resign": {
-        "games": 6800,
+        "games": 6806,
         "pct": 34.1
       },
       "mate": {
-        "games": 3631,
+        "games": 3639,
         "pct": 18.2
       },
       "abandon": {
@@ -721,18 +720,18 @@ Games analysed: 40924
     }
   },
   "loss": {
-    "games": 17879,
+    "games": 17897,
     "methods": {
       "resign": {
-        "games": 9492,
+        "games": 9498,
         "pct": 53.1
       },
       "flag": {
-        "games": 4701,
+        "games": 4710,
         "pct": 26.3
       },
       "mate": {
-        "games": 3605,
+        "games": 3608,
         "pct": 20.2
       },
       "abandon": {
@@ -746,10 +745,10 @@ Games analysed: 40924
     }
   },
   "draw": {
-    "games": 3122,
+    "games": 3125,
     "methods": {
       "repetition": {
-        "games": 1617,
+        "games": 1620,
         "pct": 51.8
       },
       "flag_vs_material": {
@@ -762,7 +761,7 @@ Games analysed: 40924
       },
       "stalemate": {
         "games": 317,
-        "pct": 10.2
+        "pct": 10.1
       },
       "agree": {
         "games": 111,
@@ -773,22 +772,22 @@ Games analysed: 40924
 }
 {
   "bullet": {
-    "games": 33377,
+    "games": 33427,
     "methods": {
       "flag": {
-        "games": 12751,
+        "games": 12775,
         "pct": 38.2
       },
       "resign": {
-        "games": 12083,
+        "games": 12095,
         "pct": 36.2
       },
       "mate": {
-        "games": 5967,
+        "games": 5978,
         "pct": 17.9
       },
       "repetition": {
-        "games": 1167,
+        "games": 1170,
         "pct": 3.5
       },
       "flag_vs_material": {
@@ -952,22 +951,22 @@ Games analysed: 40924
 }
 {
   "white": {
-    "games": 20459,
+    "games": 20484,
     "methods": {
       "resign": {
-        "games": 8143,
+        "games": 8149,
         "pct": 39.8
       },
       "flag": {
-        "games": 6958,
+        "games": 6971,
         "pct": 34.0
       },
       "mate": {
-        "games": 3543,
+        "games": 3547,
         "pct": 17.3
       },
       "repetition": {
-        "games": 904,
+        "games": 906,
         "pct": 4.4
       },
       "flag_vs_material": {
@@ -997,27 +996,27 @@ Games analysed: 40924
     }
   },
   "black": {
-    "games": 20465,
+    "games": 20490,
     "methods": {
       "resign": {
-        "games": 8149,
+        "games": 8155,
         "pct": 39.8
       },
       "flag": {
-        "games": 6959,
+        "games": 6970,
         "pct": 34.0
       },
       "mate": {
-        "games": 3693,
-        "pct": 18.0
+        "games": 3700,
+        "pct": 18.1
       },
       "repetition": {
-        "games": 713,
+        "games": 714,
         "pct": 3.5
       },
       "flag_vs_material": {
         "games": 297,
-        "pct": 1.5
+        "pct": 1.4
       },
       "insufficient": {
         "games": 249,
@@ -1076,19 +1075,19 @@ println!("{}", serde_json::to_string_pretty(&signature).unwrap());
 
 ```text
 Player: redeyesdarknessmetaldrago (Hieu Doan)
-Archives to scan: 54
-Games analysed: 40924
+Archives to scan: 55
+Games analysed: 40974
 {
   "mate": {
-    "games": 7236,
+    "games": 7247,
     "pct": 17.7
   },
   "resign": {
-    "games": 16292,
+    "games": 16304,
     "pct": 39.8
   },
   "flag": {
-    "games": 13917,
+    "games": 13941,
     "pct": 34.0
   },
   "abandon": {
@@ -1100,7 +1099,7 @@ Games analysed: 40924
     "pct": 0.3
   },
   "repetition": {
-    "games": 1617,
+    "games": 1620,
     "pct": 4.0
   },
   "insufficient": {
@@ -1122,18 +1121,18 @@ Games analysed: 40924
 }
 {
   "win": {
-    "games": 19923,
+    "games": 19952,
     "methods": {
       "flag": {
-        "games": 9216,
+        "games": 9231,
         "pct": 46.3
       },
       "resign": {
-        "games": 6800,
+        "games": 6806,
         "pct": 34.1
       },
       "mate": {
-        "games": 3631,
+        "games": 3639,
         "pct": 18.2
       },
       "abandon": {
@@ -1143,18 +1142,18 @@ Games analysed: 40924
     }
   },
   "loss": {
-    "games": 17879,
+    "games": 17897,
     "methods": {
       "resign": {
-        "games": 9492,
+        "games": 9498,
         "pct": 53.1
       },
       "flag": {
-        "games": 4701,
+        "games": 4710,
         "pct": 26.3
       },
       "mate": {
-        "games": 3605,
+        "games": 3608,
         "pct": 20.2
       },
       "abandon": {
@@ -1168,10 +1167,10 @@ Games analysed: 40924
     }
   },
   "draw": {
-    "games": 3122,
+    "games": 3125,
     "methods": {
       "repetition": {
-        "games": 1617,
+        "games": 1620,
         "pct": 51.8
       },
       "flag_vs_material": {
@@ -1184,7 +1183,7 @@ Games analysed: 40924
       },
       "stalemate": {
         "games": 317,
-        "pct": 10.2
+        "pct": 10.1
       },
       "agree": {
         "games": 111,
@@ -1195,22 +1194,22 @@ Games analysed: 40924
 }
 {
   "bullet": {
-    "games": 33377,
+    "games": 33427,
     "methods": {
       "flag": {
-        "games": 12751,
+        "games": 12775,
         "pct": 38.2
       },
       "resign": {
-        "games": 12083,
+        "games": 12095,
         "pct": 36.2
       },
       "mate": {
-        "games": 5967,
+        "games": 5978,
         "pct": 17.9
       },
       "repetition": {
-        "games": 1167,
+        "games": 1170,
         "pct": 3.5
       },
       "flag_vs_material": {
@@ -1374,22 +1373,22 @@ Games analysed: 40924
 }
 {
   "white": {
-    "games": 20459,
+    "games": 20484,
     "methods": {
       "resign": {
-        "games": 8143,
+        "games": 8149,
         "pct": 39.8
       },
       "flag": {
-        "games": 6958,
+        "games": 6971,
         "pct": 34.0
       },
       "mate": {
-        "games": 3543,
+        "games": 3547,
         "pct": 17.3
       },
       "repetition": {
-        "games": 904,
+        "games": 906,
         "pct": 4.4
       },
       "flag_vs_material": {
@@ -1419,27 +1418,27 @@ Games analysed: 40924
     }
   },
   "black": {
-    "games": 20465,
+    "games": 20490,
     "methods": {
       "resign": {
-        "games": 8149,
+        "games": 8155,
         "pct": 39.8
       },
       "flag": {
-        "games": 6959,
+        "games": 6970,
         "pct": 34.0
       },
       "mate": {
-        "games": 3693,
-        "pct": 18.0
+        "games": 3700,
+        "pct": 18.1
       },
       "repetition": {
-        "games": 713,
+        "games": 714,
         "pct": 3.5
       },
       "flag_vs_material": {
         "games": 297,
-        "pct": 1.5
+        "pct": 1.4
       },
       "insufficient": {
         "games": 249,
@@ -1467,27 +1466,27 @@ Games analysed: 40924
 [
   {
     "method": "mate",
-    "date": "2026-11-30",
+    "date": "2026-12-02",
     "outcome": "loss",
     "speed": "bullet",
-    "color": "white",
-    "url": "https://www.chess.com/game/live/188397839770"
+    "color": "black",
+    "url": "https://www.chess.com/game/live/188571227806"
   },
   {
     "method": "resign",
-    "date": "2026-11-30",
+    "date": "2026-12-02",
     "outcome": "loss",
     "speed": "bullet",
     "color": "black",
-    "url": "https://www.chess.com/game/live/188397970272"
+    "url": "https://www.chess.com/game/live/188576398002"
   },
   {
     "method": "flag",
-    "date": "2026-11-30",
-    "outcome": "loss",
+    "date": "2026-12-02",
+    "outcome": "win",
     "speed": "bullet",
-    "color": "black",
-    "url": "https://www.chess.com/game/live/188399186268"
+    "color": "white",
+    "url": "https://www.chess.com/game/live/188570194104"
   },
   {
     "method": "abandon",
@@ -1507,11 +1506,11 @@ Games analysed: 40924
   },
   {
     "method": "repetition",
-    "date": "2026-11-28",
+    "date": "2026-12-02",
     "outcome": "draw",
     "speed": "bullet",
     "color": "black",
-    "url": "https://www.chess.com/game/live/188253741042"
+    "url": "https://www.chess.com/game/live/188564705012"
   },
   {
     "method": "insufficient",
@@ -1573,19 +1572,19 @@ println!("{}", serde_json::to_string_pretty(&summary).unwrap());
 
 ```text
 Player: redeyesdarknessmetaldrago (Hieu Doan)
-Archives to scan: 54
-Games analysed: 40924
+Archives to scan: 55
+Games analysed: 40974
 {
   "mate": {
-    "games": 7236,
+    "games": 7247,
     "pct": 17.7
   },
   "resign": {
-    "games": 16292,
+    "games": 16304,
     "pct": 39.8
   },
   "flag": {
-    "games": 13917,
+    "games": 13941,
     "pct": 34.0
   },
   "abandon": {
@@ -1597,7 +1596,7 @@ Games analysed: 40924
     "pct": 0.3
   },
   "repetition": {
-    "games": 1617,
+    "games": 1620,
     "pct": 4.0
   },
   "insufficient": {
@@ -1619,18 +1618,18 @@ Games analysed: 40924
 }
 {
   "win": {
-    "games": 19923,
+    "games": 19952,
     "methods": {
       "flag": {
-        "games": 9216,
+        "games": 9231,
         "pct": 46.3
       },
       "resign": {
-        "games": 6800,
+        "games": 6806,
         "pct": 34.1
       },
       "mate": {
-        "games": 3631,
+        "games": 3639,
         "pct": 18.2
       },
       "abandon": {
@@ -1640,18 +1639,18 @@ Games analysed: 40924
     }
   },
   "loss": {
-    "games": 17879,
+    "games": 17897,
     "methods": {
       "resign": {
-        "games": 9492,
+        "games": 9498,
         "pct": 53.1
       },
       "flag": {
-        "games": 4701,
+        "games": 4710,
         "pct": 26.3
       },
       "mate": {
-        "games": 3605,
+        "games": 3608,
         "pct": 20.2
       },
       "abandon": {
@@ -1665,10 +1664,10 @@ Games analysed: 40924
     }
   },
   "draw": {
-    "games": 3122,
+    "games": 3125,
     "methods": {
       "repetition": {
-        "games": 1617,
+        "games": 1620,
         "pct": 51.8
       },
       "flag_vs_material": {
@@ -1681,7 +1680,7 @@ Games analysed: 40924
       },
       "stalemate": {
         "games": 317,
-        "pct": 10.2
+        "pct": 10.1
       },
       "agree": {
         "games": 111,
@@ -1692,22 +1691,22 @@ Games analysed: 40924
 }
 {
   "bullet": {
-    "games": 33377,
+    "games": 33427,
     "methods": {
       "flag": {
-        "games": 12751,
+        "games": 12775,
         "pct": 38.2
       },
       "resign": {
-        "games": 12083,
+        "games": 12095,
         "pct": 36.2
       },
       "mate": {
-        "games": 5967,
+        "games": 5978,
         "pct": 17.9
       },
       "repetition": {
-        "games": 1167,
+        "games": 1170,
         "pct": 3.5
       },
       "flag_vs_material": {
@@ -1829,15 +1828,15 @@ Games analysed: 40924
   "daily": {
     "games": 3,
     "methods": {
+      "abandon": {
+        "games": 1,
+        "pct": 33.3
+      },
       "mate": {
         "games": 1,
         "pct": 33.3
       },
       "resign": {
-        "games": 1,
-        "pct": 33.3
-      },
-      "abandon": {
         "games": 1,
         "pct": 33.3
       }
@@ -1871,22 +1870,22 @@ Games analysed: 40924
 }
 {
   "white": {
-    "games": 20459,
+    "games": 20484,
     "methods": {
       "resign": {
-        "games": 8143,
+        "games": 8149,
         "pct": 39.8
       },
       "flag": {
-        "games": 6958,
+        "games": 6971,
         "pct": 34.0
       },
       "mate": {
-        "games": 3543,
+        "games": 3547,
         "pct": 17.3
       },
       "repetition": {
-        "games": 904,
+        "games": 906,
         "pct": 4.4
       },
       "flag_vs_material": {
@@ -1916,27 +1915,27 @@ Games analysed: 40924
     }
   },
   "black": {
-    "games": 20465,
+    "games": 20490,
     "methods": {
       "resign": {
-        "games": 8149,
+        "games": 8155,
         "pct": 39.8
       },
       "flag": {
-        "games": 6959,
+        "games": 6970,
         "pct": 34.0
       },
       "mate": {
-        "games": 3693,
-        "pct": 18.0
+        "games": 3700,
+        "pct": 18.1
       },
       "repetition": {
-        "games": 713,
+        "games": 714,
         "pct": 3.5
       },
       "flag_vs_material": {
         "games": 297,
-        "pct": 1.5
+        "pct": 1.4
       },
       "insufficient": {
         "games": 249,
@@ -1964,27 +1963,27 @@ Games analysed: 40924
 [
   {
     "method": "mate",
-    "date": "2026-11-30",
+    "date": "2026-12-02",
     "outcome": "loss",
     "speed": "bullet",
-    "color": "white",
-    "url": "https://www.chess.com/game/live/188397839770"
+    "color": "black",
+    "url": "https://www.chess.com/game/live/188571227806"
   },
   {
     "method": "resign",
-    "date": "2026-11-30",
+    "date": "2026-12-02",
     "outcome": "loss",
     "speed": "bullet",
     "color": "black",
-    "url": "https://www.chess.com/game/live/188397970272"
+    "url": "https://www.chess.com/game/live/188576398002"
   },
   {
     "method": "flag",
-    "date": "2026-11-30",
-    "outcome": "loss",
+    "date": "2026-12-02",
+    "outcome": "win",
     "speed": "bullet",
-    "color": "black",
-    "url": "https://www.chess.com/game/live/188399186268"
+    "color": "white",
+    "url": "https://www.chess.com/game/live/188570194104"
   },
   {
     "method": "abandon",
@@ -2004,11 +2003,11 @@ Games analysed: 40924
   },
   {
     "method": "repetition",
-    "date": "2026-11-28",
+    "date": "2026-12-02",
     "outcome": "draw",
     "speed": "bullet",
     "color": "black",
-    "url": "https://www.chess.com/game/live/188253741042"
+    "url": "https://www.chess.com/game/live/188564705012"
   },
   {
     "method": "insufficient",
@@ -2045,22 +2044,22 @@ Games analysed: 40924
 ]
 {
   "player": "redeyesdarknessmetaldrago",
-  "games": 40924,
-  "wins": 19923,
-  "draws": 3122,
-  "losses": 17879,
+  "games": 40974,
+  "wins": 19952,
+  "draws": 3125,
+  "losses": 17897,
   "decisive_pct": 92.4,
   "top_methods": {
     "mate": {
-      "games": 7236,
+      "games": 7247,
       "pct": 17.7
     },
     "resign": {
-      "games": 16292,
+      "games": 16304,
       "pct": 39.8
     },
     "flag": {
-      "games": 13917,
+      "games": 13941,
       "pct": 34.0
     },
     "abandon": {
@@ -2072,7 +2071,7 @@ Games analysed: 40924
       "pct": 0.3
     },
     "repetition": {
-      "games": 1617,
+      "games": 1620,
       "pct": 4.0
     },
     "insufficient": {
@@ -2092,7 +2091,7 @@ Games analysed: 40924
       "pct": 0.0
     }
   },
-  "generated": "2026-12-01T11:01:38+00:00"
+  "generated": "2026-12-03T09:37:33+00:00"
 }
 ```
 
@@ -2138,19 +2137,19 @@ println!("{}", out2.display());
 
 ```text
 Player: redeyesdarknessmetaldrago (Hieu Doan)
-Archives to scan: 54
-Games analysed: 40924
+Archives to scan: 55
+Games analysed: 40974
 {
   "mate": {
-    "games": 7236,
+    "games": 7247,
     "pct": 17.7
   },
   "resign": {
-    "games": 16292,
+    "games": 16304,
     "pct": 39.8
   },
   "flag": {
-    "games": 13917,
+    "games": 13941,
     "pct": 34.0
   },
   "abandon": {
@@ -2162,7 +2161,7 @@ Games analysed: 40924
     "pct": 0.3
   },
   "repetition": {
-    "games": 1617,
+    "games": 1620,
     "pct": 4.0
   },
   "insufficient": {
@@ -2184,18 +2183,18 @@ Games analysed: 40924
 }
 {
   "win": {
-    "games": 19923,
+    "games": 19952,
     "methods": {
       "flag": {
-        "games": 9216,
+        "games": 9231,
         "pct": 46.3
       },
       "resign": {
-        "games": 6800,
+        "games": 6806,
         "pct": 34.1
       },
       "mate": {
-        "games": 3631,
+        "games": 3639,
         "pct": 18.2
       },
       "abandon": {
@@ -2205,18 +2204,18 @@ Games analysed: 40924
     }
   },
   "loss": {
-    "games": 17879,
+    "games": 17897,
     "methods": {
       "resign": {
-        "games": 9492,
+        "games": 9498,
         "pct": 53.1
       },
       "flag": {
-        "games": 4701,
+        "games": 4710,
         "pct": 26.3
       },
       "mate": {
-        "games": 3605,
+        "games": 3608,
         "pct": 20.2
       },
       "abandon": {
@@ -2230,10 +2229,10 @@ Games analysed: 40924
     }
   },
   "draw": {
-    "games": 3122,
+    "games": 3125,
     "methods": {
       "repetition": {
-        "games": 1617,
+        "games": 1620,
         "pct": 51.8
       },
       "flag_vs_material": {
@@ -2246,7 +2245,7 @@ Games analysed: 40924
       },
       "stalemate": {
         "games": 317,
-        "pct": 10.2
+        "pct": 10.1
       },
       "agree": {
         "games": 111,
@@ -2257,22 +2256,22 @@ Games analysed: 40924
 }
 {
   "bullet": {
-    "games": 33377,
+    "games": 33427,
     "methods": {
       "flag": {
-        "games": 12751,
+        "games": 12775,
         "pct": 38.2
       },
       "resign": {
-        "games": 12083,
+        "games": 12095,
         "pct": 36.2
       },
       "mate": {
-        "games": 5967,
+        "games": 5978,
         "pct": 17.9
       },
       "repetition": {
-        "games": 1167,
+        "games": 1170,
         "pct": 3.5
       },
       "flag_vs_material": {
@@ -2398,11 +2397,11 @@ Games analysed: 40924
         "games": 1,
         "pct": 33.3
       },
-      "abandon": {
+      "resign": {
         "games": 1,
         "pct": 33.3
       },
-      "resign": {
+      "abandon": {
         "games": 1,
         "pct": 33.3
       }
@@ -2436,22 +2435,22 @@ Games analysed: 40924
 }
 {
   "white": {
-    "games": 20459,
+    "games": 20484,
     "methods": {
       "resign": {
-        "games": 8143,
+        "games": 8149,
         "pct": 39.8
       },
       "flag": {
-        "games": 6958,
+        "games": 6971,
         "pct": 34.0
       },
       "mate": {
-        "games": 3543,
+        "games": 3547,
         "pct": 17.3
       },
       "repetition": {
-        "games": 904,
+        "games": 906,
         "pct": 4.4
       },
       "flag_vs_material": {
@@ -2481,27 +2480,27 @@ Games analysed: 40924
     }
   },
   "black": {
-    "games": 20465,
+    "games": 20490,
     "methods": {
       "resign": {
-        "games": 8149,
+        "games": 8155,
         "pct": 39.8
       },
       "flag": {
-        "games": 6959,
+        "games": 6970,
         "pct": 34.0
       },
       "mate": {
-        "games": 3693,
-        "pct": 18.0
+        "games": 3700,
+        "pct": 18.1
       },
       "repetition": {
-        "games": 713,
+        "games": 714,
         "pct": 3.5
       },
       "flag_vs_material": {
         "games": 297,
-        "pct": 1.5
+        "pct": 1.4
       },
       "insufficient": {
         "games": 249,
@@ -2529,27 +2528,27 @@ Games analysed: 40924
 [
   {
     "method": "mate",
-    "date": "2026-11-30",
+    "date": "2026-12-02",
     "outcome": "loss",
     "speed": "bullet",
-    "color": "white",
-    "url": "https://www.chess.com/game/live/188397839770"
+    "color": "black",
+    "url": "https://www.chess.com/game/live/188571227806"
   },
   {
     "method": "resign",
-    "date": "2026-11-30",
+    "date": "2026-12-02",
     "outcome": "loss",
     "speed": "bullet",
     "color": "black",
-    "url": "https://www.chess.com/game/live/188397970272"
+    "url": "https://www.chess.com/game/live/188576398002"
   },
   {
     "method": "flag",
-    "date": "2026-11-30",
-    "outcome": "loss",
+    "date": "2026-12-02",
+    "outcome": "win",
     "speed": "bullet",
-    "color": "black",
-    "url": "https://www.chess.com/game/live/188399186268"
+    "color": "white",
+    "url": "https://www.chess.com/game/live/188570194104"
   },
   {
     "method": "abandon",
@@ -2569,11 +2568,11 @@ Games analysed: 40924
   },
   {
     "method": "repetition",
-    "date": "2026-11-28",
+    "date": "2026-12-02",
     "outcome": "draw",
     "speed": "bullet",
     "color": "black",
-    "url": "https://www.chess.com/game/live/188253741042"
+    "url": "https://www.chess.com/game/live/188564705012"
   },
   {
     "method": "insufficient",
@@ -2610,22 +2609,22 @@ Games analysed: 40924
 ]
 {
   "player": "redeyesdarknessmetaldrago",
-  "games": 40924,
-  "wins": 19923,
-  "draws": 3122,
-  "losses": 17879,
+  "games": 40974,
+  "wins": 19952,
+  "draws": 3125,
+  "losses": 17897,
   "decisive_pct": 92.4,
   "top_methods": {
     "mate": {
-      "games": 7236,
+      "games": 7247,
       "pct": 17.7
     },
     "resign": {
-      "games": 16292,
+      "games": 16304,
       "pct": 39.8
     },
     "flag": {
-      "games": 13917,
+      "games": 13941,
       "pct": 34.0
     },
     "abandon": {
@@ -2637,7 +2636,7 @@ Games analysed: 40924
       "pct": 0.3
     },
     "repetition": {
-      "games": 1617,
+      "games": 1620,
       "pct": 4.0
     },
     "insufficient": {
@@ -2657,16 +2656,17 @@ Games analysed: 40924
       "pct": 0.0
     }
   },
-  "generated": "2026-12-01T11:01:48+00:00"
+  "generated": "2026-12-03T09:37:43+00:00"
 }
-/Users/hieudoan/git/github.com/hieudoanm/chess.com/packages/landing/mars/posts/rust/data/redeyesdarknessmetaldrago_endings.json
-/Users/hieudoan/git/github.com/hieudoanm/chess.com/packages/landing/mars/posts/rust/data/redeyesdarknessmetaldrago_endings_summary.json
+/Users/hieudoan/git/github.com/hieudoanm/chess.com/packages/landing/mars/posts/data/redeyesdarknessmetaldrago_endings.json
+/Users/hieudoan/git/github.com/hieudoanm/chess.com/packages/landing/mars/posts/data/redeyesdarknessmetaldrago_endings_summary.json
 ```
 
 ## Results summary
 
-A compact text recap — games, decisive rate, top three methods — for scanning
-notebook output without opening the JSON payloads.
+The final cell prints a compact recap — headline metrics plus the key breakdown
+tables — as GitHub-flavoured markdown pipe tables, so the exported post shows
+the numbers as real tables.
 
 ```rust
 println!(
@@ -2680,23 +2680,113 @@ for m in method_order.iter().take(5) {
         println!("  {}: {} ({:.1}%)", m, commas(*n), *n as f64 / total * 100.0);
     }
 }
+
+
+// --- Markdown recap (rendered as tables in the exported post) ---
+fn md_num(n: i64) -> String {
+    let s = n.to_string();
+    let mut out = String::new();
+    for (i, c) in s.chars().enumerate() {
+        if i > 0 && (s.len() - i) % 3 == 0 {
+            out.push(',');
+        }
+        out.push(c);
+    }
+    out
+}
+
+fn md_table(headers: &[&str], rows: &[Vec<String>]) -> String {
+    let mut s = String::new();
+    s.push_str("| ");
+    s.push_str(&headers.join(" | "));
+    s.push_str(" |\n|");
+    for _ in headers {
+        s.push_str(" --- |");
+    }
+    s.push('\n');
+    for r in rows {
+        s.push_str("| ");
+        s.push_str(&r.join(" | "));
+        s.push_str(" |\n");
+    }
+    s
+}
+
+fn jnum(v: &serde_json::Value, k: &str) -> String {
+    v.get(k)
+        .and_then(|x| x.as_i64())
+        .map(|n| n.to_string())
+        .unwrap_or_else(|| "-".into())
+}
+
+println!("\n### {canonical} — Endings\n");
+let wins = endings.iter().filter(|e| e.outcome == "win").count() as i64;
+let draws = endings.iter().filter(|e| e.outcome == "draw").count() as i64;
+let losses = endings.len() as i64 - wins - draws;
+let decisive = endings.iter().filter(|e| e.outcome != "draw").count() as i64;
+let headline = md_table(
+    &["Metric", "Value"],
+    &[
+        vec!["Games".into(), md_num(endings.len() as i64)],
+        vec!["Wins".into(), md_num(wins)],
+        vec!["Draws".into(), md_num(draws)],
+        vec!["Losses".into(), md_num(losses)],
+        vec!["Decisive %".into(), format!("{:.1}%", decisive as f64 / (endings.len().max(1) as f64) * 100.0)],
+        vec!["Archives scanned".into(), md_num(archives.len() as i64)],
+    ],
+);
+println!("{headline}");
+
+let meth_rows: Vec<Vec<String>> = method_order
+    .iter()
+    .filter_map(|m| {
+        by_method.get(m).map(|n| {
+            vec![
+                m.to_string(),
+                md_num(*n),
+                format!("{:.1}%", *n as f64 / total * 100.0),
+            ]
+        })
+    })
+    .collect();
+if !meth_rows.is_empty() {
+    println!("\n### How games end\n");
+    println!("{}", md_table(&["Method", "Games", "Share"], &meth_rows));
+}
+
+let sig_rows: Vec<Vec<String>> = signature
+    .iter()
+    .map(|s| {
+        vec![
+            jstr(s, "method").to_string(),
+            jstr(s, "date").to_string(),
+            jstr(s, "outcome").to_string(),
+            jstr(s, "speed").to_string(),
+            jstr(s, "color").to_string(),
+        ]
+    })
+    .collect();
+if !sig_rows.is_empty() {
+    println!("\n### Signature endings (most recent per method)\n");
+    println!("{}", md_table(&["Method", "Date", "Outcome", "Speed", "Colour"], &sig_rows));
+}
 ```
 
 ```text
 Player: redeyesdarknessmetaldrago (Hieu Doan)
-Archives to scan: 54
-Games analysed: 40924
+Archives to scan: 55
+Games analysed: 40974
 {
   "mate": {
-    "games": 7236,
+    "games": 7247,
     "pct": 17.7
   },
   "resign": {
-    "games": 16292,
+    "games": 16304,
     "pct": 39.8
   },
   "flag": {
-    "games": 13917,
+    "games": 13941,
     "pct": 34.0
   },
   "abandon": {
@@ -2708,7 +2798,7 @@ Games analysed: 40924
     "pct": 0.3
   },
   "repetition": {
-    "games": 1617,
+    "games": 1620,
     "pct": 4.0
   },
   "insufficient": {
@@ -2730,18 +2820,18 @@ Games analysed: 40924
 }
 {
   "win": {
-    "games": 19923,
+    "games": 19952,
     "methods": {
       "flag": {
-        "games": 9216,
+        "games": 9231,
         "pct": 46.3
       },
       "resign": {
-        "games": 6800,
+        "games": 6806,
         "pct": 34.1
       },
       "mate": {
-        "games": 3631,
+        "games": 3639,
         "pct": 18.2
       },
       "abandon": {
@@ -2751,18 +2841,18 @@ Games analysed: 40924
     }
   },
   "loss": {
-    "games": 17879,
+    "games": 17897,
     "methods": {
       "resign": {
-        "games": 9492,
+        "games": 9498,
         "pct": 53.1
       },
       "flag": {
-        "games": 4701,
+        "games": 4710,
         "pct": 26.3
       },
       "mate": {
-        "games": 3605,
+        "games": 3608,
         "pct": 20.2
       },
       "abandon": {
@@ -2776,10 +2866,10 @@ Games analysed: 40924
     }
   },
   "draw": {
-    "games": 3122,
+    "games": 3125,
     "methods": {
       "repetition": {
-        "games": 1617,
+        "games": 1620,
         "pct": 51.8
       },
       "flag_vs_material": {
@@ -2792,7 +2882,7 @@ Games analysed: 40924
       },
       "stalemate": {
         "games": 317,
-        "pct": 10.2
+        "pct": 10.1
       },
       "agree": {
         "games": 111,
@@ -2803,22 +2893,22 @@ Games analysed: 40924
 }
 {
   "bullet": {
-    "games": 33377,
+    "games": 33427,
     "methods": {
       "flag": {
-        "games": 12751,
+        "games": 12775,
         "pct": 38.2
       },
       "resign": {
-        "games": 12083,
+        "games": 12095,
         "pct": 36.2
       },
       "mate": {
-        "games": 5967,
+        "games": 5978,
         "pct": 17.9
       },
       "repetition": {
-        "games": 1167,
+        "games": 1170,
         "pct": 3.5
       },
       "flag_vs_material": {
@@ -2940,15 +3030,15 @@ Games analysed: 40924
   "daily": {
     "games": 3,
     "methods": {
-      "abandon": {
-        "games": 1,
-        "pct": 33.3
-      },
       "resign": {
         "games": 1,
         "pct": 33.3
       },
       "mate": {
+        "games": 1,
+        "pct": 33.3
+      },
+      "abandon": {
         "games": 1,
         "pct": 33.3
       }
@@ -2982,22 +3072,22 @@ Games analysed: 40924
 }
 {
   "white": {
-    "games": 20459,
+    "games": 20484,
     "methods": {
       "resign": {
-        "games": 8143,
+        "games": 8149,
         "pct": 39.8
       },
       "flag": {
-        "games": 6958,
+        "games": 6971,
         "pct": 34.0
       },
       "mate": {
-        "games": 3543,
+        "games": 3547,
         "pct": 17.3
       },
       "repetition": {
-        "games": 904,
+        "games": 906,
         "pct": 4.4
       },
       "flag_vs_material": {
@@ -3027,27 +3117,27 @@ Games analysed: 40924
     }
   },
   "black": {
-    "games": 20465,
+    "games": 20490,
     "methods": {
       "resign": {
-        "games": 8149,
+        "games": 8155,
         "pct": 39.8
       },
       "flag": {
-        "games": 6959,
+        "games": 6970,
         "pct": 34.0
       },
       "mate": {
-        "games": 3693,
-        "pct": 18.0
+        "games": 3700,
+        "pct": 18.1
       },
       "repetition": {
-        "games": 713,
+        "games": 714,
         "pct": 3.5
       },
       "flag_vs_material": {
         "games": 297,
-        "pct": 1.5
+        "pct": 1.4
       },
       "insufficient": {
         "games": 249,
@@ -3075,27 +3165,27 @@ Games analysed: 40924
 [
   {
     "method": "mate",
-    "date": "2026-11-30",
+    "date": "2026-12-02",
     "outcome": "loss",
     "speed": "bullet",
-    "color": "white",
-    "url": "https://www.chess.com/game/live/188397839770"
+    "color": "black",
+    "url": "https://www.chess.com/game/live/188571227806"
   },
   {
     "method": "resign",
-    "date": "2026-11-30",
+    "date": "2026-12-02",
     "outcome": "loss",
     "speed": "bullet",
     "color": "black",
-    "url": "https://www.chess.com/game/live/188397970272"
+    "url": "https://www.chess.com/game/live/188576398002"
   },
   {
     "method": "flag",
-    "date": "2026-11-30",
-    "outcome": "loss",
+    "date": "2026-12-02",
+    "outcome": "win",
     "speed": "bullet",
-    "color": "black",
-    "url": "https://www.chess.com/game/live/188399186268"
+    "color": "white",
+    "url": "https://www.chess.com/game/live/188570194104"
   },
   {
     "method": "abandon",
@@ -3115,11 +3205,11 @@ Games analysed: 40924
   },
   {
     "method": "repetition",
-    "date": "2026-11-28",
+    "date": "2026-12-02",
     "outcome": "draw",
     "speed": "bullet",
     "color": "black",
-    "url": "https://www.chess.com/game/live/188253741042"
+    "url": "https://www.chess.com/game/live/188564705012"
   },
   {
     "method": "insufficient",
@@ -3156,22 +3246,22 @@ Games analysed: 40924
 ]
 {
   "player": "redeyesdarknessmetaldrago",
-  "games": 40924,
-  "wins": 19923,
-  "draws": 3122,
-  "losses": 17879,
+  "games": 40974,
+  "wins": 19952,
+  "draws": 3125,
+  "losses": 17897,
   "decisive_pct": 92.4,
   "top_methods": {
     "mate": {
-      "games": 7236,
+      "games": 7247,
       "pct": 17.7
     },
     "resign": {
-      "games": 16292,
+      "games": 16304,
       "pct": 39.8
     },
     "flag": {
-      "games": 13917,
+      "games": 13941,
       "pct": 34.0
     },
     "abandon": {
@@ -3183,7 +3273,7 @@ Games analysed: 40924
       "pct": 0.3
     },
     "repetition": {
-      "games": 1617,
+      "games": 1620,
       "pct": 4.0
     },
     "insufficient": {
@@ -3203,16 +3293,61 @@ Games analysed: 40924
       "pct": 0.0
     }
   },
-  "generated": "2026-12-01T11:01:58+00:00"
+  "generated": "2026-12-03T09:37:54+00:00"
 }
-/Users/hieudoan/git/github.com/hieudoanm/chess.com/packages/landing/mars/posts/rust/data/redeyesdarknessmetaldrago_endings.json
-/Users/hieudoan/git/github.com/hieudoanm/chess.com/packages/landing/mars/posts/rust/data/redeyesdarknessmetaldrago_endings_summary.json
-redeyesdarknessmetaldrago: 40,924 games, 92.4% decisive
-  mate: 7,236 (17.7%)
-  resign: 16,292 (39.8%)
-  flag: 13,917 (34.0%)
+/Users/hieudoan/git/github.com/hieudoanm/chess.com/packages/landing/mars/posts/data/redeyesdarknessmetaldrago_endings.json
+/Users/hieudoan/git/github.com/hieudoanm/chess.com/packages/landing/mars/posts/data/redeyesdarknessmetaldrago_endings_summary.json
+redeyesdarknessmetaldrago: 40,974 games, 92.4% decisive
+  mate: 7,247 (17.7%)
+  resign: 16,304 (39.8%)
+  flag: 13,941 (34.0%)
   abandon: 347 (0.8%)
   agree: 111 (0.3%)
+
+### redeyesdarknessmetaldrago — Endings
+
+| Metric | Value |
+| --- | --- |
+| Games | 40,974 |
+| Wins | 19,952 |
+| Draws | 3,125 |
+| Losses | 17,897 |
+| Decisive % | 92.4% |
+| Archives scanned | 55 |
+
+
+### How games end
+
+| Method | Games | Share |
+| --- | --- | --- |
+| mate | 7,247 | 17.7% |
+| resign | 16,304 | 39.8% |
+| flag | 13,941 | 34.0% |
+| abandon | 347 | 0.8% |
+| agree | 111 | 0.3% |
+| repetition | 1,620 | 4.0% |
+| insufficient | 477 | 1.2% |
+| stalemate | 317 | 0.8% |
+| flag_vs_material | 600 | 1.5% |
+| other | 10 | 0.0% |
+
+
+### Signature endings (most recent per method)
+
+| Method | Date | Outcome | Speed | Colour |
+| --- | --- | --- | --- | --- |
+| mate | 2026-12-02 | loss | bullet | black |
+| resign | 2026-12-02 | loss | bullet | black |
+| flag | 2026-12-02 | win | bullet | white |
+| abandon | 2026-11-30 | win | bullet | white |
+| agree | 2026-10-12 | draw | bullet | white |
+| repetition | 2026-12-02 | draw | bullet | black |
+| insufficient | 2026-11-30 | draw | bullet | black |
+| stalemate | 2026-11-28 | draw | bullet | black |
+| flag_vs_material | 2026-11-29 | draw | bullet | white |
+| other | 2026-11-26 | loss | bullet | black |
+
+()
 ```
 
 ## How it works

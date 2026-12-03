@@ -1,7 +1,6 @@
 ---
 title: 'chess.com Endings (Python Version)'
-description:
-  'How games end — checkmates, resignations, flags and every draw reason — across a player's archive, from the public chess.com API.'
+description: 'How games end — checkmates, resignations, flags and every draw reason — across a player's archive, from the public chess.com API.'
 author: 'hieudoan'
 date: '2026-12-01'
 order: 10
@@ -159,7 +158,7 @@ print(f"Archives to scan: {len(archives)}")
 
 ```text
 Player: redeyesdarknessmetaldrago (Hieu Doan)
-Archives to scan: 54
+Archives to scan: 55
 ```
 
 ## Scan archives into ending records
@@ -237,18 +236,18 @@ print(json.dumps(by_method_json, indent=2))
 ```
 
 ```text
-Games analysed: 40,924
+Games analysed: 40,974
 {
   "mate": {
-    "games": 7236,
+    "games": 7247,
     "pct": 17.7
   },
   "resign": {
-    "games": 16292,
+    "games": 16304,
     "pct": 39.8
   },
   "flag": {
-    "games": 13917,
+    "games": 13941,
     "pct": 34.0
   },
   "abandon": {
@@ -260,7 +259,7 @@ Games analysed: 40,924
     "pct": 0.3
   },
   "repetition": {
-    "games": 1617,
+    "games": 1620,
     "pct": 4.0
   },
   "insufficient": {
@@ -311,18 +310,18 @@ print(json.dumps(outcomes_json, indent=2))
 ```text
 {
   "win": {
-    "games": 19923,
+    "games": 19952,
     "methods": {
       "flag": {
-        "games": 9216,
+        "games": 9231,
         "pct": 46.3
       },
       "resign": {
-        "games": 6800,
+        "games": 6806,
         "pct": 34.1
       },
       "mate": {
-        "games": 3631,
+        "games": 3639,
         "pct": 18.2
       },
       "abandon": {
@@ -332,18 +331,18 @@ print(json.dumps(outcomes_json, indent=2))
     }
   },
   "loss": {
-    "games": 17879,
+    "games": 17897,
     "methods": {
       "resign": {
-        "games": 9492,
+        "games": 9498,
         "pct": 53.1
       },
       "flag": {
-        "games": 4701,
+        "games": 4710,
         "pct": 26.3
       },
       "mate": {
-        "games": 3605,
+        "games": 3608,
         "pct": 20.2
       },
       "abandon": {
@@ -357,10 +356,10 @@ print(json.dumps(outcomes_json, indent=2))
     }
   },
   "draw": {
-    "games": 3122,
+    "games": 3125,
     "methods": {
       "repetition": {
-        "games": 1617,
+        "games": 1620,
         "pct": 51.8
       },
       "flag_vs_material": {
@@ -373,7 +372,7 @@ print(json.dumps(outcomes_json, indent=2))
       },
       "stalemate": {
         "games": 317,
-        "pct": 10.2
+        "pct": 10.1
       },
       "agree": {
         "games": 111,
@@ -419,22 +418,22 @@ print(json.dumps(by_color, indent=2))
 ```text
 {
   "bullet": {
-    "games": 33377,
+    "games": 33427,
     "methods": {
       "flag": {
-        "games": 12751,
+        "games": 12775,
         "pct": 38.2
       },
       "resign": {
-        "games": 12083,
+        "games": 12095,
         "pct": 36.2
       },
       "mate": {
-        "games": 5967,
+        "games": 5978,
         "pct": 17.9
       },
       "repetition": {
-        "games": 1167,
+        "games": 1170,
         "pct": 3.5
       },
       "flag_vs_material": {
@@ -598,22 +597,22 @@ print(json.dumps(by_color, indent=2))
 }
 {
   "white": {
-    "games": 20459,
+    "games": 20484,
     "methods": {
       "resign": {
-        "games": 8143,
+        "games": 8149,
         "pct": 39.8
       },
       "flag": {
-        "games": 6958,
+        "games": 6971,
         "pct": 34.0
       },
       "mate": {
-        "games": 3543,
+        "games": 3547,
         "pct": 17.3
       },
       "repetition": {
-        "games": 904,
+        "games": 906,
         "pct": 4.4
       },
       "flag_vs_material": {
@@ -643,27 +642,27 @@ print(json.dumps(by_color, indent=2))
     }
   },
   "black": {
-    "games": 20465,
+    "games": 20490,
     "methods": {
       "resign": {
-        "games": 8149,
+        "games": 8155,
         "pct": 39.8
       },
       "flag": {
-        "games": 6959,
+        "games": 6970,
         "pct": 34.0
       },
       "mate": {
-        "games": 3693,
-        "pct": 18.0
+        "games": 3700,
+        "pct": 18.1
       },
       "repetition": {
-        "games": 713,
+        "games": 714,
         "pct": 3.5
       },
       "flag_vs_material": {
         "games": 297,
-        "pct": 1.5
+        "pct": 1.4
       },
       "insufficient": {
         "games": 249,
@@ -717,27 +716,27 @@ print(json.dumps(signature, indent=2))
 [
   {
     "method": "mate",
-    "date": "2026-11-30",
+    "date": "2026-12-02",
     "outcome": "loss",
     "speed": "bullet",
-    "color": "white",
-    "url": "https://www.chess.com/game/live/188397839770"
+    "color": "black",
+    "url": "https://www.chess.com/game/live/188571227806"
   },
   {
     "method": "resign",
-    "date": "2026-11-30",
+    "date": "2026-12-02",
     "outcome": "loss",
     "speed": "bullet",
     "color": "black",
-    "url": "https://www.chess.com/game/live/188397970272"
+    "url": "https://www.chess.com/game/live/188576398002"
   },
   {
     "method": "flag",
-    "date": "2026-11-30",
-    "outcome": "loss",
+    "date": "2026-12-02",
+    "outcome": "win",
     "speed": "bullet",
-    "color": "black",
-    "url": "https://www.chess.com/game/live/188399186268"
+    "color": "white",
+    "url": "https://www.chess.com/game/live/188570194104"
   },
   {
     "method": "abandon",
@@ -757,11 +756,11 @@ print(json.dumps(signature, indent=2))
   },
   {
     "method": "repetition",
-    "date": "2026-11-28",
+    "date": "2026-12-02",
     "outcome": "draw",
     "speed": "bullet",
     "color": "black",
-    "url": "https://www.chess.com/game/live/188253741042"
+    "url": "https://www.chess.com/game/live/188564705012"
   },
   {
     "method": "insufficient",
@@ -825,22 +824,22 @@ print(json.dumps(summary, indent=2))
 ```text
 {
   "player": "redeyesdarknessmetaldrago",
-  "games": 40924,
-  "wins": 19923,
-  "draws": 3122,
-  "losses": 17879,
+  "games": 40974,
+  "wins": 19952,
+  "draws": 3125,
+  "losses": 17897,
   "decisive_pct": 92.4,
   "top_methods": {
     "mate": {
-      "games": 7236,
+      "games": 7247,
       "pct": 17.7
     },
     "resign": {
-      "games": 16292,
+      "games": 16304,
       "pct": 39.8
     },
     "flag": {
-      "games": 13917,
+      "games": 13941,
       "pct": 34.0
     },
     "abandon": {
@@ -852,7 +851,7 @@ print(json.dumps(summary, indent=2))
       "pct": 0.3
     },
     "repetition": {
-      "games": 1617,
+      "games": 1620,
       "pct": 4.0
     },
     "insufficient": {
@@ -872,7 +871,7 @@ print(json.dumps(summary, indent=2))
       "pct": 0.0
     }
   },
-  "generated": "2026-12-01T11:21:14+00:00"
+  "generated": "2026-12-03T01:04:17+00:00"
 }
 ```
 
@@ -915,14 +914,15 @@ print(out2)
 ```
 
 ```text
-/Users/hieudoan/git/github.com/hieudoanm/chess.com/packages/landing/mars/posts/python/data/redeyesdarknessmetaldrago_endings.json
-/Users/hieudoan/git/github.com/hieudoanm/chess.com/packages/landing/mars/posts/python/data/redeyesdarknessmetaldrago_endings_summary.json
+/Users/hieudoan/git/github.com/hieudoanm/chess.com/packages/landing/mars/posts/data/redeyesdarknessmetaldrago_endings.json
+/Users/hieudoan/git/github.com/hieudoanm/chess.com/packages/landing/mars/posts/data/redeyesdarknessmetaldrago_endings_summary.json
 ```
 
 ## Results summary
 
-A compact text recap — games, decisive rate, top three methods — for scanning
-notebook output without opening the JSON payloads.
+The final cell prints a compact recap — headline metrics plus the key breakdown
+tables — as GitHub-flavoured markdown tables (via `pandas` `to_markdown`, which
+needs `tabulate`), so the exported post shows the numbers as real tables.
 
 ```python
 print(f"{canonical}: {len(endings):,} games, "
@@ -930,15 +930,88 @@ print(f"{canonical}: {len(endings):,} games, "
 for m in METHOD_ORDER[:5]:
     if m in by_method:
         print(f"  {m}: {by_method[m]:,} ({by_method[m] / total * 100:.1f}%)")
+
+
+# --- Markdown recap (rendered as tables in the exported post) ---
+import pandas as pd
+
+def _pct(x):
+    return f"{x * 100:.1f}%" if x is not None else "-"
+
+print(f"\n### {canonical} — Endings\n")
+headline = pd.DataFrame({
+    "Metric": ["Games", "Wins", "Draws", "Losses", "Decisive %",
+               "Archives scanned"],
+    "Value": [f"{n:,}", f"{wins:,}", f"{draws:,}", f"{n - wins - draws:,}",
+              f"{decisive / max(n, 1) * 100:.1f}%", f"{len(archives):,}"],
+})
+print(headline.to_markdown(index=False))
+
+if by_method:
+    meth = pd.DataFrame([
+        {"Method": m, "Games": by_method[m],
+         "Share": f"{by_method[m] / total * 100:.1f}%"}
+        for m in METHOD_ORDER if m in by_method])
+    print("\n### How games end\n")
+    print(meth.to_markdown(index=False))
+
+if signature:
+    sig = pd.DataFrame([
+        {"Method": s["method"], "Date": s["date"], "Outcome": s["outcome"],
+         "Speed": s["speed"], "Colour": s["color"]}
+        for s in signature])
+    print("\n### Signature endings (most recent per method)\n")
+    print(sig.to_markdown(index=False))
 ```
 
 ```text
-redeyesdarknessmetaldrago: 40,924 games, 92.4% decisive
-  mate: 7,236 (17.7%)
-  resign: 16,292 (39.8%)
-  flag: 13,917 (34.0%)
+redeyesdarknessmetaldrago: 40,974 games, 92.4% decisive
+  mate: 7,247 (17.7%)
+  resign: 16,304 (39.8%)
+  flag: 13,941 (34.0%)
   abandon: 347 (0.8%)
   agree: 111 (0.3%)
+
+### redeyesdarknessmetaldrago — Endings
+
+| Metric           | Value   |
+|:-----------------|:--------|
+| Games            | 40,974  |
+| Wins             | 19,952  |
+| Draws            | 3,125   |
+| Losses           | 17,897  |
+| Decisive %       | 92.4%   |
+| Archives scanned | 55      |
+
+### How games end
+
+| Method           |   Games | Share   |
+|:-----------------|--------:|:--------|
+| mate             |    7247 | 17.7%   |
+| resign           |   16304 | 39.8%   |
+| flag             |   13941 | 34.0%   |
+| abandon          |     347 | 0.8%    |
+| agree            |     111 | 0.3%    |
+| repetition       |    1620 | 4.0%    |
+| insufficient     |     477 | 1.2%    |
+| stalemate        |     317 | 0.8%    |
+| flag_vs_material |     600 | 1.5%    |
+| other            |      10 | 0.0%    |
+
+### Signature endings (most recent per method)
+
+| Method           | Date       | Outcome   | Speed   | Colour   |
+|:-----------------|:-----------|:----------|:--------|:---------|
+| mate             | 2026-12-02 | loss      | bullet  | black    |
+| resign           | 2026-12-02 | loss      | bullet  | black    |
+| flag             | 2026-12-02 | win       | bullet  | white    |
+| abandon          | 2026-11-30 | win       | bullet  | white    |
+| agree            | 2026-10-12 | draw      | bullet  | white    |
+| repetition       | 2026-12-02 | draw      | bullet  | black    |
+| insufficient     | 2026-11-30 | draw      | bullet  | black    |
+| stalemate        | 2026-11-28 | draw      | bullet  | black    |
+| flag_vs_material | 2026-11-29 | draw      | bullet  | white    |
+| other            | 2026-11-26 | loss      | bullet  | black    |
 ```
 
 ## How it works

@@ -214,8 +214,8 @@ print(f"Archives to scan: {len(archives)}")
 ```
 
 ```text
-Player: redeyesdarknessmetaldrago (Hieu Doan)  ratings={'daily': 1273, 'rapid': 2006, 'bullet': 2101, 'blitz': 2046}
-Archives to scan: 54
+Player: redeyesdarknessmetaldrago (Hieu Doan)  ratings={'daily': 1273, 'rapid': 2006, 'bullet': 2126, 'blitz': 2046}
+Archives to scan: 55
 ```
 
 ## Scan archives into per-game records
@@ -303,7 +303,7 @@ print(f"Games analysed: {len(games)}")
 ```
 
 ```text
-Games analysed: 40867
+Games analysed: 40974
 ```
 
 ## Rating deltas per time control
@@ -720,8 +720,9 @@ PosixPath('/Users/hieudoan/git/github.com/hieudoanm/chess.com/packages/landing/m
 
 ## Results summary
 
-A compact text recap of the headline numbers — useful when scanning the notebook
-output without opening the JSON payloads.
+The final cell prints a compact recap — headline metrics plus the key breakdown
+tables — as GitHub-flavoured markdown tables (via `pandas` `to_markdown`, which
+needs `tabulate`), so the exported post shows the numbers as real tables.
 
 ```python
 print(f"{canonical}: {totals['games']:,} games, "
@@ -749,37 +750,136 @@ print(f"\nAfter a loss: score "
       f"{psychology['after_loss']['games']:,} games")
 print(f"Time trouble: {time_trouble['timeout_losses']:,} timeout losses "
       f"of {time_trouble['total_losses']:,} total")
+
+# --- Markdown recap (rendered as tables in the exported post) ---
+import pandas as pd
+
+def _pct(x):
+    return f"{x * 100:.1f}%" if x is not None else "-"
+
+print(f"\n### {canonical} — Stalkers\n")
+tot = totals
+print(pd.DataFrame({
+    "Metric": ["Games", "W / D / L", "Score", "Predictability",
+               "Timeout losses"],
+    "Value": [
+        f"{tot['games']:,}",
+        f"{tot['wins']:,} / {tot['draws']:,} / {tot['losses']:,}",
+        _pct(tot["score"]),
+        f"{predictability_info['score']}/100",
+        f"{time_trouble['timeout_losses']:,} of {time_trouble['total_losses']:,}",
+    ],
+}).to_markdown(index=False))
+
+if repertoire:
+    rep = pd.DataFrame([
+        {"Opening": o["name"], "Share": _pct(o["share"]), "Games": o["games"],
+         "Score": _pct(o["score"])}
+        for o in repertoire[:10]])
+    print("\n### Repertoire (top 10)\n")
+    print(rep.to_markdown(index=False))
+
+if worst_openings:
+    wo = pd.DataFrame([
+        {"Opening": o["name"], "Games": o["games"], "Score": _pct(o["score"])}
+        for o in worst_openings[:10]])
+    print("\n### Worst openings (min 10 games)\n")
+    print(wo.to_markdown(index=False))
+
+if nemesis:
+    ne = pd.DataFrame([
+        {"Nemesis": n["opponent"], "Games": n["games"], "W": n["wins"],
+         "D": n["draws"], "L": n["losses"], "Score": _pct(n["score"]),
+         "Avg opp rating": n.get("avg_opp_rating") or "-"}
+        for n in nemesis[:10]])
+    print("\n### Nemeses (worst score, min 5 games)\n")
+    print(ne.to_markdown(index=False))
 ```
 
 ```text
-redeyesdarknessmetaldrago: 40,867 games, score 52.5% (19897W 3121D 17849L)
-Ratings: {'daily': 1273, 'rapid': 2006, 'bullet': 2101, 'blitz': 2046}
+redeyesdarknessmetaldrago: 40,974 games, score 52.5% (19952W 3125D 17897L)
+Ratings: {'daily': 1273, 'rapid': 2006, 'bullet': 2126, 'blitz': 2046}
 
 Predictability: 12.8/100 — top-1/3/5 opening share 5.8%/14.2%/20.7% (1836 distinct openings)
 
 Top openings by volume:
     5.8%  score  50.1%  Modern Defense With 1 E4 2.d4 Bg7 3.nf3
-    5.0%  score  52.6%  Nimzowitsch Larsen Attack Modern Variation 2.bb2 Nc6
+    5.0%  score  52.7%  Nimzowitsch Larsen Attack Modern Variation 2.bb2 Nc6
     3.4%  score  47.0%  Modern Defense Standard Line
     3.4%  score  57.2%  Nimzowitsch Larsen Attack Classical Variation 2.bb2 C5
-    3.1%  score  50.0%  Modern Defense With 1 D4 2.c4 Bg7 3.nc3
+    3.1%  score  50.1%  Modern Defense With 1 D4 2.c4 Bg7 3.nc3
 
 Worst openings (min 10 games):
    21.4%  (14g)  Ruy Lopez Opening Morphy Defense Exchange Lutikov Variation
    23.1%  (13g)  Modern Defense With 1 E4 2.bc4 Bg7 3.qf3
    27.3%  (11g)  Reti Opening Nimzo Larsen Variation 2...b6 3.bb2 Bb7 4.e3
-   27.3%  (11g)  Torre Attack Fianchetto Defense 4.c3 B6 5.nbd2 Bb7 6.e3
    28.9%  (19g)  Modern Defense With 1 D4...3.bf4 D6 4.e3 Nf6
+   29.2%  (12g)  Indian Game Knights Variation...4.bg2 G6 5.o O Bg7
 
 Nemesis (worst score, min 5 games):
     0.0%  (8g)  ashwinikumar1081
     0.0%  (7g)  davidammi
+    0.0%  (7g)  bekim009
     0.0%  (6g)  studenteyasmin
-    0.0%  (6g)  bekim009
     0.0%  (6g)  Alex_kot
 
-After a loss: score 48.5% over 17,848 games
-Time trouble: 4,693 timeout losses of 17,849 total
+After a loss: score 48.5% over 17,896 games
+Time trouble: 4,710 timeout losses of 17,897 total
+
+### redeyesdarknessmetaldrago — Stalkers
+
+| Metric         | Value                   |
+|:---------------|:------------------------|
+| Games          | 40,974                  |
+| W / D / L      | 19,952 / 3,125 / 17,897 |
+| Score          | 52.5%                   |
+| Predictability | 12.8/100                |
+| Timeout losses | 4,710 of 17,897         |
+
+### Repertoire (top 10)
+
+| Opening                                                 | Share   |   Games | Score   |
+|:--------------------------------------------------------|:--------|--------:|:--------|
+| Modern Defense With 1 E4 2.d4 Bg7 3.nf3                 | 5.8%    |    2373 | 50.1%   |
+| Nimzowitsch Larsen Attack Modern Variation 2.bb2 Nc6    | 5.0%    |    2042 | 52.7%   |
+| Modern Defense Standard Line                            | 3.4%    |    1404 | 47.0%   |
+| Nimzowitsch Larsen Attack Classical Variation 2.bb2 C5  | 3.4%    |    1377 | 57.2%   |
+| Modern Defense With 1 D4 2.c4 Bg7 3.nc3                 | 3.1%    |    1272 | 50.1%   |
+| Nimzowitsch Larsen Attack Classical Variation 2.bb2 E6  | 2.8%    |    1154 | 55.6%   |
+| Nimzowitsch Larsen Attack Classical Variation 2.bb2 Nf6 | 2.8%    |    1147 | 54.6%   |
+| Nimzowitsch Larsen Attack Classical Variation 2.bb2     | 2.7%    |    1091 | 53.3%   |
+| Nimzowitsch Larsen Attack Classical Variation 2.bb2 C6  | 2.6%    |    1048 | 55.0%   |
+| Reti Opening Kingside Fianchetto Variation 2.e4 Bg7     | 2.4%    |     993 | 50.0%   |
+
+### Worst openings (min 10 games)
+
+| Opening                                                          |   Games | Score   |
+|:-----------------------------------------------------------------|--------:|:--------|
+| Ruy Lopez Opening Morphy Defense Exchange Lutikov Variation      |      14 | 21.4%   |
+| Modern Defense With 1 E4 2.bc4 Bg7 3.qf3                         |      13 | 23.1%   |
+| Reti Opening Nimzo Larsen Variation 2...b6 3.bb2 Bb7 4.e3        |      11 | 27.3%   |
+| Modern Defense With 1 D4...3.bf4 D6 4.e3 Nf6                     |      19 | 28.9%   |
+| Indian Game Knights Variation...4.bg2 G6 5.o O Bg7               |      12 | 29.2%   |
+| Caro Kann Defense Exchange Variation 3...cxd5 4.nf3 Nc6          |      10 | 30.0%   |
+| Scotch Game Scotch Gambit London Defense 5.c3 Dxc3 6.bxc3        |      10 | 30.0%   |
+| Kings Indian Attack Yugoslav Variation...6.d3 H6 7.nbd2 E6 8.o O |      13 | 30.8%   |
+| Birds Opening 1...g6 2.nf3 Bg7 3.g3                              |      16 | 31.2%   |
+| Ponziani Opening                                                 |      14 | 32.1%   |
+
+### Nemeses (worst score, min 5 games)
+
+| Nemesis          |   Games |   W |   D |   L | Score   |   Avg opp rating |
+|:-----------------|--------:|----:|----:|----:|:--------|-----------------:|
+| ashwinikumar1081 |       8 |   0 |   0 |   8 | 0.0%    |             1699 |
+| davidammi        |       7 |   0 |   0 |   7 | 0.0%    |             2098 |
+| bekim009         |       7 |   0 |   0 |   7 | 0.0%    |             2108 |
+| studenteyasmin   |       6 |   0 |   0 |   6 | 0.0%    |             1696 |
+| Alex_kot         |       6 |   0 |   0 |   6 | 0.0%    |             2138 |
+| dritjonhoxha     |       5 |   0 |   0 |   5 | 0.0%    |             1993 |
+| woodstret2       |       5 |   0 |   0 |   5 | 0.0%    |             1727 |
+| anandpaxon       |       5 |   0 |   0 |   5 | 0.0%    |             2044 |
+| Dexo_Chess       |       5 |   0 |   0 |   5 | 0.0%    |             2098 |
+| Amnay86          |       5 |   0 |   0 |   5 | 0.0%    |             2038 |
 ```
 
 ## How it works

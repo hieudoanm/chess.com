@@ -2,7 +2,15 @@
   "format_version": 2,
   "metadata": {
     "title": "chess.com - Versus Masters",
-    "language": "python"
+    "language": "python",
+    "frontmatter": {
+      "author": "hieudoan",
+      "date": "2026-11-29",
+      "description": "A Chess.com player’s record against titled players — GMs, IMs, FMs, CMs, NMs and the women titles — broken down by title, opening, and time control.",
+      "order": "2",
+      "tags": "['chess', 'mini-apps', 'mars', 'python', 'chess.com']",
+      "title": "chess.com Versus Masters (Python Version)"
+    }
   },
   "cells": [
     {
@@ -103,7 +111,7 @@
       "outputs": [
         {
           "type": "text",
-          "text": "Fetching titled players...\n  GM: 1752 players\n  IM: 2712 players\n  FM: 5041 players\n  CM: 2813 players\n  NM: 2640 players\n  WGM: 272 players\n  WIM: 495 players\n  WFM: 1005 players\n  WCM: 670 players\n  WNM: 34 players\nTotal titled usernames: 17434\n"
+          "text": "Fetching titled players...\n  GM: 1755 players\n  IM: 2738 players\n  FM: 5020 players\n  CM: 2829 players\n  NM: 2639 players\n  WGM: 274 players\n  WIM: 494 players\n  WFM: 1006 players\n  WCM: 678 players\n  WNM: 34 players\nTotal titled usernames: 17467\n"
         }
       ]
     },
@@ -123,7 +131,7 @@
       "outputs": [
         {
           "type": "text",
-          "text": "Player: redeyesdarknessmetaldrago (Hieu Doan)\nArchives to scan: 54\n"
+          "text": "Player: redeyesdarknessmetaldrago (Hieu Doan)\nArchives to scan: 55\n"
         }
       ]
     },
@@ -180,7 +188,7 @@
       "outputs": [
         {
           "type": "text",
-          "text": "  scanned 10/54\n  scanned 20/54\n  scanned 30/54\n  scanned 40/54\n  scanned 50/54\nGames vs titled players: 184\n"
+          "text": "  scanned 10/55\n  scanned 20/55\n  scanned 30/55\n  scanned 40/55\n  scanned 50/55\nGames vs titled players: 187\n"
         }
       ]
     },
@@ -237,7 +245,7 @@
       "outputs": [
         {
           "type": "text",
-          "text": "(127, {'games': 184, 'wins': 93, 'draws': 18, 'losses': 73, 'score': 0.5543})"
+          "text": "(128, {'games': 187, 'wins': 93, 'draws': 18, 'losses': 76, 'score': 0.5455})"
         }
       ]
     },
@@ -264,20 +272,20 @@
     {
       "id": "cell-32",
       "cell_type": "markdown",
-      "source": "## Results summary\n\nText recap of the headline numbers — overall score vs titled players,\nthe speed/title/opening splits, and the most-played titled opponents.",
+      "source": "## Results summary\n\nThe final cell prints a compact recap — headline metrics plus the key\nbreakdown tables — as GitHub-flavoured markdown tables (via `pandas`\n`to_markdown`, which needs `tabulate`), so the exported post shows the\nnumbers as real tables.",
       "metadata": {},
       "outputs": []
     },
     {
       "id": "cell-33",
       "cell_type": "code",
-      "source": "print(f\"{canonical}: {stats['totals']['games']} games vs titled \"\n      f\"players, score {stats['totals']['score']:.1%}\")\nprint(f\"{len(stats['opponents'])} distinct titled opponents\")\nprint(\"\\nBy time control:\")\nfor s in SPEEDS:\n    v = stats[\"by_speed\"][s]\n    if v[\"games\"]:\n        print(f\"  {s:7} {v['games']:>5}g  score {v['score'] * 100:5.1f}%\")\nprint(\"\\nBy title:\")\nfor t in stats[\"by_title\"]:\n    if t[\"games\"]:\n        print(f\"  {t['title']:4} {t['games']:>5}g vs {t['players']:>4} players  \"\n              f\"score {t['score'] * 100:5.1f}%\")\nprint(\"\\nTop ECO openings:\")\nfor e in stats[\"by_eco\"][:5]:\n    print(f\"  {e['score'] * 100:5.1f}%  ({e['games']:>3}g)  {e['eco']}\")\nprint(\"\\nMost played titled opponents:\")\nfor o in stats[\"opponents\"][:5]:\n    print(f\"  {o['games']:>3}g  score {o['score'] * 100:5.1f}%  \"\n          f\"{o['opponent']} ({o['title']})\")",
+      "source": "print(f\"{canonical}: {stats['totals']['games']} games vs titled \"\n      f\"players, score {stats['totals']['score']:.1%}\")\nprint(f\"{len(stats['opponents'])} distinct titled opponents\")\nprint(\"\\nBy time control:\")\nfor s in SPEEDS:\n    v = stats[\"by_speed\"][s]\n    if v[\"games\"]:\n        print(f\"  {s:7} {v['games']:>5}g  score {v['score'] * 100:5.1f}%\")\nprint(\"\\nBy title:\")\nfor t in stats[\"by_title\"]:\n    if t[\"games\"]:\n        print(f\"  {t['title']:4} {t['games']:>5}g vs {t['players']:>4} players  \"\n              f\"score {t['score'] * 100:5.1f}%\")\nprint(\"\\nTop ECO openings:\")\nfor e in stats[\"by_eco\"][:5]:\n    print(f\"  {e['score'] * 100:5.1f}%  ({e['games']:>3}g)  {e['eco']}\")\nprint(\"\\nMost played titled opponents:\")\nfor o in stats[\"opponents\"][:5]:\n    print(f\"  {o['games']:>3}g  score {o['score'] * 100:5.1f}%  \"\n          f\"{o['opponent']} ({o['title']})\")\n\n# --- Markdown recap (rendered as tables in the exported post) ---\nimport pandas as pd\n\ndef _pct(x):\n    return f\"{x * 100:.1f}%\" if x is not None else \"-\"\n\nprint(f\"\\n### {canonical} — vs titled players\\n\")\nt = stats[\"totals\"]\nprint(pd.DataFrame({\n    \"Metric\": [\"Games vs titled\", \"Distinct titled opponents\",\n               \"W / D / L\", \"Score\"],\n    \"Value\": [f\"{t['games']:,}\", f\"{len(stats['opponents']):,}\",\n              f\"{t['wins']:,} / {t['draws']:,} / {t['losses']:,}\",\n              _pct(t[\"score\"])],\n}).to_markdown(index=False))\n\nsp = pd.DataFrame([\n    {\"Speed\": \"other\" if s == \"-\" else s,\n     \"Games\": stats[\"by_speed\"][s][\"games\"],\n     \"W\": stats[\"by_speed\"][s][\"wins\"], \"D\": stats[\"by_speed\"][s][\"draws\"],\n     \"L\": stats[\"by_speed\"][s][\"losses\"],\n     \"Score\": _pct(stats[\"by_speed\"][s][\"score\"])}\n    for s in SPEEDS if stats[\"by_speed\"][s][\"games\"]])\nif len(sp):\n    print(\"\\n### By time control\\n\")\n    print(sp.to_markdown(index=False))\n\nti = pd.DataFrame([\n    {\"Title\": x[\"title\"], \"Games\": x[\"games\"], \"Players\": x[\"players\"],\n     \"Score\": _pct(x[\"score\"])}\n    for x in stats[\"by_title\"] if x[\"games\"]])\nif len(ti):\n    print(\"\\n### By title\\n\")\n    print(ti.to_markdown(index=False))\n\nif stats[\"by_eco\"]:\n    eco = pd.DataFrame([\n        {\"ECO\": e[\"eco\"], \"Games\": e[\"games\"], \"Score\": _pct(e[\"score\"])}\n        for e in stats[\"by_eco\"][:10]])\n    print(\"\\n### Top ECO openings\\n\")\n    print(eco.to_markdown(index=False))\n\nif stats[\"opponents\"]:\n    op = pd.DataFrame([\n        {\"Opponent\": o[\"opponent\"], \"Title\": o[\"title\"], \"Games\": o[\"games\"],\n         \"W\": o[\"wins\"], \"D\": o[\"draws\"], \"L\": o[\"losses\"],\n         \"Score\": _pct(o[\"score\"])}\n        for o in stats[\"opponents\"][:10]])\n    print(\"\\n### Most played titled opponents\\n\")\n    print(op.to_markdown(index=False))\n",
       "metadata": {},
       "execution_count": 15,
       "outputs": [
         {
           "type": "text",
-          "text": "redeyesdarknessmetaldrago: 184 games vs titled players, score 55.4%\n127 distinct titled opponents\n\nBy time control:\n  bullet    150g  score  57.0%\n  blitz      34g  score  48.5%\n\nBy title:\n  GM       4g vs    2 players  score   0.0%\n  IM       4g vs    3 players  score  75.0%\n  FM      42g vs   28 players  score  54.8%\n  CM      39g vs   28 players  score  51.3%\n  NM      63g vs   42 players  score  58.7%\n  WIM      5g vs    4 players  score  80.0%\n  WFM      9g vs    9 players  score  72.2%\n  WCM     17g vs   10 players  score  50.0%\n  WNM      1g vs    1 players  score   0.0%\n\nTop ECO openings:\n   58.8%  ( 74g)  A01\n   52.3%  ( 44g)  B06\n   73.7%  ( 19g)  A40\n   50.0%  (  9g)  A04\n   31.2%  (  8g)  A06\n\nMost played titled opponents:\n    8g  score  81.2%  fpawn (NM)\n    5g  score  80.0%  coachric (NM)\n    4g  score  12.5%  backtothebeginning (CM)\n    4g  score  75.0%  leykunmesfin (FM)\n    4g  score  50.0%  lilyrishu (WCM)\n"
+          "text": "redeyesdarknessmetaldrago: 187 games vs titled players, score 54.5%\n128 distinct titled opponents\n\nBy time control:\n  bullet    153g  score  55.9%\n  blitz      34g  score  48.5%\n\nBy title:\n  GM       4g vs    2 players  score   0.0%\n  IM       4g vs    3 players  score  75.0%\n  FM      42g vs   28 players  score  54.8%\n  CM      41g vs   29 players  score  48.8%\n  NM      64g vs   42 players  score  57.8%\n  WIM      5g vs    4 players  score  80.0%\n  WFM      9g vs    9 players  score  72.2%\n  WCM     17g vs   10 players  score  50.0%\n  WNM      1g vs    1 players  score   0.0%\n\nTop ECO openings:\n   57.2%  ( 76g)  A01\n   51.1%  ( 45g)  B06\n   73.7%  ( 19g)  A40\n   50.0%  (  9g)  A04\n   31.2%  (  8g)  A06\n\nMost played titled opponents:\n    8g  score  81.2%  fpawn (NM)\n    5g  score  80.0%  coachric (NM)\n    4g  score  12.5%  backtothebeginning (CM)\n    4g  score  75.0%  leykunmesfin (FM)\n    4g  score  50.0%  lilyrishu (WCM)\n\n### redeyesdarknessmetaldrago — vs titled players\n\n| Metric                    | Value        |\n|:--------------------------|:-------------|\n| Games vs titled           | 187          |\n| Distinct titled opponents | 128          |\n| W / D / L                 | 93 / 18 / 76 |\n| Score                     | 54.5%        |\n\n### By time control\n\n| Speed   |   Games |   W |   D |   L | Score   |\n|:--------|--------:|----:|----:|----:|:--------|\n| bullet  |     153 |  78 |  15 |  60 | 55.9%   |\n| blitz   |      34 |  15 |   3 |  16 | 48.5%   |\n\n### By title\n\n| Title   |   Games |   Players | Score   |\n|:--------|--------:|----------:|:--------|\n| GM      |       4 |         2 | 0.0%    |\n| IM      |       4 |         3 | 75.0%   |\n| FM      |      42 |        28 | 54.8%   |\n| CM      |      41 |        29 | 48.8%   |\n| NM      |      64 |        42 | 57.8%   |\n| WIM     |       5 |         4 | 80.0%   |\n| WFM     |       9 |         9 | 72.2%   |\n| WCM     |      17 |        10 | 50.0%   |\n| WNM     |       1 |         1 | 0.0%    |\n\n### Top ECO openings\n\n| ECO   |   Games | Score   |\n|:------|--------:|:--------|\n| A01   |      76 | 57.2%   |\n| B06   |      45 | 51.1%   |\n| A40   |      19 | 73.7%   |\n| A04   |       9 | 50.0%   |\n| A06   |       8 | 31.2%   |\n| A10   |       7 | 71.4%   |\n| A00   |       3 | 100.0%  |\n| A07   |       3 | 83.3%   |\n| A05   |       2 | 75.0%   |\n| B50   |       2 | 0.0%    |\n\n### Most played titled opponents\n\n| Opponent           | Title   |   Games |   W |   D |   L | Score   |\n|:-------------------|:--------|--------:|----:|----:|----:|:--------|\n| fpawn              | NM      |       8 |   6 |   1 |   1 | 81.2%   |\n| coachric           | NM      |       5 |   4 |   0 |   1 | 80.0%   |\n| backtothebeginning | CM      |       4 |   0 |   1 |   3 | 12.5%   |\n| leykunmesfin       | FM      |       4 |   3 |   0 |   1 | 75.0%   |\n| lilyrishu          | WCM     |       4 |   2 |   0 |   2 | 50.0%   |\n| optimus_prime120   | FM      |       4 |   2 |   0 |   2 | 50.0%   |\n| carrotsandpizza    | FM      |       3 |   0 |   0 |   3 | 0.0%    |\n| chessmayhem1       | CM      |       3 |   0 |   0 |   3 | 0.0%    |\n| dinevmk            | FM      |       3 |   1 |   0 |   2 | 33.3%   |\n| homayoontofighi    | GM      |       3 |   0 |   0 |   3 | 0.0%    |\n"
         }
       ]
     },

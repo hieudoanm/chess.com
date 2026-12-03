@@ -516,7 +516,7 @@ Finished without details: 1
     "best_placement": 1,
     "best_name": "GIẢI GIAO LƯU CLUB"
   },
-  "generated": "2026-12-01T10:56:28+00:00"
+  "generated": "2026-12-03T01:11:06+00:00"
 }
 ```
 
@@ -593,7 +593,7 @@ Finished without details: 1
     "best_placement": 1,
     "best_name": "GIẢI GIAO LƯU CLUB"
   },
-  "generated": "2026-12-01T10:56:31+00:00"
+  "generated": "2026-12-03T01:11:09+00:00"
 }
 {
   "bands": {
@@ -709,7 +709,7 @@ Finished without details: 1
     "best_placement": 1,
     "best_name": "GIẢI GIAO LƯU CLUB"
   },
-  "generated": "2026-12-01T10:56:33+00:00"
+  "generated": "2026-12-03T01:11:13+00:00"
 }
 {
   "bands": {
@@ -785,10 +785,10 @@ Finished without details: 1
     }
   },
   "by_status": {
-    "registered": 14,
+    "eliminated": 2,
     "withdrew": 4,
     "winner": 1,
-    "eliminated": 2
+    "registered": 14
   }
 }
 ```
@@ -870,7 +870,7 @@ Finished without details: 1
     "best_placement": 1,
     "best_name": "GIẢI GIAO LƯU CLUB"
   },
-  "generated": "2026-12-01T10:56:37+00:00"
+  "generated": "2026-12-03T01:11:16+00:00"
 }
 {
   "bands": {
@@ -946,10 +946,10 @@ Finished without details: 1
     }
   },
   "by_status": {
+    "withdrew": 4,
     "winner": 1,
-    "registered": 14,
     "eliminated": 2,
-    "withdrew": 4
+    "registered": 14
   }
 }
 {
@@ -1109,7 +1109,7 @@ Finished without details: 1
     "best_placement": 1,
     "best_name": "GIẢI GIAO LƯU CLUB"
   },
-  "generated": "2026-12-01T10:56:40+00:00"
+  "generated": "2026-12-03T01:11:20+00:00"
 }
 {
   "bands": {
@@ -1185,10 +1185,10 @@ Finished without details: 1
     }
   },
   "by_status": {
-    "withdrew": 4,
+    "eliminated": 2,
     "registered": 14,
-    "winner": 1,
-    "eliminated": 2
+    "withdrew": 4,
+    "winner": 1
   }
 }
 {
@@ -1395,7 +1395,7 @@ Finished without details: 1
     "best_placement": 1,
     "best_name": "GIẢI GIAO LƯU CLUB"
   },
-  "generated": "2026-12-01T10:56:45+00:00"
+  "generated": "2026-12-03T01:11:23+00:00"
 }
 {
   "bands": {
@@ -1471,10 +1471,10 @@ Finished without details: 1
     }
   },
   "by_status": {
-    "registered": 14,
-    "winner": 1,
     "withdrew": 4,
-    "eliminated": 2
+    "winner": 1,
+    "eliminated": 2,
+    "registered": 14
   }
 }
 {
@@ -1579,14 +1579,15 @@ Finished without details: 1
   ]
 }
 Live/registered: 0
-/Users/hieudoan/git/github.com/hieudoanm/chess.com/packages/landing/mars/posts/rust/data/redeyesdarknessmetaldrago_arenas.json
-/Users/hieudoan/git/github.com/hieudoanm/chess.com/packages/landing/mars/posts/rust/data/redeyesdarknessmetaldrago_arenas_summary.json
+/Users/hieudoan/git/github.com/hieudoanm/chess.com/packages/landing/mars/posts/data/redeyesdarknessmetaldrago_arenas.json
+/Users/hieudoan/git/github.com/hieudoanm/chess.com/packages/landing/mars/posts/data/redeyesdarknessmetaldrago_arenas_summary.json
 ```
 
 ## Results summary
 
-A compact text recap of the headline numbers — useful when scanning the notebook
-output without opening the JSON payloads.
+The final cell prints a compact recap — headline metrics plus the key breakdown
+tables — as GitHub-flavoured markdown pipe tables, so the exported post shows
+the numbers as real tables.
 
 ```rust
 println!(
@@ -1604,6 +1605,105 @@ println!(
     totals.top_pct,
     median_pct * 100.0,
 );
+
+
+// --- Markdown recap (rendered as tables in the exported post) ---
+fn md_num(n: i64) -> String {
+    let s = n.to_string();
+    let mut out = String::new();
+    for (i, c) in s.chars().enumerate() {
+        if i > 0 && (s.len() - i) % 3 == 0 {
+            out.push(',');
+        }
+        out.push(c);
+    }
+    out
+}
+
+fn md_table(headers: &[&str], rows: &[Vec<String>]) -> String {
+    let mut s = String::new();
+    s.push_str("| ");
+    s.push_str(&headers.join(" | "));
+    s.push_str(" |\n|");
+    for _ in headers {
+        s.push_str(" --- |");
+    }
+    s.push('\n');
+    for r in rows {
+        s.push_str("| ");
+        s.push_str(&r.join(" | "));
+        s.push_str(" |\n");
+    }
+    s
+}
+
+fn jnum(v: &serde_json::Value, k: &str) -> String {
+    v.get(k)
+        .and_then(|x| x.as_i64())
+        .map(|n| n.to_string())
+        .unwrap_or_else(|| "-".into())
+}
+
+println!("\n### {canonical} — Arenas\n");
+let s = &summary;
+let headline = md_table(
+    &["Metric", "Value"],
+    &[
+        vec!["Finished arenas".into(), md_num(finished.len() as i64)],
+        vec!["In progress".into(), md_num(jget(jget(s, "counts"), "in_progress").as_i64().unwrap_or(0))],
+        vec!["Registered".into(), md_num(jget(jget(s, "counts"), "registered").as_i64().unwrap_or(0))],
+        vec!["Points".into(), md_num(totals.points)],
+        vec!["W / D / L".into(), format!("{} / {} / {}", md_num(totals.wins), md_num(totals.draws), md_num(totals.losses))],
+        vec!["Podium finishes".into(), md_num(totals.podium)],
+        vec!["Top-10% finishes".into(), format!("{} of {}", md_num(totals.top_pct), md_num(totals.pct_n))],
+        vec!["Median placement".into(), format!("{:.1}%", median_pct * 100.0)],
+        vec!["Best placement".into(), if totals.best_placement == i64::MAX { "-".into() } else { format!("{} — {}", totals.best_placement, totals.best_name) }],
+    ],
+);
+println!("{headline}");
+
+if let Some(obj) = jget(&breakdowns, "by_time_class").as_object() {
+    let mut keys: Vec<&String> = obj.keys().collect();
+    keys.sort();
+    let rows: Vec<Vec<String>> = keys
+        .iter()
+        .map(|k| {
+            let v = &obj[*k];
+            vec![
+                (*k).clone(),
+                md_num(jget(v, "arenas").as_i64().unwrap_or(0)),
+                md_num(jget(v, "wins").as_i64().unwrap_or(0)),
+                md_num(jget(v, "draws").as_i64().unwrap_or(0)),
+                md_num(jget(v, "losses").as_i64().unwrap_or(0)),
+                md_num(jget(v, "points").as_i64().unwrap_or(0)),
+                format!("{:.1}%", jget(v, "avg_placement_pct").as_f64().unwrap_or(0.0) * 100.0),
+            ]
+        })
+        .collect();
+    if !rows.is_empty() {
+        println!("\n### By time class\n");
+        println!("{}", md_table(&["Time class", "Arenas", "W", "D", "L", "Points", "Avg placement %"], &rows));
+    }
+}
+
+if let Some(big) = jget(&timeline, "biggest").as_array() {
+    let rows: Vec<Vec<String>> = big
+        .iter()
+        .map(|b| {
+            vec![
+                jstr(b, "name").to_string(),
+                md_num(jget(b, "total_players").as_i64().unwrap_or(0)),
+                jget(b, "placement").as_i64().map(|p| p.to_string()).unwrap_or_else(|| "-".into()),
+                md_num(jget(b, "points").as_i64().unwrap_or(0)),
+                jstr(b, "finish_date").to_string(),
+            ]
+        })
+        .collect();
+    if !rows.is_empty() {
+        println!("\n### Biggest fields\n");
+        println!("{}", md_table(&["Arena", "Players", "Placement", "Points", "Finished"], &rows));
+    }
+}
 ```
 
 ```text
@@ -1634,7 +1734,7 @@ Finished without details: 1
     "best_placement": 1,
     "best_name": "GIẢI GIAO LƯU CLUB"
   },
-  "generated": "2026-12-01T10:56:48+00:00"
+  "generated": "2026-12-03T01:11:26+00:00"
 }
 {
   "bands": {
@@ -1710,9 +1810,9 @@ Finished without details: 1
     }
   },
   "by_status": {
-    "eliminated": 2,
     "registered": 14,
     "winner": 1,
+    "eliminated": 2,
     "withdrew": 4
   }
 }
@@ -1818,10 +1918,50 @@ Finished without details: 1
   ]
 }
 Live/registered: 0
-/Users/hieudoan/git/github.com/hieudoanm/chess.com/packages/landing/mars/posts/rust/data/redeyesdarknessmetaldrago_arenas.json
-/Users/hieudoan/git/github.com/hieudoanm/chess.com/packages/landing/mars/posts/rust/data/redeyesdarknessmetaldrago_arenas_summary.json
+/Users/hieudoan/git/github.com/hieudoanm/chess.com/packages/landing/mars/posts/data/redeyesdarknessmetaldrago_arenas.json
+/Users/hieudoan/git/github.com/hieudoanm/chess.com/packages/landing/mars/posts/data/redeyesdarknessmetaldrago_arenas_summary.json
 redeyesdarknessmetaldrago: 21 finished arenas, 98 points, record 69W-9D-57L
 Podium: 4, top-10%: 7, median placement pct: 15.2%
+
+### redeyesdarknessmetaldrago — Arenas
+
+| Metric | Value |
+| --- | --- |
+| Finished arenas | 21 |
+| In progress | 0 |
+| Registered | 0 |
+| Points | 98 |
+| W / D / L | 69 / 9 / 57 |
+| Podium finishes | 4 |
+| Top-10% finishes | 7 of 21 |
+| Median placement | 15.2% |
+| Best placement | 1 — GIẢI GIAO LƯU CLUB |
+
+
+### By time class
+
+| Time class | Arenas | W | D | L | Points | Avg placement % |
+| --- | --- | --- | --- | --- | --- | --- |
+| blitz | 9 | 26 | 4 | 18 | 0 | 24.1% |
+| bullet | 10 | 27 | 2 | 32 | 0 | 27.1% |
+| daily | 1 | 1 | 0 | 3 | 19 | 4.8% |
+| unknown | 1 | 15 | 3 | 4 | 79 | 0.3% |
+
+
+### Biggest fields
+
+| Arena | Players | Placement | Points | Finished |
+| --- | --- | --- | --- | --- |
+| 2022-chess-com-daily-chess-championship | 33,633 | 110 | 79 |  |
+| Discord Việt Nam :) | 250 | 12 | 19 | 2023-08-16 |
+| 3|0 Blitz | 144 | 2 | 0 | 2025-10-03 |
+| 5|0 Blitz | 98 | 31 | 0 | 2021-12-28 |
+| 5|0 Blitz | 98 | 65 | 0 | 2022-01-05 |
+| 2|1 Bullet | 92 | 14 | 0 | 2022-01-12 |
+| 5|0 Blitz | 90 | 11 | 0 | 2022-01-05 |
+| 5|0 Blitz | 72 | 3 | 0 | 2021-12-25 |
+| 1|0 Bullet | 64 | 40 | 0 | 2021-12-27 |
+| 2|1 Bullet | 54 | 10 | 0 | 2021-12-25 |
 ```
 
 ## How it works

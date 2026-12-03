@@ -2,7 +2,15 @@
   "format_version": 2,
   "metadata": {
     "title": "chess.com - Streaks",
-    "language": "python"
+    "language": "python",
+    "frontmatter": {
+      "author": "hieudoan",
+      "date": "2026-12-01",
+      "description": "Daily chess activity — streaks, busiest days, weekday and hour patterns, and monthly volume — reconstructed from the public game archives.",
+      "order": "8",
+      "tags": "['chess', 'mini-apps', 'mars', 'python', 'chess.com', 'streaks']",
+      "title": "chess.com Streaks (Python Version)"
+    }
   },
   "cells": [
     {
@@ -58,7 +66,7 @@
       "outputs": [
         {
           "type": "text",
-          "text": "Player: redeyesdarknessmetaldrago (Hieu Doan)\nArchives to scan: 54\n"
+          "text": "Player: redeyesdarknessmetaldrago (Hieu Doan)\nArchives to scan: 55\n"
         }
       ]
     },
@@ -93,7 +101,7 @@
       "outputs": [
         {
           "type": "text",
-          "text": "Games analysed: 40,924\nActive days: 1,264\n"
+          "text": "Games analysed: 40,974\nActive days: 1,266\n"
         }
       ]
     },
@@ -113,7 +121,7 @@
       "outputs": [
         {
           "type": "text",
-          "text": "{\n  \"current\": {\n    \"days\": 22,\n    \"alive\": true,\n    \"last_active\": \"2026-11-30\"\n  },\n  \"longest\": {\n    \"start\": \"2026-03-27\",\n    \"end\": \"2026-08-21\",\n    \"days\": 148\n  },\n  \"longest_gap_days\": 172,\n  \"longest_gap_after\": \"2024-01-25\",\n  \"total_runs\": 120\n}\n"
+          "text": "{\n  \"current\": {\n    \"days\": 24,\n    \"alive\": true,\n    \"last_active\": \"2026-12-02\"\n  },\n  \"longest\": {\n    \"start\": \"2026-03-27\",\n    \"end\": \"2026-08-21\",\n    \"days\": 148\n  },\n  \"longest_gap_days\": 172,\n  \"longest_gap_after\": \"2024-01-25\",\n  \"total_runs\": 120\n}\n"
         }
       ]
     },
@@ -133,7 +141,7 @@
       "outputs": [
         {
           "type": "text",
-          "text": "{\n  \"games\": 40924,\n  \"rated\": 40914,\n  \"casual\": 10,\n  \"active_days\": 1264,\n  \"span_days\": 1875,\n  \"games_per_active_day\": 32.4,\n  \"active_day_pct\": 67.4,\n  \"busiest_day\": {\n    \"date\": \"2023-12-25\",\n    \"games\": 218\n  }\n}\n"
+          "text": "{\n  \"games\": 40974,\n  \"rated\": 40964,\n  \"casual\": 10,\n  \"active_days\": 1266,\n  \"span_days\": 1877,\n  \"games_per_active_day\": 32.4,\n  \"active_day_pct\": 67.4,\n  \"busiest_day\": {\n    \"date\": \"2023-12-25\",\n    \"games\": 218\n  }\n}\n"
         }
       ]
     },
@@ -153,7 +161,7 @@
       "outputs": [
         {
           "type": "text",
-          "text": "{\n  \"by_weekday\": {\n    \"Mon\": 6905,\n    \"Tue\": 5795,\n    \"Wed\": 5661,\n    \"Thu\": 6804,\n    \"Fri\": 5981,\n    \"Sat\": 5467,\n    \"Sun\": 4311\n  },\n  \"by_hour_utc\": {\n    \"00\": 409,\n    \"01\": 1649,\n    \"02\": 2017,\n    \"03\": 2298,\n    \"04\": 2334,\n    \"05\": 1671,\n    \"06\": 2159,\n    \"07\": 2773,\n    \"08\": 3334,\n    \"09\": 3629,\n    \"10\": 3642,\n    \"11\": 2790,\n    \"12\": 2626,\n    \"13\": 2407,\n    \"14\": 2006,\n    \"15\": 1379,\n    \"16\": 1228,\n    \"17\": 724,\n    \"18\": 611,\n    \"19\": 528,\n    \"20\": 272,\n    \"21\": 186,\n    \"22\": 135,\n    \"23\": 117\n  },\n  \"by_month\": {\n    \"2021-10\": 503,\n    \"2021-11\": 381,\n    \"2021-12\": 1004,\n    \"2022-01\": 1058,\n    \"2022-02\": 443,\n    \"2022-03\": 377,\n    \"2022-04\": 760,\n    \"2022-05\": 781,\n    \"2022-06\": 1580,\n    \"2022-07\": 487,\n    \"2022-08\": 882,\n    \"2022-09\": 1017,\n    \"2022-10\": 861,\n    \"2022-11\": 242,\n    \"2022-12\": 457,\n    \"2023-01\": 1115,\n    \"2023-02\": 614,\n    \"2023-03\": 383,\n    \"2023-04\": 579,\n    \"2023-05\": 493,\n    \"2023-06\": 350,\n    \"2023-07\": 743,\n    \"2023-08\": 1038,\n    \"2023-09\": 515,\n    \"2023-10\": 1,\n    \"2023-11\": 77,\n    \"2023-12\": 1444,\n    \"2024-01\": 1216,\n    \"2024-07\": 11,\n    \"2024-08\": 33,\n    \"2024-09\": 110,\n    \"2024-10\": 25,\n    \"2025-02\": 347,\n    \"2025-03\": 849,\n    \"2025-04\": 835,\n    \"2025-05\": 404,\n    \"2025-06\": 121,\n    \"2025-07\": 250,\n    \"2025-08\": 791,\n    \"2025-09\": 1370,\n    \"2025-10\": 703,\n    \"2025-11\": 800,\n    \"2025-12\": 1210,\n    \"2026-01\": 609,\n    \"2026-02\": 1270,\n    \"2026-03\": 421,\n    \"2026-04\": 1058,\n    \"2026-05\": 829,\n    \"2026-06\": 2578,\n    \"2026-07\": 1789,\n    \"2026-08\": 1273,\n    \"2026-09\": 984,\n    \"2026-10\": 1722,\n    \"2026-11\": 1131\n  }\n}\n"
+          "text": "{\n  \"by_weekday\": {\n    \"Mon\": 6905,\n    \"Tue\": 5834,\n    \"Wed\": 5672,\n    \"Thu\": 6804,\n    \"Fri\": 5981,\n    \"Sat\": 5467,\n    \"Sun\": 4311\n  },\n  \"by_hour_utc\": {\n    \"00\": 409,\n    \"01\": 1649,\n    \"02\": 2017,\n    \"03\": 2298,\n    \"04\": 2334,\n    \"05\": 1671,\n    \"06\": 2159,\n    \"07\": 2773,\n    \"08\": 3334,\n    \"09\": 3629,\n    \"10\": 3642,\n    \"11\": 2790,\n    \"12\": 2626,\n    \"13\": 2408,\n    \"14\": 2006,\n    \"15\": 1379,\n    \"16\": 1228,\n    \"17\": 724,\n    \"18\": 611,\n    \"19\": 535,\n    \"20\": 272,\n    \"21\": 194,\n    \"22\": 166,\n    \"23\": 120\n  },\n  \"by_month\": {\n    \"2021-10\": 503,\n    \"2021-11\": 381,\n    \"2021-12\": 1004,\n    \"2022-01\": 1058,\n    \"2022-02\": 443,\n    \"2022-03\": 377,\n    \"2022-04\": 760,\n    \"2022-05\": 781,\n    \"2022-06\": 1580,\n    \"2022-07\": 487,\n    \"2022-08\": 882,\n    \"2022-09\": 1017,\n    \"2022-10\": 861,\n    \"2022-11\": 242,\n    \"2022-12\": 457,\n    \"2023-01\": 1115,\n    \"2023-02\": 614,\n    \"2023-03\": 383,\n    \"2023-04\": 579,\n    \"2023-05\": 493,\n    \"2023-06\": 350,\n    \"2023-07\": 743,\n    \"2023-08\": 1038,\n    \"2023-09\": 515,\n    \"2023-10\": 1,\n    \"2023-11\": 77,\n    \"2023-12\": 1444,\n    \"2024-01\": 1216,\n    \"2024-07\": 11,\n    \"2024-08\": 33,\n    \"2024-09\": 110,\n    \"2024-10\": 25,\n    \"2025-02\": 347,\n    \"2025-03\": 849,\n    \"2025-04\": 835,\n    \"2025-05\": 404,\n    \"2025-06\": 121,\n    \"2025-07\": 250,\n    \"2025-08\": 791,\n    \"2025-09\": 1370,\n    \"2025-10\": 703,\n    \"2025-11\": 800,\n    \"2025-12\": 1210,\n    \"2026-01\": 609,\n    \"2026-02\": 1270,\n    \"2026-03\": 421,\n    \"2026-04\": 1058,\n    \"2026-05\": 829,\n    \"2026-06\": 2578,\n    \"2026-07\": 1789,\n    \"2026-08\": 1273,\n    \"2026-09\": 984,\n    \"2026-10\": 1722,\n    \"2026-11\": 1131,\n    \"2026-12\": 50\n  }\n}\n"
         }
       ]
     },
@@ -173,7 +181,7 @@
       "outputs": [
         {
           "type": "text",
-          "text": "{\n  \"Mon\": {\n    \"bullet\": 5831,\n    \"blitz\": 893,\n    \"rapid\": 166,\n    \"daily\": 0,\n    \"-\": 15\n  },\n  \"Tue\": {\n    \"bullet\": 4987,\n    \"blitz\": 694,\n    \"rapid\": 104,\n    \"daily\": 0,\n    \"-\": 10\n  },\n  \"Wed\": {\n    \"bullet\": 4790,\n    \"blitz\": 827,\n    \"rapid\": 35,\n    \"daily\": 0,\n    \"-\": 9\n  },\n  \"Thu\": {\n    \"bullet\": 5603,\n    \"blitz\": 1074,\n    \"rapid\": 113,\n    \"daily\": 0,\n    \"-\": 14\n  },\n  \"Fri\": {\n    \"bullet\": 4596,\n    \"blitz\": 1206,\n    \"rapid\": 174,\n    \"daily\": 0,\n    \"-\": 5\n  },\n  \"Sat\": {\n    \"bullet\": 4069,\n    \"blitz\": 1244,\n    \"rapid\": 144,\n    \"daily\": 0,\n    \"-\": 10\n  },\n  \"Sun\": {\n    \"bullet\": 3501,\n    \"blitz\": 714,\n    \"rapid\": 86,\n    \"daily\": 3,\n    \"-\": 7\n  }\n}\n"
+          "text": "{\n  \"Mon\": {\n    \"bullet\": 5831,\n    \"blitz\": 893,\n    \"rapid\": 166,\n    \"daily\": 0,\n    \"-\": 15\n  },\n  \"Tue\": {\n    \"bullet\": 5026,\n    \"blitz\": 694,\n    \"rapid\": 104,\n    \"daily\": 0,\n    \"-\": 10\n  },\n  \"Wed\": {\n    \"bullet\": 4801,\n    \"blitz\": 827,\n    \"rapid\": 35,\n    \"daily\": 0,\n    \"-\": 9\n  },\n  \"Thu\": {\n    \"bullet\": 5603,\n    \"blitz\": 1074,\n    \"rapid\": 113,\n    \"daily\": 0,\n    \"-\": 14\n  },\n  \"Fri\": {\n    \"bullet\": 4596,\n    \"blitz\": 1206,\n    \"rapid\": 174,\n    \"daily\": 0,\n    \"-\": 5\n  },\n  \"Sat\": {\n    \"bullet\": 4069,\n    \"blitz\": 1244,\n    \"rapid\": 144,\n    \"daily\": 0,\n    \"-\": 10\n  },\n  \"Sun\": {\n    \"bullet\": 3501,\n    \"blitz\": 714,\n    \"rapid\": 86,\n    \"daily\": 3,\n    \"-\": 7\n  }\n}\n"
         }
       ]
     },
@@ -213,27 +221,27 @@
       "outputs": [
         {
           "type": "text",
-          "text": "/Users/hieudoan/git/github.com/hieudoanm/chess.com/packages/landing/mars/posts/python/data/redeyesdarknessmetaldrago_streaks.json\n/Users/hieudoan/git/github.com/hieudoanm/chess.com/packages/landing/mars/posts/python/data/redeyesdarknessmetaldrago_streaks_summary.json\n"
+          "text": "/Users/hieudoan/git/github.com/hieudoanm/chess.com/packages/landing/mars/posts/data/redeyesdarknessmetaldrago_streaks.json\n/Users/hieudoan/git/github.com/hieudoanm/chess.com/packages/landing/mars/posts/data/redeyesdarknessmetaldrago_streaks_summary.json\n"
         }
       ]
     },
     {
       "id": "cell-24",
       "cell_type": "markdown",
-      "source": "## Results summary\n\nA compact text recap — games, active days, current/longest streak and\nthe busiest day — for scanning notebook output without opening the\nJSON payloads.\n",
+      "source": "## Results summary\n\nThe final cell prints a compact recap — headline metrics plus the key\nbreakdown tables — as GitHub-flavoured markdown tables (via `pandas`\n`to_markdown`, which needs `tabulate`), so the exported post shows the\nnumbers as real tables.",
       "metadata": {},
       "outputs": []
     },
     {
       "id": "cell-25",
       "cell_type": "code",
-      "source": "print(f\"{canonical}: {total_games:,} games over {active_days:,} active days \"\n      f\"({active_days / span_days * 100:.1f}% of {span_days:,}-day span)\"\n      if span_days else f\"{canonical}: {total_games:,} games\")\nif current:\n    print(f\"Current streak: {current['days']} days\"\n          f\"{' (alive)' if current['alive'] else ' (broken)'}\")\nif longest:\n    lj = run_json(longest)\n    print(f\"Longest streak: {longest['days']} days ({lj['start']} → {lj['end']})\")\nif busiest_day is not None:\n    print(f\"Busiest day: {fmt_date(busiest_day * 86400)} ({busiest_games:,} games)\")\n",
+      "source": "print(f\"{canonical}: {total_games:,} games over {active_days:,} active days \"\n      f\"({active_days / span_days * 100:.1f}% of {span_days:,}-day span)\"\n      if span_days else f\"{canonical}: {total_games:,} games\")\nif current:\n    print(f\"Current streak: {current['days']} days\"\n          f\"{' (alive)' if current['alive'] else ' (broken)'}\")\nif longest:\n    lj = run_json(longest)\n    print(f\"Longest streak: {longest['days']} days ({lj['start']} → {lj['end']})\")\nif busiest_day is not None:\n    print(f\"Busiest day: {fmt_date(busiest_day * 86400)} ({busiest_games:,} games)\")\n\n\n# --- Markdown recap (rendered as tables in the exported post) ---\nimport pandas as pd\n\ndef _pct(x):\n    return f\"{x * 100:.1f}%\" if x is not None else \"-\"\n\nprint(f\"\\n### {canonical} — Streaks\\n\")\nprint(pd.DataFrame({\n    \"Metric\": [\"Games\", \"Active days\", \"Day-span coverage\",\n               \"Games / active day\", \"Current streak\", \"Longest streak\",\n               \"Longest gap\", \"Busiest day\"],\n    \"Value\": [\n        f\"{total_games:,}\", f\"{active_days:,}\",\n        f\"{volume['active_day_pct']:.1f}%\", volume[\"games_per_active_day\"],\n        (f\"{current['days']}d\"\n         f\"{' (alive)' if current['alive'] else ' (broken)'}\")\n        if current else \"-\",\n        (f\"{longest['days']}d ({run_json(longest)['start']} → \"\n         f\"{run_json(longest)['end']})\") if longest else \"-\",\n        f\"{streaks['longest_gap_days']:,}d\",\n        (f\"{fmt_date(busiest_day * 86400)} ({busiest_games:,} games)\"\n         if busiest_day is not None else \"-\"),\n    ],\n}).to_markdown(index=False))\n\nwd = pd.DataFrame([{\"Weekday\": d, \"Games\": rhythm[\"by_weekday\"][d]}\n                   for d in rhythm[\"by_weekday\"]])\nprint(\"\\n### Games by weekday (UTC)\\n\")\nprint(wd.to_markdown(index=False))\n\nif rhythm[\"by_month\"]:\n    mo = pd.DataFrame([{\"Month\": m, \"Games\": rhythm[\"by_month\"][m]}\n                       for m in rhythm[\"by_month\"]])\n    print(\"\\n### Games by month (UTC)\\n\")\n    print(mo.to_markdown(index=False))\n",
       "metadata": {},
       "execution_count": 12,
       "outputs": [
         {
           "type": "text",
-          "text": "redeyesdarknessmetaldrago: 40,924 games over 1,264 active days (67.4% of 1,875-day span)\nCurrent streak: 22 days (alive)\nLongest streak: 148 days (2026-03-27 → 2026-08-21)\nBusiest day: 2023-12-25 (218 games)\n"
+          "text": "redeyesdarknessmetaldrago: 40,974 games over 1,266 active days (67.4% of 1,877-day span)\nCurrent streak: 24 days (alive)\nLongest streak: 148 days (2026-03-27 → 2026-08-21)\nBusiest day: 2023-12-25 (218 games)\n\n### redeyesdarknessmetaldrago — Streaks\n\n| Metric             | Value                          |\n|:-------------------|:-------------------------------|\n| Games              | 40,974                         |\n| Active days        | 1,266                          |\n| Day-span coverage  | 67.4%                          |\n| Games / active day | 32.4                           |\n| Current streak     | 24d (alive)                    |\n| Longest streak     | 148d (2026-03-27 → 2026-08-21) |\n| Longest gap        | 172d                           |\n| Busiest day        | 2023-12-25 (218 games)         |\n\n### Games by weekday (UTC)\n\n| Weekday   |   Games |\n|:----------|--------:|\n| Mon       |    6905 |\n| Tue       |    5834 |\n| Wed       |    5672 |\n| Thu       |    6804 |\n| Fri       |    5981 |\n| Sat       |    5467 |\n| Sun       |    4311 |\n\n### Games by month (UTC)\n\n| Month   |   Games |\n|:--------|--------:|\n| 2021-10 |     503 |\n| 2021-11 |     381 |\n| 2021-12 |    1004 |\n| 2022-01 |    1058 |\n| 2022-02 |     443 |\n| 2022-03 |     377 |\n| 2022-04 |     760 |\n| 2022-05 |     781 |\n| 2022-06 |    1580 |\n| 2022-07 |     487 |\n| 2022-08 |     882 |\n| 2022-09 |    1017 |\n| 2022-10 |     861 |\n| 2022-11 |     242 |\n| 2022-12 |     457 |\n| 2023-01 |    1115 |\n| 2023-02 |     614 |\n| 2023-03 |     383 |\n| 2023-04 |     579 |\n| 2023-05 |     493 |\n| 2023-06 |     350 |\n| 2023-07 |     743 |\n| 2023-08 |    1038 |\n| 2023-09 |     515 |\n| 2023-10 |       1 |\n| 2023-11 |      77 |\n| 2023-12 |    1444 |\n| 2024-01 |    1216 |\n| 2024-07 |      11 |\n| 2024-08 |      33 |\n| 2024-09 |     110 |\n| 2024-10 |      25 |\n| 2025-02 |     347 |\n| 2025-03 |     849 |\n| 2025-04 |     835 |\n| 2025-05 |     404 |\n| 2025-06 |     121 |\n| 2025-07 |     250 |\n| 2025-08 |     791 |\n| 2025-09 |    1370 |\n| 2025-10 |     703 |\n| 2025-11 |     800 |\n| 2025-12 |    1210 |\n| 2026-01 |     609 |\n| 2026-02 |    1270 |\n| 2026-03 |     421 |\n| 2026-04 |    1058 |\n| 2026-05 |     829 |\n| 2026-06 |    2578 |\n| 2026-07 |    1789 |\n| 2026-08 |    1273 |\n| 2026-09 |     984 |\n| 2026-10 |    1722 |\n| 2026-11 |    1131 |\n| 2026-12 |      50 |\n"
         }
       ]
     },

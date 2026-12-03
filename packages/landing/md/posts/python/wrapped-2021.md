@@ -12,124 +12,666 @@ tags: ['chess', 'mini-apps', 'mars', 'python', 'chess.com', 'wrapped']
 
 # chess.com Wrapped 2021
 
-One notebook, one year: `mars/posts/python/wrapped-2021.mars` fetches every
-monthly archive belonging to 2021, flattens the games into play records and
-packages the recap as JSON under `data/`. This writeup covers that single year —
-the notebook structure is identical across all six wrapped notebooks, only the
-`YEAR` constant and payload filenames change.
+Spotify Wrapped, but for chess.com: one notebook per year that rebuilds a
+player's whole 2021 from the public game archives and packages it as a recap
+payload — the same stats a "Wrapped" story would show:
 
-## The 2021 recap
+- **Totals** — games, wins/draws/losses, score %, rated games, unique opponents,
+  games as White.
+- **Rating journey** — min, max, and start→end rating across the year.
+- **Streaks** — longest consecutive win and loss runs.
+- **Opponents** — most-played opponent, nemesis (most losses), rival (losing
+  record, 5+ games), best record (10+ games), top-10 list.
+- **Openings & speeds** — favourite ECO opening and time control, plus the full
+  speed mix.
+- **Calendar** — busiest day, top weekday, top month, and a per-month W/D/L
+  timeline.
 
-| Metric              | Value                               |
-| ------------------- | ----------------------------------- |
-| Games               | 1,888 (1,012W / 122D / 754L)        |
-| Score               | 56.8%                               |
-| Rating              | 524 → 1541 (+1017) · range 524–1791 |
-| Longest streaks     | 14 wins · 7 losses                  |
-| Unique opponents    | 1,523 (941 games as White)          |
-| Favourite opening   | Philidor Defense 3.Bc4 (42 games)   |
-| Favourite speed     | bullet (1372 games)                 |
-| Busiest day         | 2021-12-23 (130 games)              |
-| Top weekday / month | Thursday / 2021-12                  |
-| First → last game   | 2021-10-13 → 2021-12-30             |
+Set `USER` and `YEAR` in the setup cell, then run top to bottom. Payloads are
+written to `data/` as JSON for the static site.
 
-Opponent cards:
+Honest gaps: archives only contain rated and casual games played on chess.com —
+puzzles, lessons and games elsewhere do not appear. Draws are counted from the
+player's own result string (`draw`, `agreed`, `repetition`, `insufficient`,
+`stalemate`, `timevsinsufficient`, `50move`); everything else non-`win` is a
+loss.
 
-- **Most played:** **Aladine2020** — 9 games, 6W/1D/2L (score 72.2%)
-- **Nemesis:** **MIMarina** — 9 games, 6W/0D/3L (score 66.7%)
-- **Rival:** **alinutza007** — 5 games, 0W/4D/1L (score 40.0%)
-- **Best record:** —
+## Setup
 
-### Monthly timeline
+Imports and shared configuration. `USER` is the Chess.com username, `YEAR`
+selects the archive year, `BASE` is the public API root, `MAX_WORKERS` bounds
+parallel archive fetches, `DATA_DIR` is where payloads land.
 
-| Month   | Games |   W |   D |   L | Score |
-| ------- | ----: | --: | --: | --: | ----: |
-| 2021-10 |   503 | 330 |  23 | 150 | 67.9% |
-| 2021-11 |   381 | 184 |  27 | 170 | 51.8% |
-| 2021-12 | 1,004 | 498 |  72 | 434 | 53.2% |
-
-### Speed mix
-
-| Speed  | Games | Share |
-| ------ | ----: | ----: |
-| Bullet | 1,372 | 72.7% |
-| Blitz  |   503 | 26.6% |
-| Rapid  |    13 |  0.7% |
-
-### Top opponents
-
-|   # | Opponent            | Games |   W |   D |   L |  Score |
-| --: | ------------------- | ----: | --: | --: | --: | -----: |
-|   1 | **Aladine2020**     |     9 |   6 |   1 |   2 |  72.2% |
-|   2 | **MIMarina**        |     9 |   6 |   0 |   3 |  66.7% |
-|   3 | **Jay8877**         |     8 |   8 |   0 |   0 | 100.0% |
-|   4 | **astgmtmr**        |     8 |   8 |   0 |   0 | 100.0% |
-|   5 | **gordongecko2**    |     8 |   5 |   1 |   2 |  68.8% |
-|   6 | **djizapyramide**   |     7 |   4 |   0 |   3 |  57.1% |
-|   7 | **nofriendsHans**   |     7 |   4 |   0 |   3 |  57.1% |
-|   8 | **AD1964**          |     5 |   3 |   0 |   2 |  60.0% |
-|   9 | **Gonzalo_G**       |     5 |   2 |   1 |   2 |  50.0% |
-|  10 | **PhungAnhTu_2010** |     5 |   4 |   0 |   1 |  80.0% |
-
-## How the notebook produces it
-
-### Setup
+Helpers: `get_json_opt`/`get_json` wrap GETs (chess.com requires a User-Agent
+header); `speed_of` buckets a time control into bullet/blitz/rapid/daily;
+`outcome_for` maps the player's own result string to win/draw/loss;
+`opening_name` decodes ECO URL slugs; `month_key`/`fmt_date` format timestamps.
 
 ```python
+import json
+from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime, timezone
+from pathlib import Path
+from urllib.parse import unquote
+from urllib.request import Request, urlopen
+
 USER = "RedEyesDarknessMetalDrago"
 BASE = "https://api.chess.com/pub"
 YEAR = 2021
 MAX_WORKERS = 8
+DATA_DIR = Path.cwd() / "data"
+DATA_DIR.mkdir(exist_ok=True)
+
+SPEEDS = ["bullet", "blitz", "rapid", "daily", "-"]
+WEEKDAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
+DRAW_RESULTS = {"draw", "agreed", "repetition", "insufficient", "stalemate",
+                "timevsinsufficient", "50move"}
 ```
 
-`YEAR = 2021` is the only knob — archives are monthly JSON blobs under
-`/player/{user}/games/{year}/{month}`, so filtering the archive list on `/2021/`
-selects exactly this year's months:
-
-```python
-archives = [u for u in all_archives if f"/{YEAR}/" in u]
-```
-
-### Outcome semantics
+### `outcome_for` semantics
 
 Chess.com stores the _method_ in each side's `result` field: the winner's is
-`"win"`, the loser's names how the game ended (`"checkmated"`, `"resigned"`,
-`"timeout"`, ...), and draws use `"draw"`, `"agreed"`, `"repetition"`,
-`"insufficient"`, `"stalemate"`, `"timevsinsufficient"` or `"50move"`.
-`DRAW_RESULTS` holds that set — getting it wrong silently turns every draw into
-a loss.
+literally `"win"`, the loser's names how the game ended (`"checkmated"`,
+`"resigned"`, `"timeout"`, `"abandoned"`, ...), and draws use `"draw"`,
+`"agreed"`, `"repetition"`, `"insufficient"`, `"stalemate"`,
+`"timevsinsufficient"` or `"50move"`. `DRAW_RESULTS` holds that draw set —
+everything else that isn't `"win"` counts as a loss.
 
 ```python
+def get_json_opt(url):
+    try:
+        req = Request(url, headers={"User-Agent": "chess-wrapped-notebook/0.1"})
+        with urlopen(req, timeout=60) as r:
+            return json.loads(r.read())
+    except Exception:
+        return None
+
+def get_json(url):
+    data = get_json_opt(url)
+    if data is None:
+        raise RuntimeError(f"get_json failed: {url}")
+    return data
+
+def fmt_date(seconds):
+    if not seconds:
+        return ""
+    return datetime.fromtimestamp(int(seconds), tz=timezone.utc).strftime("%Y-%m-%d")
+
+def speed_of(time_control):
+    base = (time_control or "").split("+")[0].strip()
+    if not base or not base.isdigit():
+        return "-"
+    secs = int(base)
+    if secs < 180:
+        return "bullet"
+    if secs < 600:
+        return "blitz"
+    if secs < 900:
+        return "rapid"
+    return "daily"
+
 def outcome_for(player_result):
+    """Map a player's own chess.com result string to win/draw/loss.
+
+    The winner's result is literally "win"; the loser's names the method
+    ("checkmated", "resigned", "timeout", ...); draws use "draw"/"agreed"/
+    "repetition"/"insufficient"/"stalemate"/"timevsinsufficient"/"50move".
+    """
     if player_result == "win":
         return "win"
     if player_result in DRAW_RESULTS:
         return "draw"
     return "loss"
+
+def opening_name(eco_url):
+    """Decode an ECO URL slug (e.g. /opening/modern-defense-...) to a name."""
+    if not eco_url:
+        return None
+    slug = eco_url.rstrip("/").rsplit("/", 1)[-1]
+    name = unquote(slug).replace("-", " ").strip()
+    return name.title() if name else None
+
+def month_key(seconds):
+    return datetime.fromtimestamp(int(seconds), tz=timezone.utc).strftime("%Y-%m")
+
+def iso_now():
+    return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%S+00:00")
 ```
 
-### Records → payload
+## Fetch the profile and the year's archives
 
-Each game becomes a record (timestamp, speed bucket, outcome, opponent, ratings,
-colour, decoded ECO opening). The notebook then computes totals (W/D/L + score),
-the rating min/max/start→end, longest win/loss streaks, per-opponent cards (most
-played / nemesis / rival / best), opening and speed favourites, calendar stats
-and the per-month timeline — and writes two files:
+`GET /player/{user}` resolves the canonical username;
+`GET /player/{user}/games/archives` lists monthly archive URLs. Only archives
+whose URL contains `/2021/` are kept — one notebook per year.
 
-- `data/{user}_wrapped_2021.json` — the full recap above.
-- `data/{user}_wrapped_2021_summary.json` — the compact card stats the static
-  site embeds.
+```python
+profile = get_json(f"{BASE}/player/{USER}")
+canonical = profile.get("username") or USER
+print(f"Player: {canonical} ({profile.get('name', '')})")
+
+arch_resp = get_json(f"{BASE}/player/{canonical}/games/archives")
+all_archives = sorted(arch_resp.get("archives") or [])
+archives = [u for u in all_archives if f"/{YEAR}/" in u]
+print(f"Archives in {YEAR}: {len(archives)} of {len(all_archives)}")
+```
+
+```text
+Player: redeyesdarknessmetaldrago (Hieu Doan)
+Archives in 2021: 3 of 55
+```
+
+## Scan archives into play records
+
+`scan_archive` flattens each monthly archive into wrapped records: timestamp,
+rated flag, speed bucket, outcome (from the user's own result), opponent
+username/title/ratings, colour, and decoded opening name. Archives are fetched
+in parallel with `ThreadPoolExecutor`.
+
+```python
+def scan_archive(url, user_lower):
+    """Flatten one monthly archive into wrapped records for the user."""
+    data = get_json_opt(url)
+    if data is None:
+        print(f"  archive failed {url}")
+        return []
+    found = []
+    for g in data.get("games") or []:
+        white = g.get("white") or {}
+        black = g.get("black") or {}
+        wuser = (white.get("username") or "").lower() == user_lower
+        buser = (black.get("username") or "").lower() == user_lower
+        if not (wuser or buser):
+            continue
+        me = white if wuser else black
+        opp = black if wuser else white
+        found.append({
+            "ts": g.get("end_time") or 0,
+            "rated": True if g.get("rated") is None else bool(g.get("rated")),
+            "speed": speed_of(g.get("time_control") or ""),
+            "outcome": outcome_for(me.get("result") or ""),
+            "opponent": opp.get("username") or "?",
+            "opponent_title": opp.get("title") or "",
+            "my_rating": me.get("rating"),
+            "opp_rating": opp.get("rating"),
+            "color": "white" if wuser else "black",
+            "opening": opening_name(g.get("eco") or ""),
+        })
+    return found
+```
+
+## Keep only this year's games
+
+Monthly archives line up with calendar months, but `end_time` can spill a few
+hours across a boundary, so plays are filtered again on the UTC year of `ts` and
+sorted chronologically — streaks and rating deltas depend on order.
+
+```python
+user_lower = canonical.lower()
+plays = []
+with ThreadPoolExecutor(max_workers=MAX_WORKERS) as ex:
+    for chunk in ex.map(lambda u: scan_archive(u, user_lower), archives):
+        plays.extend(chunk)
+
+# Archives are monthly, but guard the year boundary anyway.
+plays = [p for p in plays
+         if datetime.fromtimestamp(p["ts"], tz=timezone.utc).year == YEAR]
+plays.sort(key=lambda p: p["ts"])
+print(f"Games in {YEAR}: {len(plays):,}")
+```
+
+```text
+Games in 2021: 1,888
+```
+
+## Headline totals and rating journey
+
+`wdl` counts wins/draws/losses and the score (`(W + ½D) / N`). `totals` adds
+rated-game count, unique opponents, White-game count, and the first/ last game
+dates. `rating` tracks min/max plus the start→end delta — the player's rating
+_after_ each of their games, in chronological order.
+
+```python
+def wdl(rows):
+    w = sum(g["outcome"] == "win" for g in rows)
+    d = sum(g["outcome"] == "draw" for g in rows)
+    l = sum(g["outcome"] == "loss" for g in rows)
+    n = len(rows)
+    return {
+        "games": n, "wins": w, "draws": d, "losses": l,
+        "score": round((w + 0.5 * d) / n, 4) if n else 0.0,
+    }
+
+totals = wdl(plays)
+totals["rated_games"] = sum(1 for p in plays if p["rated"])
+totals["unique_opponents"] = len({p["opponent"] for p in plays})
+totals["white_games"] = sum(1 for p in plays if p["color"] == "white")
+totals["first_game"] = fmt_date(plays[0]["ts"]) if plays else None
+totals["last_game"] = fmt_date(plays[-1]["ts"]) if plays else None
+
+ratings = [p["my_rating"] for p in plays if p.get("my_rating")]
+rating = {
+    "min": min(ratings) if ratings else None,
+    "max": max(ratings) if ratings else None,
+    "start": ratings[0] if ratings else None,
+    "end": ratings[-1] if ratings else None,
+}
+print(json.dumps({"totals": totals, "rating": rating}, indent=2))
+```
+
+```text
+{
+  "totals": {
+    "games": 1888,
+    "wins": 1012,
+    "draws": 122,
+    "losses": 754,
+    "score": 0.5683,
+    "rated_games": 1888,
+    "unique_opponents": 1523,
+    "white_games": 941,
+    "first_game": "2021-10-13",
+    "last_game": "2021-12-30"
+  },
+  "rating": {
+    "min": 524,
+    "max": 1791,
+    "start": 524,
+    "end": 1541
+  }
+}
+```
+
+## Longest streaks
+
+One pass over the sorted plays builds consecutive win/loss runs; draws break
+both. `streaks` keeps the two maxima — the Wrapped "hot streak" and "cold
+streak" numbers.
+
+```python
+# Consecutive-game win/loss runs across the whole year.
+longest_win = cur_win = longest_loss = cur_loss = 0
+for p in plays:
+    if p["outcome"] == "win":
+        cur_win += 1
+        cur_loss = 0
+    elif p["outcome"] == "loss":
+        cur_loss += 1
+        cur_win = 0
+    else:
+        cur_win = cur_loss = 0
+    longest_win = max(longest_win, cur_win)
+    longest_loss = max(longest_loss, cur_loss)
+
+streaks = {"longest_win": longest_win, "longest_loss": longest_loss}
+print(streaks)
+```
+
+```text
+{'longest_win': 14, 'longest_loss': 7}
+```
+
+## Opponent cards
+
+`opp_agg` aggregates a W/D/L record per opponent. Four headline cards are
+derived:
+
+- **top_opponent** — most games played against.
+- **nemesis** — opponent with the most wins _against_ you.
+- **rival** — losing record (score < 50%) over 5+ games.
+- **best_opponent** — highest score over 10+ games.
+
+`top_opponents` ships the ten most-played opponents for tables/charts.
+
+```python
+# Head-to-head records against every opponent.
+opp_agg = {}
+for p in plays:
+    e = opp_agg.setdefault(p["opponent"], {
+        "username": p["opponent"], "games": 0, "wins": 0,
+        "draws": 0, "losses": 0, "opponent_title": p["opponent_title"],
+    })
+    e["games"] += 1
+    e[{"win": "wins", "draw": "draws", "loss": "losses"}[p["outcome"]]] += 1
+
+for e in opp_agg.values():
+    e["score"] = round((e["wins"] + 0.5 * e["draws"]) / e["games"], 4)
+    if not e["opponent_title"]:
+        del e["opponent_title"]
+
+by_games = sorted(opp_agg.values(), key=lambda e: (-e["games"], e["username"]))
+
+def card(e):
+    if not e:
+        return None
+    return {
+        "username": e["username"], "games": e["games"], "wins": e["wins"],
+        "draws": e["draws"], "losses": e["losses"], "score": e["score"],
+    }
+
+top_opponent = card(by_games[0] if by_games else None)
+nemesis = card(max(opp_agg.values(),
+                   key=lambda e: (e["losses"], e["games"]), default=None))
+rival = card(max((e for e in opp_agg.values()
+                  if e["games"] >= 5 and e["score"] < 0.5),
+                 key=lambda e: e["losses"], default=None))
+regulars = [e for e in by_games if e["games"] >= 10]
+best_opponent = card(max(regulars, key=lambda e: e["score"], default=None))
+
+opponents = {
+    "top_opponent": top_opponent,
+    "nemesis": nemesis,
+    "rival": rival,
+    "best_opponent": best_opponent,
+    "top_opponents": by_games[:10],
+}
+print(json.dumps(opponents["top_opponent"], indent=2))
+```
+
+```text
+{
+  "username": "Aladine2020",
+  "games": 9,
+  "wins": 6,
+  "draws": 1,
+  "losses": 2,
+  "score": 0.7222
+}
+```
+
+## Openings, speeds and calendar
+
+Counters produce the remaining Wrapped panels: favourite opening (by ECO slug
+frequency), speed mix, busiest day, top weekday, top month, and a per-month
+W/D/L timeline for the activity chart.
+
+```python
+# Openings, time controls and the calendar.
+opening_agg = Counter(p["opening"] for p in plays if p["opening"])
+speed_agg = Counter(p["speed"] for p in plays)
+day_agg = Counter(p["ts"] // 86400 for p in plays)
+weekday_agg = Counter(
+    datetime.fromtimestamp(p["ts"], tz=timezone.utc).weekday() for p in plays)
+month_agg = Counter(month_key(p["ts"]) for p in plays)
+
+openings = {
+    "favorite": {"name": opening_agg.most_common(1)[0][0],
+                 "games": opening_agg.most_common(1)[0][1]}
+                if opening_agg else None,
+    "top": [{"name": k, "games": v} for k, v in opening_agg.most_common(5)],
+}
+speeds = {
+    "favorite": {"name": speed_agg.most_common(1)[0][0],
+                 "games": speed_agg.most_common(1)[0][1]}
+              if speed_agg else None,
+    "mix": {k: speed_agg.get(k, 0) for k in SPEEDS},
+}
+busiest_day, busiest_n = day_agg.most_common(1)[0] if day_agg else (0, 0)
+calendar = {
+    "busiest_day": datetime.fromtimestamp(
+        busiest_day * 86400, tz=timezone.utc).strftime("%Y-%m-%d")
+        if busiest_day else None,
+    "busiest_day_games": busiest_n,
+    "top_weekday": WEEKDAYS[weekday_agg.most_common(1)[0][0]]
+        if weekday_agg else None,
+    "top_month": month_agg.most_common(1)[0][0] if month_agg else None,
+}
+months = [{"month": m,
+           **wdl([p for p in plays if month_key(p["ts"]) == m])}
+          for m in sorted(month_agg)]
+print(json.dumps({"openings": openings, "speeds": speeds,
+                  "calendar": calendar}, indent=2)[:1200])
+```
+
+```text
+{
+  "openings": {
+    "favorite": {
+      "name": "Philidor Defense 3.Bc4",
+      "games": 42
+    },
+    "top": [
+      {
+        "name": "Philidor Defense 3.Bc4",
+        "games": 42
+      },
+      {
+        "name": "Giuoco Piano Game Giuoco Pianissimo Variation 4...D6",
+        "games": 40
+      },
+      {
+        "name": "Scotch Game 3...Exd4 4.Nxd4 Nxd4 5.Qxd4",
+        "games": 36
+      },
+      {
+        "name": "French Defense Exchange Variation 3...Exd5",
+        "games": 31
+      },
+      {
+        "name": "Kings Pawn Opening Kings Knight Variation",
+        "games": 25
+      }
+    ]
+  },
+  "speeds": {
+    "favorite": {
+      "name": "bullet",
+      "games": 1372
+    },
+    "mix": {
+      "bullet": 1372,
+      "blitz": 503,
+      "rapid": 13,
+      "daily": 0,
+      "-": 0
+    }
+  },
+  "calendar": {
+    "busiest_day": "2021-12-23",
+    "busiest_day_games": 130,
+    "top_weekday": "Thursday",
+    "top_month": "2021-12"
+  }
+}
+```
+
+## Write the payloads
+
+Two JSON files under `data/`:
+
+- `{user}_wrapped_{year}.json` — the full recap (totals, rating, streaks,
+  opponent cards + top-10, openings, speeds, calendar, monthly timeline).
+- `{user}_wrapped_{year}_summary.json` — the compact card stats the static site
+  embeds.
+
+```python
+slug = "".join(c for c in canonical.lower() if c.isalnum())
+
+player_json = {
+    "format_version": 1,
+    "player": canonical,
+    "user": USER,
+    "year": YEAR,
+    "generated_at": iso_now(),
+    "totals": totals,
+    "rating": rating,
+    "streaks": streaks,
+    "opponents": opponents,
+    "openings": openings,
+    "speeds": speeds,
+    "calendar": calendar,
+    "months": months,
+}
+(DATA_DIR / f"{slug}_wrapped_{YEAR}.json").write_text(
+    json.dumps(player_json, indent=2) + "\n")
+
+summary_json = {
+    "format_version": 1,
+    "player": canonical,
+    "year": YEAR,
+    "generated_at": iso_now(),
+    "totals": totals,
+    "rating": rating,
+    "streaks": streaks,
+    "favorite_opening": openings["favorite"],
+    "favorite_speed": speeds["favorite"],
+    "top_opponent": opponents["top_opponent"],
+    "nemesis": opponents["nemesis"],
+    "best_opponent": opponents["best_opponent"],
+    "calendar": calendar,
+}
+(DATA_DIR / f"{slug}_wrapped_{YEAR}_summary.json").write_text(
+    json.dumps(summary_json, indent=2) + "\n")
+print(f"Wrote {slug}_wrapped_{YEAR}.json and "
+      f"{slug}_wrapped_{YEAR}_summary.json")
+```
+
+```text
+Wrote redeyesdarknessmetaldrago_wrapped_2021.json and redeyesdarknessmetaldrago_wrapped_2021_summary.json
+```
+
+## Results summary
+
+The final cell prints a compact recap — headline metrics plus the key breakdown
+tables — as GitHub-flavoured markdown tables (via `pandas` `to_markdown`, which
+needs `tabulate`), so the exported post shows the numbers as real tables.
+
+```python
+score_pct = totals["score"] * 100
+fav_opening = openings["favorite"]["name"] if openings["favorite"] else "-"
+fav_speed = speeds["favorite"]["name"] if speeds["favorite"] else "-"
+print(f"""
+================ chess.com Wrapped {YEAR} ================
+{canonical} played {totals['games']:,} games
+  {totals['wins']:,} wins / {totals['draws']:,} draws / {totals['losses']:,} losses
+  score {score_pct:.1f}%  |  rating {rating['start']} -> {rating['end']}
+  longest win streak {streaks['longest_win']}, longest loss streak {streaks['longest_loss']}
+  favorite opening: {fav_opening}
+  favorite speed:   {fav_speed}
+  busiest day:      {calendar['busiest_day']} ({calendar['busiest_day_games']} games)
+============================================================""")
+
+
+# --- Markdown recap (rendered as tables in the exported post) ---
+import pandas as pd
+
+def _pct(x):
+    return f"{x * 100:.1f}%" if x is not None else "-"
+
+score_pct = totals["score"] * 100
+fav_opening = openings["favorite"]["name"] if openings["favorite"] else "-"
+fav_speed = speeds["favorite"]["name"] if speeds["favorite"] else "-"
+
+headline = pd.DataFrame({
+    "Metric": [
+        "Games", "W / D / L", "Score", "Rating (start → end)", "Rating range",
+        "Longest win streak", "Longest loss streak", "Unique opponents",
+        "Games as White", "First → last game", "Favourite opening",
+        "Favourite speed", "Busiest day", "Top weekday", "Top month",
+    ],
+    "Value": [
+        f"{totals['games']:,}",
+        f"{totals['wins']:,} / {totals['draws']:,} / {totals['losses']:,}",
+        f"{score_pct:.1f}%",
+        f"{rating['start'] or '-'} → {rating['end'] or '-'}",
+        f"{rating['min'] or '-'}–{rating['max'] or '-'}",
+        streaks["longest_win"], streaks["longest_loss"],
+        f"{totals['unique_opponents']:,}", f"{totals['white_games']:,}",
+        f"{totals['first_game'] or '-'} → {totals['last_game'] or '-'}",
+        fav_opening, fav_speed,
+        (f"{calendar['busiest_day']} ({calendar['busiest_day_games']:,} games)"
+         if calendar["busiest_day"] else "-"),
+        calendar["top_weekday"] or "-",
+        calendar["top_month"] or "-",
+    ],
+})
+print(f"\n### chess.com Wrapped {YEAR} — {canonical}\n")
+print(headline.to_markdown(index=False))
+
+opp = pd.DataFrame([
+    {"#": i + 1, "Opponent": e["username"], "Games": e["games"],
+     "W": e["wins"], "D": e["draws"], "L": e["losses"],
+     "Score": _pct(e["score"])}
+    for i, e in enumerate(opponents["top_opponents"])
+])
+if len(opp):
+    print("\n### Top opponents\n")
+    print(opp.to_markdown(index=False))
+
+if months:
+    mt = pd.DataFrame(months).rename(columns={
+        "month": "Month", "games": "Games", "wins": "W",
+        "draws": "D", "losses": "L", "score": "Score"})
+    mt["Score"] = (mt["Score"] * 100).map(lambda v: f"{v:.1f}%")
+    print("\n### Monthly timeline\n")
+    print(mt[["Month", "Games", "W", "D", "L", "Score"]].to_markdown(index=False))
+```
+
+```text
+
+================ chess.com Wrapped 2021 ================
+redeyesdarknessmetaldrago played 1,888 games
+  1,012 wins / 122 draws / 754 losses
+  score 56.8%  |  rating 524 -> 1541
+  longest win streak 14, longest loss streak 7
+  favorite opening: Philidor Defense 3.Bc4
+  favorite speed:   bullet
+  busiest day:      2021-12-23 (130 games)
+============================================================
+
+### chess.com Wrapped 2021 — redeyesdarknessmetaldrago
+
+| Metric               | Value                   |
+|:---------------------|:------------------------|
+| Games                | 1,888                   |
+| W / D / L            | 1,012 / 122 / 754       |
+| Score                | 56.8%                   |
+| Rating (start → end) | 524 → 1541              |
+| Rating range         | 524–1791                |
+| Longest win streak   | 14                      |
+| Longest loss streak  | 7                       |
+| Unique opponents     | 1,523                   |
+| Games as White       | 941                     |
+| First → last game    | 2021-10-13 → 2021-12-30 |
+| Favourite opening    | Philidor Defense 3.Bc4  |
+| Favourite speed      | bullet                  |
+| Busiest day          | 2021-12-23 (130 games)  |
+| Top weekday          | Thursday                |
+| Top month            | 2021-12                 |
+
+### Top opponents
+
+|   # | Opponent        |   Games |   W |   D |   L | Score   |
+|----:|:----------------|--------:|----:|----:|----:|:--------|
+|   1 | Aladine2020     |       9 |   6 |   1 |   2 | 72.2%   |
+|   2 | MIMarina        |       9 |   6 |   0 |   3 | 66.7%   |
+|   3 | Jay8877         |       8 |   8 |   0 |   0 | 100.0%  |
+|   4 | astgmtmr        |       8 |   8 |   0 |   0 | 100.0%  |
+|   5 | gordongecko2    |       8 |   5 |   1 |   2 | 68.8%   |
+|   6 | djizapyramide   |       7 |   4 |   0 |   3 | 57.1%   |
+|   7 | nofriendsHans   |       7 |   4 |   0 |   3 | 57.1%   |
+|   8 | AD1964          |       5 |   3 |   0 |   2 | 60.0%   |
+|   9 | Gonzalo_G       |       5 |   2 |   1 |   2 | 50.0%   |
+|  10 | PhungAnhTu_2010 |       5 |   4 |   0 |   1 | 80.0%   |
+
+### Monthly timeline
+
+| Month   |   Games |   W |   D |   L | Score   |
+|:--------|--------:|----:|----:|----:|:--------|
+| 2021-10 |     503 | 330 |  23 | 150 | 67.9%   |
+| 2021-11 |     381 | 184 |  27 | 170 | 51.8%   |
+| 2021-12 |    1004 | 498 |  72 | 434 | 53.2%   |
+```
 
 ## How it works
 
-- Archives are monthly; only `/2021/` URLs are fetched.
-- Outcome comes from the player's own `result` string.
-- Payload filenames embed the canonical username and year — re-running for a
-  different `USER`/`YEAR` never clobbers another recap.
-- Notebooks:
-  [`wrapped-2021.mars`](https://github.com/hieudoanm/chess.com/blob/master/packages/landing/mars/posts/python/wrapped-2021.mars)
-  ([rust version](https://github.com/hieudoanm/chess.com/blob/master/packages/landing/mars/posts/rust/wrapped-2021.mars)).
-
-Other years: [2022](./wrapped-2022.md) · [2023](./wrapped-2023.md) ·
-[2024](./wrapped-2024.md) · [2025](./wrapped-2025.md) ·
-[2026](./wrapped-2026.md) — [rust version](../rust/wrapped-2021.md)
+- `GET /player/{user}/games/archives` lists monthly archives; only `/2021/` URLs
+  are fetched.
+- Each archive JSON contains full game objects; the user's side is found by
+  username match and the opponent's side supplies rating/title.
+- Outcome comes from the user's own `result` string — see the `outcome_for` cell
+  for the exact draw set.
+- Payload filenames embed the canonical username and year, so running the
+  notebook for a different `USER`/`YEAR` never clobbers another recap.
+- Rust version: `mars/posts/rust/wrapped-2021.mars` — identical stats, `ureq` +
+  `serde_json`, no external crates beyond those two.

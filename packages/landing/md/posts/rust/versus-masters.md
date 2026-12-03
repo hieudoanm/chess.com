@@ -231,17 +231,17 @@ println!("Total titled usernames: {}", titled.len());
 
 ```text
 Fetching titled players...
-  GM: 1752 players
-  IM: 2712 players
-  FM: 5041 players
-  CM: 2822 players
-  NM: 2638 players
-  WGM: 272 players
-  WIM: 495 players
-  WFM: 1005 players
-  WCM: 675 players
+  GM: 1755 players
+  IM: 2738 players
+  FM: 5020 players
+  CM: 2829 players
+  NM: 2639 players
+  WGM: 274 players
+  WIM: 494 players
+  WFM: 1006 players
+  WCM: 678 players
   WNM: 34 players
-Total titled usernames: 17446
+Total titled usernames: 17467
 ```
 
 ## Fetch the profile and archive list
@@ -281,19 +281,19 @@ let user_lower = canonical.to_lowercase();
 
 ```text
 Fetching titled players...
-  GM: 1752 players
-  IM: 2712 players
-  FM: 5041 players
-  CM: 2822 players
-  NM: 2638 players
-  WGM: 272 players
-  WIM: 495 players
-  WFM: 1005 players
-  WCM: 675 players
+  GM: 1755 players
+  IM: 2738 players
+  FM: 5020 players
+  CM: 2829 players
+  NM: 2639 players
+  WGM: 274 players
+  WIM: 494 players
+  WFM: 1006 players
+  WCM: 678 players
   WNM: 34 players
-Total titled usernames: 17446
+Total titled usernames: 17467
 Player: redeyesdarknessmetaldrago (Hieu Doan)
-Archives to scan: 54
+Archives to scan: 55
 ```
 
 ## Scan PGN archives for titled opponents
@@ -329,19 +329,19 @@ fn game_outcome<'a>(g: &'a HashMap<String, String>, user_lower: &str) -> Option<
 
 ```text
 Fetching titled players...
-  GM: 1752 players
-  IM: 2712 players
-  FM: 5041 players
-  CM: 2822 players
-  NM: 2638 players
-  WGM: 272 players
-  WIM: 495 players
-  WFM: 1005 players
-  WCM: 675 players
+  GM: 1755 players
+  IM: 2738 players
+  FM: 5020 players
+  CM: 2829 players
+  NM: 2639 players
+  WGM: 274 players
+  WIM: 494 players
+  WFM: 1006 players
+  WCM: 678 players
   WNM: 34 players
-Total titled usernames: 17446
+Total titled usernames: 17467
 Player: redeyesdarknessmetaldrago (Hieu Doan)
-Archives to scan: 54
+Archives to scan: 55
 ```
 
 ### `scan_archive`
@@ -403,19 +403,19 @@ fn scan_archive(url: &str, user_lower: &str, titled: &HashMap<String, HashSet<St
 
 ```text
 Fetching titled players...
-  GM: 1752 players
-  IM: 2712 players
-  FM: 5041 players
-  CM: 2822 players
-  NM: 2638 players
-  WGM: 272 players
-  WIM: 495 players
-  WFM: 1005 players
-  WCM: 675 players
+  GM: 1755 players
+  IM: 2738 players
+  FM: 5020 players
+  CM: 2829 players
+  NM: 2639 players
+  WGM: 274 players
+  WIM: 494 players
+  WFM: 1006 players
+  WCM: 678 players
   WNM: 34 players
-Total titled usernames: 17446
+Total titled usernames: 17467
 Player: redeyesdarknessmetaldrago (Hieu Doan)
-Archives to scan: 54
+Archives to scan: 55
 ```
 
 ## Scan all archives
@@ -471,20 +471,20 @@ println!("Games vs titled players: {}", games.len());
 
 ```text
 Fetching titled players...
-  GM: 1752 players
-  IM: 2712 players
-  FM: 5041 players
-  CM: 2822 players
-  NM: 2638 players
-  WGM: 272 players
-  WIM: 495 players
-  WFM: 1005 players
-  WCM: 675 players
+  GM: 1755 players
+  IM: 2738 players
+  FM: 5020 players
+  CM: 2829 players
+  NM: 2639 players
+  WGM: 274 players
+  WIM: 494 players
+  WFM: 1006 players
+  WCM: 678 players
   WNM: 34 players
-Total titled usernames: 17446
+Total titled usernames: 17467
 Player: redeyesdarknessmetaldrago (Hieu Doan)
-Archives to scan: 54
-Games vs titled players: 184
+Archives to scan: 55
+Games vs titled players: 187
 ```
 
 ## Aggregate per opponent
@@ -551,20 +551,20 @@ for o in &mut opponents {
 
 ```text
 Fetching titled players...
-  GM: 1752 players
-  IM: 2712 players
-  FM: 5041 players
-  CM: 2822 players
-  NM: 2638 players
-  WGM: 272 players
-  WIM: 495 players
-  WFM: 1005 players
-  WCM: 675 players
+  GM: 1755 players
+  IM: 2738 players
+  FM: 5020 players
+  CM: 2829 players
+  NM: 2639 players
+  WGM: 274 players
+  WIM: 494 players
+  WFM: 1006 players
+  WCM: 678 players
   WNM: 34 players
-Total titled usernames: 17446
+Total titled usernames: 17467
 Player: redeyesdarknessmetaldrago (Hieu Doan)
-Archives to scan: 54
-Games vs titled players: 184
+Archives to scan: 55
+Games vs titled players: 187
 ```
 
 ## Split by speed, title and opening
@@ -633,20 +633,20 @@ fn speed_map(rows: &[GRec]) -> serde_json::Value {
 
 ```text
 Fetching titled players...
-  GM: 1752 players
-  IM: 2712 players
-  FM: 5041 players
-  CM: 2822 players
-  NM: 2638 players
-  WGM: 272 players
-  WIM: 495 players
-  WFM: 1005 players
-  WCM: 675 players
+  GM: 1755 players
+  IM: 2738 players
+  FM: 5020 players
+  CM: 2829 players
+  NM: 2639 players
+  WGM: 274 players
+  WIM: 494 players
+  WFM: 1006 players
+  WCM: 678 players
   WNM: 34 players
-Total titled usernames: 17446
+Total titled usernames: 17467
 Player: redeyesdarknessmetaldrago (Hieu Doan)
-Archives to scan: 54
-Games vs titled players: 184
+Archives to scan: 55
+Games vs titled players: 187
 ```
 
 ## Compute the splits
@@ -761,21 +761,21 @@ println!("({}, {})", opponents.len(), serde_json::to_string(&wdl_json(&totals)).
 
 ```text
 Fetching titled players...
-  GM: 1752 players
-  IM: 2712 players
-  FM: 5041 players
-  CM: 2822 players
-  NM: 2638 players
-  WGM: 272 players
-  WIM: 495 players
-  WFM: 1005 players
-  WCM: 675 players
+  GM: 1755 players
+  IM: 2738 players
+  FM: 5020 players
+  CM: 2829 players
+  NM: 2639 players
+  WGM: 274 players
+  WIM: 494 players
+  WFM: 1006 players
+  WCM: 678 players
   WNM: 34 players
-Total titled usernames: 17446
+Total titled usernames: 17467
 Player: redeyesdarknessmetaldrago (Hieu Doan)
-Archives to scan: 54
-Games vs titled players: 184
-(127, {"games":184,"wins":93,"draws":18,"losses":73,"score":0.5543})
+Archives to scan: 55
+Games vs titled players: 187
+(128, {"games":187,"wins":93,"draws":18,"losses":76,"score":0.5455})
 ```
 
 ## Export payloads
@@ -819,28 +819,29 @@ println!("{}", out.display());
 
 ```text
 Fetching titled players...
-  GM: 1752 players
-  IM: 2712 players
-  FM: 5041 players
-  CM: 2822 players
-  NM: 2638 players
-  WGM: 272 players
-  WIM: 495 players
-  WFM: 1005 players
-  WCM: 675 players
+  GM: 1755 players
+  IM: 2738 players
+  FM: 5020 players
+  CM: 2829 players
+  NM: 2639 players
+  WGM: 274 players
+  WIM: 494 players
+  WFM: 1006 players
+  WCM: 678 players
   WNM: 34 players
-Total titled usernames: 17446
+Total titled usernames: 17467
 Player: redeyesdarknessmetaldrago (Hieu Doan)
-Archives to scan: 54
-Games vs titled players: 184
-(127, {"games":184,"wins":93,"draws":18,"losses":73,"score":0.5543})
+Archives to scan: 55
+Games vs titled players: 187
+(128, {"games":187,"wins":93,"draws":18,"losses":76,"score":0.5455})
 /Users/hieudoan/git/github.com/hieudoanm/chess.com/packages/landing/mars/posts/rust/data/redeyesdarknessmetaldrago_stats.json
 ```
 
 ## Results summary
 
-Text recap of the headline numbers — overall score vs titled players, the
-speed/title/opening splits, and the most-played titled opponents.
+The final cell prints a compact recap — headline metrics plus the key breakdown
+tables — as GitHub-flavoured markdown pipe tables, so the exported post shows
+the numbers as real tables.
 
 ```rust
 println!(
@@ -892,47 +893,186 @@ for o in stats["opponents"].as_array().unwrap().iter().take(5) {
         jstr(o, "title")
     );
 }
+
+// --- Markdown recap (rendered as tables in the exported post) ---
+fn md_num(n: i64) -> String {
+    let s = n.to_string();
+    let mut out = String::new();
+    for (i, c) in s.chars().enumerate() {
+        if i > 0 && (s.len() - i) % 3 == 0 {
+            out.push(',');
+        }
+        out.push(c);
+    }
+    out
+}
+
+fn md_table(headers: &[&str], rows: &[Vec<String>]) -> String {
+    let mut s = String::new();
+    s.push_str("| ");
+    s.push_str(&headers.join(" | "));
+    s.push_str(" |\n|");
+    for _ in headers {
+        s.push_str(" --- |");
+    }
+    s.push('\n');
+    for r in rows {
+        s.push_str("| ");
+        s.push_str(&r.join(" | "));
+        s.push_str(" |\n");
+    }
+    s
+}
+
+fn jnum(v: &serde_json::Value, k: &str) -> String {
+    v.get(k)
+        .and_then(|x| x.as_i64())
+        .map(|n| n.to_string())
+        .unwrap_or_else(|| "-".into())
+}
+
+println!("\n### {canonical} — vs titled players\n");
+let t = &stats["totals"];
+let headline = md_table(
+    &["Metric", "Value"],
+    &[
+        vec!["Games vs titled".into(), md_num(jget(t, "games").as_i64().unwrap_or(0))],
+        vec!["Distinct titled opponents".into(), md_num(stats["opponents"].as_array().map(|a| a.len() as i64).unwrap_or(0))],
+        vec!["W / D / L".into(), format!("{} / {} / {}", md_num(jget(t, "wins").as_i64().unwrap_or(0)), md_num(jget(t, "draws").as_i64().unwrap_or(0)), md_num(jget(t, "losses").as_i64().unwrap_or(0)))],
+        vec!["Score".into(), format!("{:.1}%", jget(t, "score").as_f64().unwrap_or(0.0) * 100.0)],
+    ],
+);
+println!("{headline}");
+
+let sp_rows: Vec<Vec<String>> = SPEEDS
+    .iter()
+    .filter_map(|s| {
+        let v = &stats["by_speed"][*s];
+        let n = jget(v, "games").as_i64().unwrap_or(0);
+        if n > 0 {
+            Some(vec![
+                if *s == "-" { "other".to_string() } else { s.to_string() },
+                md_num(n),
+                md_num(jget(v, "wins").as_i64().unwrap_or(0)),
+                md_num(jget(v, "draws").as_i64().unwrap_or(0)),
+                md_num(jget(v, "losses").as_i64().unwrap_or(0)),
+                format!("{:.1}%", jget(v, "score").as_f64().unwrap_or(0.0) * 100.0),
+            ])
+        } else {
+            None
+        }
+    })
+    .collect();
+if !sp_rows.is_empty() {
+    println!("\n### By time control\n");
+    println!("{}", md_table(&["Speed", "Games", "W", "D", "L", "Score"], &sp_rows));
+}
+
+let ti_rows: Vec<Vec<String>> = stats["by_title"]
+    .as_array()
+    .map(|a| {
+        a.iter()
+            .filter(|x| jget(x, "games").as_i64().unwrap_or(0) > 0)
+            .map(|x| {
+                vec![
+                    jstr(x, "title").to_string(),
+                    md_num(jget(x, "games").as_i64().unwrap_or(0)),
+                    md_num(jget(x, "players").as_i64().unwrap_or(0)),
+                    format!("{:.1}%", jget(x, "score").as_f64().unwrap_or(0.0) * 100.0),
+                ]
+            })
+            .collect()
+    })
+    .unwrap_or_default();
+if !ti_rows.is_empty() {
+    println!("\n### By title\n");
+    println!("{}", md_table(&["Title", "Games", "Players", "Score"], &ti_rows));
+}
+
+let eco_rows: Vec<Vec<String>> = stats["by_eco"]
+    .as_array()
+    .map(|a| {
+        a.iter()
+            .take(10)
+            .map(|e| {
+                vec![
+                    jstr(e, "eco").to_string(),
+                    md_num(jget(e, "games").as_i64().unwrap_or(0)),
+                    format!("{:.1}%", jget(e, "score").as_f64().unwrap_or(0.0) * 100.0),
+                ]
+            })
+            .collect()
+    })
+    .unwrap_or_default();
+if !eco_rows.is_empty() {
+    println!("\n### Top ECO openings\n");
+    println!("{}", md_table(&["ECO", "Games", "Score"], &eco_rows));
+}
+
+let op_rows: Vec<Vec<String>> = stats["opponents"]
+    .as_array()
+    .map(|a| {
+        a.iter()
+            .take(10)
+            .map(|o| {
+                vec![
+                    jstr(o, "opponent").to_string(),
+                    jstr(o, "title").to_string(),
+                    md_num(jget(o, "games").as_i64().unwrap_or(0)),
+                    md_num(jget(o, "wins").as_i64().unwrap_or(0)),
+                    md_num(jget(o, "draws").as_i64().unwrap_or(0)),
+                    md_num(jget(o, "losses").as_i64().unwrap_or(0)),
+                    format!("{:.1}%", jget(o, "score").as_f64().unwrap_or(0.0) * 100.0),
+                ]
+            })
+            .collect()
+    })
+    .unwrap_or_default();
+if !op_rows.is_empty() {
+    println!("\n### Most played titled opponents\n");
+    println!("{}", md_table(&["Opponent", "Title", "Games", "W", "D", "L", "Score"], &op_rows));
+}
 ```
 
 ```text
 Fetching titled players...
-  GM: 1752 players
-  IM: 2712 players
-  FM: 5041 players
-  CM: 2822 players
-  NM: 2638 players
-  WGM: 272 players
-  WIM: 495 players
-  WFM: 1005 players
-  WCM: 675 players
+  GM: 1755 players
+  IM: 2738 players
+  FM: 5020 players
+  CM: 2829 players
+  NM: 2639 players
+  WGM: 274 players
+  WIM: 494 players
+  WFM: 1006 players
+  WCM: 678 players
   WNM: 34 players
-Total titled usernames: 17446
+Total titled usernames: 17467
 Player: redeyesdarknessmetaldrago (Hieu Doan)
-Archives to scan: 54
-Games vs titled players: 184
-(127, {"games":184,"wins":93,"draws":18,"losses":73,"score":0.5543})
+Archives to scan: 55
+Games vs titled players: 187
+(128, {"games":187,"wins":93,"draws":18,"losses":76,"score":0.5455})
 /Users/hieudoan/git/github.com/hieudoanm/chess.com/packages/landing/mars/posts/rust/data/redeyesdarknessmetaldrago_stats.json
-redeyesdarknessmetaldrago: 184 games vs titled players, score 55.4%
-127 distinct titled opponents
+redeyesdarknessmetaldrago: 187 games vs titled players, score 54.5%
+128 distinct titled opponents
 
 By time control:
-  bullet    150g  score  57.0%
+  bullet    153g  score  55.9%
   blitz      34g  score  48.5%
 
 By title:
   GM       4g vs    2 players  score   0.0%
   IM       4g vs    3 players  score  75.0%
   FM      42g vs   28 players  score  54.8%
-  CM      39g vs   28 players  score  51.3%
-  NM      63g vs   42 players  score  58.7%
+  CM      41g vs   29 players  score  48.8%
+  NM      64g vs   42 players  score  57.8%
   WIM      5g vs    4 players  score  80.0%
   WFM      9g vs    9 players  score  72.2%
   WCM     17g vs   10 players  score  50.0%
   WNM      1g vs    1 players  score   0.0%
 
 Top ECO openings:
-   58.8%  ( 74g)  A01
-   52.3%  ( 44g)  B06
+   57.2%  ( 76g)  A01
+   51.1%  ( 45g)  B06
    73.7%  ( 19g)  A40
    50.0%  (  9g)  A04
    31.2%  (  8g)  A06
@@ -943,6 +1083,72 @@ Most played titled opponents:
     4g  score  12.5%  Backtothebeginning (CM)
     4g  score  50.0%  Lilyrishu (WCM)
     4g  score  50.0%  Optimus_Prime120 (FM)
+
+### redeyesdarknessmetaldrago — vs titled players
+
+| Metric | Value |
+| --- | --- |
+| Games vs titled | 187 |
+| Distinct titled opponents | 128 |
+| W / D / L | 93 / 18 / 76 |
+| Score | 54.5% |
+
+
+### By time control
+
+| Speed | Games | W | D | L | Score |
+| --- | --- | --- | --- | --- | --- |
+| bullet | 153 | 78 | 15 | 60 | 55.9% |
+| blitz | 34 | 15 | 3 | 16 | 48.5% |
+
+
+### By title
+
+| Title | Games | Players | Score |
+| --- | --- | --- | --- |
+| GM | 4 | 2 | 0.0% |
+| IM | 4 | 3 | 75.0% |
+| FM | 42 | 28 | 54.8% |
+| CM | 41 | 29 | 48.8% |
+| NM | 64 | 42 | 57.8% |
+| WIM | 5 | 4 | 80.0% |
+| WFM | 9 | 9 | 72.2% |
+| WCM | 17 | 10 | 50.0% |
+| WNM | 1 | 1 | 0.0% |
+
+
+### Top ECO openings
+
+| ECO | Games | Score |
+| --- | --- | --- |
+| A01 | 76 | 57.2% |
+| B06 | 45 | 51.1% |
+| A40 | 19 | 73.7% |
+| A04 | 9 | 50.0% |
+| A06 | 8 | 31.2% |
+| A10 | 7 | 71.4% |
+| A00 | 3 | 100.0% |
+| A07 | 3 | 83.3% |
+| A05 | 2 | 75.0% |
+| B50 | 2 | 0.0% |
+
+
+### Most played titled opponents
+
+| Opponent | Title | Games | W | D | L | Score |
+| --- | --- | --- | --- | --- | --- | --- |
+| fpawn | NM | 8 | 6 | 1 | 1 | 81.2% |
+| CoachRic | NM | 5 | 4 | 0 | 1 | 80.0% |
+| Backtothebeginning | CM | 4 | 0 | 1 | 3 | 12.5% |
+| Lilyrishu | WCM | 4 | 2 | 0 | 2 | 50.0% |
+| Optimus_Prime120 | FM | 4 | 2 | 0 | 2 | 50.0% |
+| leykunmesfin | FM | 4 | 3 | 0 | 1 | 75.0% |
+| CarrotsandPizza | FM | 3 | 0 | 0 | 3 | 0.0% |
+| ChessMayhem1 | CM | 3 | 0 | 0 | 3 | 0.0% |
+| HomayoonTofighi | GM | 3 | 0 | 0 | 3 | 0.0% |
+| dinevmk | FM | 3 | 1 | 0 | 2 | 33.3% |
+
+()
 ```
 
 ## How it works

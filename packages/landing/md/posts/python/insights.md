@@ -192,8 +192,8 @@ print(f"Archives to scan: {len(archives)}")
 
 ```text
 Player: redeyesdarknessmetaldrago (Hieu Doan)
-Ratings: {'daily': 1273, 'rapid': 2006, 'bullet': 2101, 'blitz': 2046}
-Archives to scan: 54
+Ratings: {'daily': 1273, 'rapid': 2006, 'bullet': 2126, 'blitz': 2046}
+Archives to scan: 55
 ```
 
 ## Normalise each game
@@ -280,7 +280,7 @@ print(f"Games analysed: {len(games)}")
 ```
 
 ```text
-Games analysed: 40867
+Games analysed: 40974
 ```
 
 ## Core W/D/L splits
@@ -499,7 +499,7 @@ summary = {
 ```
 
 ```text
-(40867, {'games': 40867, 'wins': 37665, 'draws': 3121, 'losses': 81, 'score': 0.9598})
+(40974, {'games': 40974, 'wins': 37768, 'draws': 3125, 'losses': 81, 'score': 0.9599})
 ```
 
 ## Strengths, weaknesses and whimsical stats
@@ -752,23 +752,77 @@ summary.update({
 print("Strengths:", json.dumps(insights_profile["strengths"], indent=2))
 print("Weaknesses:", json.dumps(insights_profile["weaknesses"], indent=2))
 country_coverage
+
+# --- Markdown recap (rendered as tables in the exported post) ---
+import pandas as pd
+
+def _pct(x):
+    return f"{x * 100:.1f}%" if x is not None else "-"
+
+print(f"\n### {canonical} — Insights\n")
+
+def _row(label, s):
+    if not s or not s.get("games"):
+        return None
+    return {"Split": label, "Games": s["games"], "W": s["wins"],
+            "D": s["draws"], "L": s["losses"], "Score": _pct(s["score"])}
+
+split_rows = [r for r in (
+    [_row(CLASS_LABELS.get(c, c), by_class[c]) for c in CLASS_ORDER]
+    + [_row(c.capitalize(), by_color[c]) for c in ("white", "black")]
+    + [_row(p.capitalize(), by_time_of_day[p]) for p in DAYPARTS]
+    + [_row("Wild" if k == "wild" else "Solid", v)
+       for k, v in by_style.items()]
+) if r]
+if split_rows:
+    print(pd.DataFrame(split_rows).to_markdown(index=False))
+
+def _fmt(r):
+    if not r:
+        return "-"
+    nm = r.get("name") or r.get("country") or "?"
+    bits = [str(nm)]
+    if r.get("games"):
+        bits.append(f"{r['games']}g")
+    if r.get("score") is not None:
+        bits.append(_pct(r["score"]))
+    return " — ".join(bits)
+
+prof = insights_profile
+asp_rows = [{
+    "Aspect": a.replace("_", " "),
+    "Strength": _fmt(prof["strengths"].get(a)),
+    "Weakness": _fmt(prof["weaknesses"].get(a)),
+} for a in ["time_control", "colour", "opening",
+            "time_of_day_utc", "style", "country"]]
+print("\n### Strengths vs weaknesses\n")
+print(pd.DataFrame(asp_rows).to_markdown(index=False))
+
+if country_rows:
+    cr = pd.DataFrame([
+        {"Country": r["name"], "Code": r["code"], "Games": r["games"],
+         "W": r["wins"], "D": r["draws"], "L": r["losses"],
+         "Score": _pct(r["score"])}
+        for r in country_rows[:15]])
+    print("\n### Opponent countries\n")
+    print(cr.to_markdown(index=False))
 ```
 
 ```text
 Strengths: {
   "time_control": {
     "name": "Bullet",
-    "games": 33320,
-    "wins": 30927,
-    "draws": 2358,
+    "games": 33427,
+    "wins": 31030,
+    "draws": 2362,
     "losses": 35,
     "score": 0.9636
   },
   "colour": {
     "name": "Black",
-    "games": 20436,
-    "wins": 18929,
-    "draws": 1467,
+    "games": 20490,
+    "wins": 18981,
+    "draws": 1469,
     "losses": 40,
     "score": 0.9622
   },
@@ -782,22 +836,22 @@ Strengths: {
   },
   "time_of_day_utc": {
     "name": "Morning",
-    "games": 18326,
-    "wins": 16934,
+    "games": 18327,
+    "wins": 16935,
     "draws": 1355,
     "losses": 37,
     "score": 0.961
   },
   "style": {
     "name": "Wild games",
-    "games": 20432,
-    "wins": 18833,
-    "draws": 1583,
+    "games": 20479,
+    "wins": 18879,
+    "draws": 1584,
     "losses": 16,
     "score": 0.9605
   },
   "country": {
-    "name": "ZA",
+    "name": "South Africa",
     "code": "ZA",
     "games": 39,
     "wins": 39,
@@ -817,11 +871,11 @@ Weaknesses: {
   },
   "colour": {
     "name": "White",
-    "games": 20431,
-    "wins": 18736,
-    "draws": 1654,
+    "games": 20484,
+    "wins": 18787,
+    "draws": 1656,
     "losses": 41,
-    "score": 0.9575
+    "score": 0.9576
   },
   "opening": {
     "name": "Kings Indian Attack Yugoslav Variation...5.b3 E6 6.bb2 Be7 7.d3",
@@ -833,17 +887,17 @@ Weaknesses: {
   },
   "time_of_day_utc": {
     "name": "Evening",
-    "games": 1582,
-    "wins": 1420,
-    "draws": 162,
+    "games": 1612,
+    "wins": 1448,
+    "draws": 164,
     "losses": 0,
-    "score": 0.9488
+    "score": 0.9491
   },
   "style": {
     "name": "Solid games",
-    "games": 20435,
-    "wins": 18832,
-    "draws": 1538,
+    "games": 20495,
+    "wins": 18889,
+    "draws": 1541,
     "losses": 65,
     "score": 0.9592
   },
@@ -857,10 +911,54 @@ Weaknesses: {
     "score": 0.881
   }
 }
-```
 
-```text
-{'opponents': 200, 'games': 3008}
+### redeyesdarknessmetaldrago — Insights
+
+| Split     |   Games |     W |    D |   L | Score   |
+|:----------|--------:|------:|-----:|----:|:--------|
+| Bullet    |   33427 | 31030 | 2362 |  35 | 96.4%   |
+| Blitz     |    6652 |  5954 |  660 |  38 | 94.5%   |
+| Rapid     |     825 |   722 |   95 |   8 | 93.3%   |
+| Daily     |      70 |    62 |    8 |   0 | 94.3%   |
+| White     |   20484 | 18787 | 1656 |  41 | 95.8%   |
+| Black     |   20490 | 18981 | 1469 |  40 | 96.2%   |
+| Night     |   10664 |  9852 |  785 |  27 | 96.1%   |
+| Morning   |   18327 | 16935 | 1355 |  37 | 96.1%   |
+| Afternoon |   10371 |  9533 |  821 |  17 | 95.9%   |
+| Evening   |    1612 |  1448 |  164 |   0 | 94.9%   |
+| Wild      |   20479 | 18879 | 1584 |  16 | 96.0%   |
+| Solid     |   20495 | 18889 | 1541 |  65 | 95.9%   |
+
+### Strengths vs weaknesses
+
+| Aspect          | Strength                              | Weakness                                                                      |
+|:----------------|:--------------------------------------|:------------------------------------------------------------------------------|
+| time control    | Bullet — 33427g — 96.4%               | Rapid — 825g — 93.3%                                                          |
+| colour          | Black — 20490g — 96.2%                | White — 20484g — 95.8%                                                        |
+| opening         | Philidor Defense 3.bc4 — 79g — 100.0% | Kings Indian Attack Yugoslav Variation...5.b3 E6 6.bb2 Be7 7.d3 — 20g — 82.5% |
+| time of day utc | Morning — 18327g — 96.1%              | Evening — 1612g — 94.9%                                                       |
+| style           | Wild games — 20479g — 96.0%           | Solid games — 20495g — 95.9%                                                  |
+| country         | South Africa — 39g — 100.0%           | Nigeria — 21g — 88.1%                                                         |
+
+### Opponent countries
+
+| Country       | Code   |   Games |   W |   D |   L | Score   |
+|:--------------|:-------|--------:|----:|----:|----:|:--------|
+| United States | US     |     413 | 391 |  22 |   0 | 97.3%   |
+| India         | IN     |     201 | 185 |  16 |   0 | 96.0%   |
+| Vietnam       | VN     |     176 | 167 |   9 |   0 | 97.4%   |
+| Australia     | AU     |     171 | 156 |  14 |   1 | 95.3%   |
+| Brazil        | BR     |     126 | 110 |  16 |   0 | 93.7%   |
+| Greece        | GR     |     119 | 109 |  10 |   0 | 95.8%   |
+| Italy         | IT     |     119 | 117 |   2 |   0 | 99.2%   |
+| Philippines   | PH     |     118 | 110 |   8 |   0 | 96.6%   |
+| Finland       | FI     |      82 |  67 |  15 |   0 | 90.8%   |
+| Indonesia     | ID     |      77 |  74 |   3 |   0 | 98.0%   |
+| Ukraine       | UA     |      77 |  75 |   2 |   0 | 98.7%   |
+| Romania       | RO     |      74 |  68 |   6 |   0 | 96.0%   |
+| France        | FR     |      71 |  66 |   5 |   0 | 96.5%   |
+| Germany       | DE     |      70 |  67 |   3 |   0 | 97.9%   |
+| Russia        | RU     |      62 |  59 |   3 |   0 | 97.6%   |
 ```
 
 ## How it works

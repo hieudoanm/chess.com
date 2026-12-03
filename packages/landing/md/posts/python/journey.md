@@ -155,8 +155,8 @@ print(f"Archives to scan: {len(archives)}")
 
 ```text
 Player: redeyesdarknessmetaldrago (Hieu Doan)
-Current ratings: {'daily': 1273, 'rapid': 2006, 'bullet': 2061, 'blitz': 2046}
-Archives to scan: 54
+Current ratings: {'daily': 1273, 'rapid': 2006, 'bullet': 2126, 'blitz': 2046}
+Archives to scan: 55
 ```
 
 ## Scan archives into rating points
@@ -222,11 +222,10 @@ for cls in CLASSES:
 ```
 
 ```text
-  archive failed https://api.chess.com/pub/player/redeyesdarknessmetaldrago/games/2024/01
-Rating points: 39,714
-  bullet: 32250 points
-  blitz: 6570 points
-  rapid: 824 points
+Rating points: 40,974
+  bullet: 33427 points
+  blitz: 6652 points
+  rapid: 825 points
   daily: 70 points
   -: 0 points
 ```
@@ -319,9 +318,9 @@ for s in all_stats:
 
 ```text
 Classes with data: 4
-  bullet: 32250 pts, peak 2336, last 2061
-  blitz: 6570 pts, peak 2201, last 2046
-  rapid: 824 pts, peak 2071, last 2006
+  bullet: 33427 pts, peak 2336, last 2126
+  blitz: 6652 pts, peak 2201, last 2046
+  rapid: 825 pts, peak 2071, last 2006
   daily: 70 pts, peak 1309, last 1273
 ```
 
@@ -366,11 +365,11 @@ print(json.dumps(journey_table, indent=2))
 [
   {
     "class": "bullet",
-    "points": 32250,
+    "points": 33427,
     "first_rating": 524,
     "first_date": "2021-10-13",
-    "last_rating": 2061,
-    "last_date": "2026-11-30",
+    "last_rating": 2126,
+    "last_date": "2026-12-02",
     "peak_rating": 2336,
     "peak_date": "2026-10-03",
     "max_drawdown": 375,
@@ -400,19 +399,19 @@ print(json.dumps(journey_table, indent=2))
       },
       {
         "rating": 2000,
-        "date": "2024-08-16"
+        "date": "2024-01-23"
       },
       {
         "rating": 2200,
         "date": "2026-02-12"
       }
     ],
-    "current_rating": 2061,
-    "current_vs_peak": -275
+    "current_rating": 2126,
+    "current_vs_peak": -210
   },
   {
     "class": "blitz",
-    "points": 6570,
+    "points": 6652,
     "first_rating": 553,
     "first_date": "2021-10-14",
     "last_rating": 2046,
@@ -426,7 +425,7 @@ print(json.dumps(journey_table, indent=2))
       "peak_date": "2025-02-26",
       "trough_date": "2025-03-19"
     },
-    "avg_abs_delta": 8.1,
+    "avg_abs_delta": 8.2,
     "best_gain": 547,
     "best_gain_date": "2025-03-19",
     "worst_loss": 538,
@@ -458,7 +457,7 @@ print(json.dumps(journey_table, indent=2))
   },
   {
     "class": "rapid",
-    "points": 824,
+    "points": 825,
     "first_rating": 577,
     "first_date": "2021-10-18",
     "last_rating": 2006,
@@ -472,7 +471,7 @@ print(json.dumps(journey_table, indent=2))
       "peak_date": "2023-03-20",
       "trough_date": "2023-03-26"
     },
-    "avg_abs_delta": 8.7,
+    "avg_abs_delta": 8.6,
     "best_gain": 112,
     "best_gain_date": "2021-10-18",
     "worst_loss": 75,
@@ -582,7 +581,7 @@ print(json.dumps(summary, indent=2))
 {
   "player": "redeyesdarknessmetaldrago",
   "classes": 4,
-  "rated_points": 39714,
+  "rated_points": 40974,
   "highest_peak": {
     "class": "bullet",
     "rating": 2336,
@@ -625,7 +624,7 @@ print(json.dumps(summary, indent=2))
       "first_date": "2025-12-31"
     }
   ],
-  "generated": "2026-12-01T11:20:35+00:00"
+  "generated": "2026-12-03T01:05:37+00:00"
 }
 ```
 
@@ -694,15 +693,15 @@ print(out2)
 ```
 
 ```text
-/Users/hieudoan/git/github.com/hieudoanm/chess.com/packages/landing/mars/posts/python/data/redeyesdarknessmetaldrago_journey.json
-/Users/hieudoan/git/github.com/hieudoanm/chess.com/packages/landing/mars/posts/python/data/redeyesdarknessmetaldrago_journey_summary.json
+/Users/hieudoan/git/github.com/hieudoanm/chess.com/packages/landing/mars/posts/data/redeyesdarknessmetaldrago_journey.json
+/Users/hieudoan/git/github.com/hieudoanm/chess.com/packages/landing/mars/posts/data/redeyesdarknessmetaldrago_journey_summary.json
 ```
 
 ## Results summary
 
-A compact text recap — classes covered, highest peak, deepest drawdown, and
-current-vs-peak per class — for scanning notebook output without opening the
-JSON payloads.
+The final cell prints a compact recap — headline metrics plus the key breakdown
+tables — as GitHub-flavoured markdown tables (via `pandas` `to_markdown`, which
+needs `tabulate`), so the exported post shows the numbers as real tables.
 
 ```python
 print(f"{canonical}: {total_points:,} rated points across {len(all_stats)} classes")
@@ -710,14 +709,60 @@ for s in all_stats:
     print(f"  {s['class']}: peak {s['peak_rating']} ({s['peak_date']}), "
           f"now {s['current_rating']}, {s['current_vs_peak']} below peak, "
           f"max DD {s['max_drawdown']}")
+
+
+# --- Markdown recap (rendered as tables in the exported post) ---
+import pandas as pd
+
+def _pct(x):
+    return f"{x * 100:.1f}%" if x is not None else "-"
+
+print(f"\n### {canonical} — Journey\n")
+if journey_table:
+    jt = pd.DataFrame([
+        {"Class": r["class"], "Points": r["points"],
+         "First": f"{r['first_rating']} ({r['first_date']})",
+         "Last": f"{r['last_rating']} ({r['last_date']})",
+         "Peak": f"{r['peak_rating']} ({r['peak_date']})",
+         "Max DD": r["max_drawdown"],
+         "Current": r["current_rating"],
+         "vs peak": f"{r['current_vs_peak']:+d}"}
+        for r in journey_table])
+    print(jt.to_markdown(index=False))
+
+if milestone_board:
+    mb = pd.DataFrame(milestone_board).rename(columns={
+        "rating": "Rating", "first_class": "First class",
+        "first_date": "Reached"})
+    print("\n### Milestones\n")
+    print(mb.to_markdown(index=False))
 ```
 
 ```text
-redeyesdarknessmetaldrago: 39,714 rated points across 4 classes
-  bullet: peak 2336 (2026-10-03), now 2061, -275 below peak, max DD 375
+redeyesdarknessmetaldrago: 40,974 rated points across 4 classes
+  bullet: peak 2336 (2026-10-03), now 2126, -210 below peak, max DD 375
   blitz: peak 2201 (2025-12-31), now 2046, -155 below peak, max DD 557
   rapid: peak 2071 (2025-05-19), now 2006, -65 below peak, max DD 125
   daily: peak 1309 (2023-03-10), now 1273, -36 below peak, max DD 636
+
+### redeyesdarknessmetaldrago — Journey
+
+| Class   |   Points | First            | Last              | Peak              |   Max DD |   Current |   vs peak |
+|:--------|---------:|:-----------------|:------------------|:------------------|---------:|----------:|----------:|
+| bullet  |    33427 | 524 (2021-10-13) | 2126 (2026-12-02) | 2336 (2026-10-03) |      375 |      2126 |      -210 |
+| blitz   |     6652 | 553 (2021-10-14) | 2046 (2026-10-12) | 2201 (2025-12-31) |      557 |      2046 |      -155 |
+| rapid   |      825 | 577 (2021-10-18) | 2006 (2026-11-01) | 2071 (2025-05-19) |      125 |      2006 |       -65 |
+| daily   |       70 | 400 (2022-01-02) | 1273 (2023-07-31) | 1309 (2023-03-10) |      636 |      1273 |       -36 |
+
+### Milestones
+
+|   Rating | First class   | Reached    |
+|---------:|:--------------|:-----------|
+|     1200 | bullet        | 2021-10-13 |
+|     1500 | blitz         | 2021-10-14 |
+|     1800 | blitz         | 2022-09-12 |
+|     2000 | blitz         | 2023-04-14 |
+|     2200 | blitz         | 2025-12-31 |
 ```
 
 ## How it works

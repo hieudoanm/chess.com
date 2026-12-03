@@ -2,7 +2,15 @@
   "format_version": 2,
   "metadata": {
     "title": "chess.com - Clubs",
-    "language": "python"
+    "language": "python",
+    "frontmatter": {
+      "author": "hieudoan",
+      "date": "2026-12-01",
+      "description": "A Chess.com club portfolio — membership history, club sizes, activity and how each club's average rating compares to yours, from the public API.",
+      "order": "6",
+      "tags": "['chess', 'mini-apps', 'mars', 'python', 'chess.com', 'clubs']",
+      "title": "chess.com Clubs (Python Version)"
+    }
   },
   "cells": [
     {
@@ -133,7 +141,7 @@
       "outputs": [
         {
           "type": "text",
-          "text": "{\n  \"player\": \"redeyesdarknessmetaldrago\",\n  \"daily_rating\": 1273,\n  \"clubs\": 5,\n  \"with_details\": 5,\n  \"active\": 2,\n  \"dormant\": 3,\n  \"total_members\": 252583,\n  \"largest\": {\n    \"name\": \"Chess.com Community\",\n    \"members\": 205831\n  },\n  \"generated\": \"2026-12-01T11:19:05+00:00\"\n}\n"
+          "text": "{\n  \"player\": \"redeyesdarknessmetaldrago\",\n  \"daily_rating\": 1273,\n  \"clubs\": 5,\n  \"with_details\": 5,\n  \"active\": 2,\n  \"dormant\": 3,\n  \"total_members\": 254365,\n  \"largest\": {\n    \"name\": \"Chess.com Community\",\n    \"members\": 207579\n  },\n  \"generated\": \"2026-12-03T01:03:40+00:00\"\n}\n"
         }
       ]
     },
@@ -153,7 +161,7 @@
       "outputs": [
         {
           "type": "text",
-          "text": "[\n  {\n    \"name\": \"Chess.com Community\",\n    \"slug\": \"chess-com-community\",\n    \"url\": \"https://www.chess.com/club/chess-com-community\",\n    \"members\": 205831,\n    \"size_rank\": 1,\n    \"country\": \"XX\",\n    \"avg_daily_rating\": 0,\n    \"rating_delta\": null,\n    \"created\": \"2023-05-18\",\n    \"last_activity\": \"2026-12-01\",\n    \"days_since_activity\": 0,\n    \"admins\": 17,\n    \"visibility\": \"public\",\n    \"joined\": \"2025-05-06\"\n  },\n  {\n    \"name\": \"Chess.com Developer Community\",\n    \"slug\": \"chess-com-developer-community\",\n    \"url\": \"https://www.chess.com/club/chess-com-developer-community\",\n    \"members\": 23523,\n    \"size_rank\": 2,\n    \"country\": \"XX\",\n    \"avg_daily_rating\": 867,\n    \"rating_delta\": 406,\n    \"created\": \"2017-07-17\",\n    \"last_activity\": \"2024-12-16\",\n    \"days_since_activity\": 714,\n    \"admins\": 6,\n    \"visibility\": \"public\",\n    \"joined\": \"2023-01-19\"\n  },\n  {\n    \"name\": \"RMIT Chess Club Vietnam\",\n    \"slug\": \"rmit-chess-club-vietnam\",\n    \"url\": \"https://www.chess.com/club/rmit-chess-club-vietnam\",\n    \"members\": 23,\n    \"size_rank\": 5,\n    \"country\": \"VN\",\n    \"avg_daily_rating\": 1044,\n    \"rating_delta\": 229,\n    \"created\": \"2022-10-20\",\n    \"last_activity\": \"2022-10-20\",\n    \"days_since_activity\": 1503,\n    \"admins\": 1,\n    \"visibility\": \"private\",\n    \"joined\": \"2022-10-20\"\n  },\n  {\n    \"name\": \"Rapid chess club\",\n    \"slug\": \"rapid-chess-club-1\",\n    \"url\": \"https://www.chess.com/club/rapid-chess-club-1\",\n    \"members\": 167,\n    \"size_rank\": 4,\n    \"country\": \"VN\",\n    \"avg_daily_rating\": 941,\n    \"rating_delta\": 332,\n    \"created\": \"2022-03-28\",\n    \"last_activity\": \"2023-09-25\",\n    \"days_since_activity\": 1162,\n    \"admins\": 2,\n    \"visibility\": \"public\",\n    \"joined\": \"2022-09-13\"\n  },\n  {\n    \"name\": \"Vietnam Group\",\n    \"slug\": \"vietnam-group\",\n    \"url\": \"https://www.chess.com/club/vietnam-group\",\n    \"members\": 23039,\n    \"size_rank\": 3,\n    \"country\": \"VN\",\n    \"avg_daily_rating\": 739,\n    \"rating_delta\": 534,\n    \"created\": \"2009-01-06\",\n    \"last_activity\": \"2026-10-22\",\n    \"days_since_activity\": 39,\n    \"admins\": 5,\n    \"visibility\": \"public\",\n    \"joined\": \"2022-08-22\"\n  }\n]\n"
+          "text": "[\n  {\n    \"name\": \"Chess.com Community\",\n    \"slug\": \"chess-com-community\",\n    \"url\": \"https://www.chess.com/club/chess-com-community\",\n    \"members\": 207579,\n    \"size_rank\": 1,\n    \"country\": \"XX\",\n    \"avg_daily_rating\": 0,\n    \"rating_delta\": null,\n    \"created\": \"2023-05-18\",\n    \"last_activity\": \"2026-12-02\",\n    \"days_since_activity\": 0,\n    \"admins\": 17,\n    \"visibility\": \"public\",\n    \"joined\": \"2025-05-06\"\n  },\n  {\n    \"name\": \"Chess.com Developer Community\",\n    \"slug\": \"chess-com-developer-community\",\n    \"url\": \"https://www.chess.com/club/chess-com-developer-community\",\n    \"members\": 23551,\n    \"size_rank\": 2,\n    \"country\": \"XX\",\n    \"avg_daily_rating\": 867,\n    \"rating_delta\": 406,\n    \"created\": \"2017-07-17\",\n    \"last_activity\": \"2024-12-16\",\n    \"days_since_activity\": 716,\n    \"admins\": 6,\n    \"visibility\": \"public\",\n    \"joined\": \"2023-01-19\"\n  },\n  {\n    \"name\": \"RMIT Chess Club Vietnam\",\n    \"slug\": \"rmit-chess-club-vietnam\",\n    \"url\": \"https://www.chess.com/club/rmit-chess-club-vietnam\",\n    \"members\": 23,\n    \"size_rank\": 5,\n    \"country\": \"VN\",\n    \"avg_daily_rating\": 1044,\n    \"rating_delta\": 229,\n    \"created\": \"2022-10-20\",\n    \"last_activity\": \"2022-10-20\",\n    \"days_since_activity\": 1504,\n    \"admins\": 1,\n    \"visibility\": \"private\",\n    \"joined\": \"2022-10-20\"\n  },\n  {\n    \"name\": \"Rapid chess club\",\n    \"slug\": \"rapid-chess-club-1\",\n    \"url\": \"https://www.chess.com/club/rapid-chess-club-1\",\n    \"members\": 167,\n    \"size_rank\": 4,\n    \"country\": \"VN\",\n    \"avg_daily_rating\": 941,\n    \"rating_delta\": 332,\n    \"created\": \"2022-03-28\",\n    \"last_activity\": \"2023-09-25\",\n    \"days_since_activity\": 1164,\n    \"admins\": 2,\n    \"visibility\": \"public\",\n    \"joined\": \"2022-09-13\"\n  },\n  {\n    \"name\": \"Vietnam Group\",\n    \"slug\": \"vietnam-group\",\n    \"url\": \"https://www.chess.com/club/vietnam-group\",\n    \"members\": 23045,\n    \"size_rank\": 3,\n    \"country\": \"VN\",\n    \"avg_daily_rating\": 739,\n    \"rating_delta\": 534,\n    \"created\": \"2009-01-06\",\n    \"last_activity\": \"2026-10-22\",\n    \"days_since_activity\": 41,\n    \"admins\": 5,\n    \"visibility\": \"public\",\n    \"joined\": \"2022-08-22\"\n  }\n]\n"
         }
       ]
     },
@@ -213,27 +221,27 @@
       "outputs": [
         {
           "type": "text",
-          "text": "/Users/hieudoan/git/github.com/hieudoanm/chess.com/packages/landing/mars/posts/python/data/redeyesdarknessmetaldrago_clubs.json\n/Users/hieudoan/git/github.com/hieudoanm/chess.com/packages/landing/mars/posts/python/data/redeyesdarknessmetaldrago_clubs_summary.json\n"
+          "text": "/Users/hieudoan/git/github.com/hieudoanm/chess.com/packages/landing/mars/posts/data/redeyesdarknessmetaldrago_clubs.json\n/Users/hieudoan/git/github.com/hieudoanm/chess.com/packages/landing/mars/posts/data/redeyesdarknessmetaldrago_clubs_summary.json\n"
         }
       ]
     },
     {
       "id": "cell-24",
       "cell_type": "markdown",
-      "source": "## Results summary\n\nA compact text recap of the headline numbers — useful when scanning the\nnotebook output without opening the JSON payloads.\n",
+      "source": "## Results summary\n\nThe final cell prints a compact recap — headline metrics plus the key\nbreakdown tables — as GitHub-flavoured markdown tables (via `pandas`\n`to_markdown`, which needs `tabulate`), so the exported post shows the\nnumbers as real tables.",
       "metadata": {},
       "outputs": []
     },
     {
       "id": "cell-25",
       "cell_type": "code",
-      "source": "print(f\"{canonical}: {len(rows)} clubs, {total_members:,} members total, {active} active\")\nif biggest:\n    print(f\"Largest: {biggest['m']['name']} \"\n          f\"({(biggest['d'] or {}).get('members_count', 0):,} members, \"\n          f\"avg daily {(biggest['d'] or {}).get('avg_daily_rating', 0)})\")\n",
+      "source": "print(f\"{canonical}: {len(rows)} clubs, {total_members:,} members total, {active} active\")\nif biggest:\n    print(f\"Largest: {biggest['m']['name']} \"\n          f\"({(biggest['d'] or {}).get('members_count', 0):,} members, \"\n          f\"avg daily {(biggest['d'] or {}).get('avg_daily_rating', 0)})\")\n\n\n# --- Markdown recap (rendered as tables in the exported post) ---\nimport pandas as pd\n\ndef _pct(x):\n    return f\"{x * 100:.1f}%\" if x is not None else \"-\"\n\nprint(f\"\\n### {canonical} — Clubs\\n\")\nheadline = pd.DataFrame({\n    \"Metric\": [\"Clubs\", \"With details\", \"Active (90d)\", \"Dormant\",\n               \"Total members\", \"Daily rating\", \"Largest club\"],\n    \"Value\": [\n        f\"{len(rows):,}\",\n        f\"{summary['with_details']:,}\",\n        f\"{active:,}\",\n        f\"{summary['dormant']:,}\",\n        f\"{total_members:,}\",\n        daily_rating or \"-\",\n        f\"{summary['largest']['name']} ({summary['largest']['members']:,} members)\"\n        if summary[\"largest\"] else \"-\",\n    ],\n})\nprint(headline.to_markdown(index=False))\n\nif clubs_table:\n    ct = pd.DataFrame([\n        {\"Club\": c[\"name\"], \"Members\": c[\"members\"], \"Rank\": c[\"size_rank\"],\n         \"Country\": c[\"country\"] or \"-\",\n         \"Avg daily\": c[\"avg_daily_rating\"] or \"-\",\n         \"Δ vs you\": (f\"{c['rating_delta']:+d}\"\n                      if c[\"rating_delta\"] is not None else \"-\"),\n         \"Last activity\": c[\"last_activity\"] or \"-\"}\n        for c in sorted(clubs_table, key=lambda c: c[\"size_rank\"])[:15]])\n    print(\"\\n### Top clubs by size\\n\")\n    print(ct.to_markdown(index=False))\n",
       "metadata": {},
       "execution_count": 12,
       "outputs": [
         {
           "type": "text",
-          "text": "redeyesdarknessmetaldrago: 5 clubs, 252,583 members total, 2 active\nLargest: Chess.com Community (205,831 members, avg daily 0)\n"
+          "text": "redeyesdarknessmetaldrago: 5 clubs, 254,365 members total, 2 active\nLargest: Chess.com Community (207,579 members, avg daily 0)\n\n### redeyesdarknessmetaldrago — Clubs\n\n| Metric        | Value                                 |\n|:--------------|:--------------------------------------|\n| Clubs         | 5                                     |\n| With details  | 5                                     |\n| Active (90d)  | 2                                     |\n| Dormant       | 3                                     |\n| Total members | 254,365                               |\n| Daily rating  | 1273                                  |\n| Largest club  | Chess.com Community (207,579 members) |\n\n### Top clubs by size\n\n| Club                          |   Members |   Rank | Country   | Avg daily   | Δ vs you   | Last activity   |\n|:------------------------------|----------:|-------:|:----------|:------------|:-----------|:----------------|\n| Chess.com Community           |    207579 |      1 | XX        | -           | -          | 2026-12-02      |\n| Chess.com Developer Community |     23551 |      2 | XX        | 867         | +406       | 2024-12-16      |\n| Vietnam Group                 |     23045 |      3 | VN        | 739         | +534       | 2026-10-22      |\n| Rapid chess club              |       167 |      4 | VN        | 941         | +332       | 2023-09-25      |\n| RMIT Chess Club Vietnam       |        23 |      5 | VN        | 1044        | +229       | 2022-10-20      |\n"
         }
       ]
     },

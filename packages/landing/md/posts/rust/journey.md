@@ -247,8 +247,8 @@ println!("Archives to scan: {}", archives.len());
 
 ```text
 Player: redeyesdarknessmetaldrago (Hieu Doan)
-Current ratings: {"rapid": 2006, "daily": 1273, "blitz": 2046, "bullet": 2061}
-Archives to scan: 54
+Current ratings: {"bullet": 2126, "daily": 1273, "rapid": 2006, "blitz": 2046}
+Archives to scan: 55
 ```
 
 ## Scan archives into rating points
@@ -350,8 +350,8 @@ where
 
 ```text
 Player: redeyesdarknessmetaldrago (Hieu Doan)
-Current ratings: {"daily": 1273, "rapid": 2006, "blitz": 2046, "bullet": 2061}
-Archives to scan: 54
+Current ratings: {"daily": 1273, "bullet": 2126, "blitz": 2046, "rapid": 2006}
+Archives to scan: 55
 ```
 
 ## Group points per time class
@@ -382,10 +382,10 @@ for cls in CLASSES {
 
 ```text
 Player: redeyesdarknessmetaldrago (Hieu Doan)
-Current ratings: {"rapid": 2006, "blitz": 2046, "bullet": 2061, "daily": 1273}
-Archives to scan: 54
-Rating points: 40924
-  bullet: 33377 points
+Current ratings: {"daily": 1273, "blitz": 2046, "rapid": 2006, "bullet": 2126}
+Archives to scan: 55
+Rating points: 40974
+  bullet: 33427 points
   blitz: 6652 points
   rapid: 825 points
   daily: 70 points
@@ -526,16 +526,16 @@ for s in &all_stats {
 
 ```text
 Player: redeyesdarknessmetaldrago (Hieu Doan)
-Current ratings: {"daily": 1273, "rapid": 2006, "bullet": 2061, "blitz": 2046}
-Archives to scan: 54
-Rating points: 40924
-  bullet: 33377 points
+Current ratings: {"daily": 1273, "rapid": 2006, "bullet": 2126, "blitz": 2046}
+Archives to scan: 55
+Rating points: 40974
+  bullet: 33427 points
   blitz: 6652 points
   rapid: 825 points
   daily: 70 points
   -: 0 points
 Classes with data: 4
-  bullet: 33377 pts, peak 2336, last 2061
+  bullet: 33427 pts, peak 2336, last 2126
   blitz: 6652 pts, peak 2201, last 2046
   rapid: 825 pts, peak 2071, last 2006
   daily: 70 pts, peak 1309, last 1273
@@ -583,27 +583,27 @@ println!("{}", serde_json::to_string_pretty(&journey_table).unwrap());
 
 ```text
 Player: redeyesdarknessmetaldrago (Hieu Doan)
-Current ratings: {"blitz": 2046, "daily": 1273, "rapid": 2006, "bullet": 2061}
-Archives to scan: 54
-Rating points: 40924
-  bullet: 33377 points
+Current ratings: {"blitz": 2046, "bullet": 2126, "daily": 1273, "rapid": 2006}
+Archives to scan: 55
+Rating points: 40974
+  bullet: 33427 points
   blitz: 6652 points
   rapid: 825 points
   daily: 70 points
   -: 0 points
 Classes with data: 4
-  bullet: 33377 pts, peak 2336, last 2061
+  bullet: 33427 pts, peak 2336, last 2126
   blitz: 6652 pts, peak 2201, last 2046
   rapid: 825 pts, peak 2071, last 2006
   daily: 70 pts, peak 1309, last 1273
 [
   {
     "class": "bullet",
-    "points": 33377,
+    "points": 33427,
     "first_rating": 524,
     "first_date": "2021-10-13",
-    "last_rating": 2061,
-    "last_date": "2026-11-30",
+    "last_rating": 2126,
+    "last_date": "2026-12-02",
     "peak_rating": 2336,
     "peak_date": "2026-10-03",
     "max_drawdown": 375,
@@ -640,8 +640,8 @@ Classes with data: 4
         "date": "2026-02-12"
       }
     ],
-    "current_rating": 2061,
-    "current_vs_peak": -275
+    "current_rating": 2126,
+    "current_vs_peak": -210
   },
   {
     "class": "blitz",
@@ -816,27 +816,27 @@ println!("{}", serde_json::to_string_pretty(&summary).unwrap());
 
 ```text
 Player: redeyesdarknessmetaldrago (Hieu Doan)
-Current ratings: {"rapid": 2006, "bullet": 2061, "blitz": 2046, "daily": 1273}
-Archives to scan: 54
-Rating points: 40924
-  bullet: 33377 points
+Current ratings: {"bullet": 2126, "daily": 1273, "rapid": 2006, "blitz": 2046}
+Archives to scan: 55
+Rating points: 40974
+  bullet: 33427 points
   blitz: 6652 points
   rapid: 825 points
   daily: 70 points
   -: 0 points
 Classes with data: 4
-  bullet: 33377 pts, peak 2336, last 2061
+  bullet: 33427 pts, peak 2336, last 2126
   blitz: 6652 pts, peak 2201, last 2046
   rapid: 825 pts, peak 2071, last 2006
   daily: 70 pts, peak 1309, last 1273
 [
   {
     "class": "bullet",
-    "points": 33377,
+    "points": 33427,
     "first_rating": 524,
     "first_date": "2021-10-13",
-    "last_rating": 2061,
-    "last_date": "2026-11-30",
+    "last_rating": 2126,
+    "last_date": "2026-12-02",
     "peak_rating": 2336,
     "peak_date": "2026-10-03",
     "max_drawdown": 375,
@@ -873,8 +873,8 @@ Classes with data: 4
         "date": "2026-02-12"
       }
     ],
-    "current_rating": 2061,
-    "current_vs_peak": -275
+    "current_rating": 2126,
+    "current_vs_peak": -210
   },
   {
     "class": "blitz",
@@ -998,7 +998,7 @@ Classes with data: 4
 {
   "player": "redeyesdarknessmetaldrago",
   "classes": 4,
-  "rated_points": 40924,
+  "rated_points": 40974,
   "highest_peak": {
     "class": "bullet",
     "rating": 2336,
@@ -1041,7 +1041,7 @@ Classes with data: 4
       "first_date": "2025-12-31"
     }
   ],
-  "generated": "2026-12-01T11:00:07+00:00"
+  "generated": "2026-12-03T01:24:23+00:00"
 }
 ```
 
@@ -1075,27 +1075,27 @@ println!("Series classes: {}", series_out.len());
 
 ```text
 Player: redeyesdarknessmetaldrago (Hieu Doan)
-Current ratings: {"bullet": 2061, "rapid": 2006, "daily": 1273, "blitz": 2046}
-Archives to scan: 54
-Rating points: 40924
-  bullet: 33377 points
+Current ratings: {"blitz": 2046, "rapid": 2006, "bullet": 2126, "daily": 1273}
+Archives to scan: 55
+Rating points: 40974
+  bullet: 33427 points
   blitz: 6652 points
   rapid: 825 points
   daily: 70 points
   -: 0 points
 Classes with data: 4
-  bullet: 33377 pts, peak 2336, last 2061
+  bullet: 33427 pts, peak 2336, last 2126
   blitz: 6652 pts, peak 2201, last 2046
   rapid: 825 pts, peak 2071, last 2006
   daily: 70 pts, peak 1309, last 1273
 [
   {
     "class": "bullet",
-    "points": 33377,
+    "points": 33427,
     "first_rating": 524,
     "first_date": "2021-10-13",
-    "last_rating": 2061,
-    "last_date": "2026-11-30",
+    "last_rating": 2126,
+    "last_date": "2026-12-02",
     "peak_rating": 2336,
     "peak_date": "2026-10-03",
     "max_drawdown": 375,
@@ -1132,8 +1132,8 @@ Classes with data: 4
         "date": "2026-02-12"
       }
     ],
-    "current_rating": 2061,
-    "current_vs_peak": -275
+    "current_rating": 2126,
+    "current_vs_peak": -210
   },
   {
     "class": "blitz",
@@ -1257,7 +1257,7 @@ Classes with data: 4
 {
   "player": "redeyesdarknessmetaldrago",
   "classes": 4,
-  "rated_points": 40924,
+  "rated_points": 40974,
   "highest_peak": {
     "class": "bullet",
     "rating": 2336,
@@ -1300,7 +1300,7 @@ Classes with data: 4
       "first_date": "2025-12-31"
     }
   ],
-  "generated": "2026-12-01T11:00:17+00:00"
+  "generated": "2026-12-03T01:24:33+00:00"
 }
 Series classes: 4
 ```
@@ -1349,27 +1349,27 @@ println!("{}", out2.display());
 
 ```text
 Player: redeyesdarknessmetaldrago (Hieu Doan)
-Current ratings: {"blitz": 2046, "rapid": 2006, "bullet": 2061, "daily": 1273}
-Archives to scan: 54
-Rating points: 40924
-  bullet: 33377 points
+Current ratings: {"blitz": 2046, "daily": 1273, "bullet": 2126, "rapid": 2006}
+Archives to scan: 55
+Rating points: 40974
+  bullet: 33427 points
   blitz: 6652 points
   rapid: 825 points
   daily: 70 points
   -: 0 points
 Classes with data: 4
-  bullet: 33377 pts, peak 2336, last 2061
+  bullet: 33427 pts, peak 2336, last 2126
   blitz: 6652 pts, peak 2201, last 2046
   rapid: 825 pts, peak 2071, last 2006
   daily: 70 pts, peak 1309, last 1273
 [
   {
     "class": "bullet",
-    "points": 33377,
+    "points": 33427,
     "first_rating": 524,
     "first_date": "2021-10-13",
-    "last_rating": 2061,
-    "last_date": "2026-11-30",
+    "last_rating": 2126,
+    "last_date": "2026-12-02",
     "peak_rating": 2336,
     "peak_date": "2026-10-03",
     "max_drawdown": 375,
@@ -1406,8 +1406,8 @@ Classes with data: 4
         "date": "2026-02-12"
       }
     ],
-    "current_rating": 2061,
-    "current_vs_peak": -275
+    "current_rating": 2126,
+    "current_vs_peak": -210
   },
   {
     "class": "blitz",
@@ -1531,7 +1531,7 @@ Classes with data: 4
 {
   "player": "redeyesdarknessmetaldrago",
   "classes": 4,
-  "rated_points": 40924,
+  "rated_points": 40974,
   "highest_peak": {
     "class": "bullet",
     "rating": 2336,
@@ -1574,7 +1574,7 @@ Classes with data: 4
       "first_date": "2025-12-31"
     }
   ],
-  "generated": "2026-12-01T11:00:28+00:00"
+  "generated": "2026-12-03T01:24:43+00:00"
 }
 Series classes: 4
 /Users/hieudoan/git/github.com/hieudoanm/chess.com/packages/landing/mars/posts/rust/data/redeyesdarknessmetaldrago_journey.json
@@ -1583,9 +1583,9 @@ Series classes: 4
 
 ## Results summary
 
-A compact text recap — classes covered, highest peak, deepest drawdown, and
-current-vs-peak per class — for scanning notebook output without opening the
-JSON payloads.
+The final cell prints a compact recap — headline metrics plus the key breakdown
+tables — as GitHub-flavoured markdown pipe tables, so the exported post shows
+the numbers as real tables.
 
 ```rust
 println!(
@@ -1601,31 +1601,102 @@ for s in &all_stats {
         s.current_vs_peak, s.max_drawdown,
     );
 }
+
+
+// --- Markdown recap (rendered as tables in the exported post) ---
+fn md_num(n: i64) -> String {
+    let s = n.to_string();
+    let mut out = String::new();
+    for (i, c) in s.chars().enumerate() {
+        if i > 0 && (s.len() - i) % 3 == 0 {
+            out.push(',');
+        }
+        out.push(c);
+    }
+    out
+}
+
+fn md_table(headers: &[&str], rows: &[Vec<String>]) -> String {
+    let mut s = String::new();
+    s.push_str("| ");
+    s.push_str(&headers.join(" | "));
+    s.push_str(" |\n|");
+    for _ in headers {
+        s.push_str(" --- |");
+    }
+    s.push('\n');
+    for r in rows {
+        s.push_str("| ");
+        s.push_str(&r.join(" | "));
+        s.push_str(" |\n");
+    }
+    s
+}
+
+fn jnum(v: &serde_json::Value, k: &str) -> String {
+    v.get(k)
+        .and_then(|x| x.as_i64())
+        .map(|n| n.to_string())
+        .unwrap_or_else(|| "-".into())
+}
+
+println!("\n### {canonical} — Journey\n");
+let jt_rows: Vec<Vec<String>> = journey_table
+    .iter()
+    .map(|r| {
+        vec![
+            jstr(r, "class").to_string(),
+            md_num(jget(r, "points").as_i64().unwrap_or(0)),
+            format!("{} ({})", jget(r, "first_rating"), jstr(r, "first_date")),
+            format!("{} ({})", jget(r, "last_rating"), jstr(r, "last_date")),
+            format!("{} ({})", jget(r, "peak_rating"), jstr(r, "peak_date")),
+            md_num(jget(r, "max_drawdown").as_i64().unwrap_or(0)),
+            jget(r, "current_rating").to_string(),
+            format!("{:+}", jget(r, "current_vs_peak").as_i64().unwrap_or(0)),
+        ]
+    })
+    .collect();
+if !jt_rows.is_empty() {
+    println!("{}", md_table(&["Class", "Points", "First", "Last", "Peak", "Max DD", "Current", "vs peak"], &jt_rows));
+}
+
+let milestone_rows: Vec<Vec<String>> = all_stats
+    .iter()
+    .flat_map(|s| {
+        s.milestones.iter().map(move |(m, d)| {
+            vec![md_num(*m), s.class.to_string(), d.clone()]
+        })
+    })
+    .collect();
+if !milestone_rows.is_empty() {
+    println!("\n### Milestones\n");
+    println!("{}", md_table(&["Rating", "Class", "Reached"], &milestone_rows));
+}
 ```
 
 ```text
 Player: redeyesdarknessmetaldrago (Hieu Doan)
-Current ratings: {"blitz": 2046, "rapid": 2006, "bullet": 2061, "daily": 1273}
-Archives to scan: 54
-Rating points: 40924
-  bullet: 33377 points
+Current ratings: {"daily": 1273, "bullet": 2126, "blitz": 2046, "rapid": 2006}
+Archives to scan: 55
+Rating points: 40974
+  bullet: 33427 points
   blitz: 6652 points
   rapid: 825 points
   daily: 70 points
   -: 0 points
 Classes with data: 4
-  bullet: 33377 pts, peak 2336, last 2061
+  bullet: 33427 pts, peak 2336, last 2126
   blitz: 6652 pts, peak 2201, last 2046
   rapid: 825 pts, peak 2071, last 2006
   daily: 70 pts, peak 1309, last 1273
 [
   {
     "class": "bullet",
-    "points": 33377,
+    "points": 33427,
     "first_rating": 524,
     "first_date": "2021-10-13",
-    "last_rating": 2061,
-    "last_date": "2026-11-30",
+    "last_rating": 2126,
+    "last_date": "2026-12-02",
     "peak_rating": 2336,
     "peak_date": "2026-10-03",
     "max_drawdown": 375,
@@ -1662,8 +1733,8 @@ Classes with data: 4
         "date": "2026-02-12"
       }
     ],
-    "current_rating": 2061,
-    "current_vs_peak": -275
+    "current_rating": 2126,
+    "current_vs_peak": -210
   },
   {
     "class": "blitz",
@@ -1787,7 +1858,7 @@ Classes with data: 4
 {
   "player": "redeyesdarknessmetaldrago",
   "classes": 4,
-  "rated_points": 40924,
+  "rated_points": 40974,
   "highest_peak": {
     "class": "bullet",
     "rating": 2336,
@@ -1830,16 +1901,48 @@ Classes with data: 4
       "first_date": "2025-12-31"
     }
   ],
-  "generated": "2026-12-01T11:00:39+00:00"
+  "generated": "2026-12-03T01:24:54+00:00"
 }
 Series classes: 4
 /Users/hieudoan/git/github.com/hieudoanm/chess.com/packages/landing/mars/posts/rust/data/redeyesdarknessmetaldrago_journey.json
 /Users/hieudoan/git/github.com/hieudoanm/chess.com/packages/landing/mars/posts/rust/data/redeyesdarknessmetaldrago_journey_summary.json
-redeyesdarknessmetaldrago: 40,924 rated points across 4 classes
-  bullet: peak 2336 (2026-10-03), now 2061, -275 below peak, max DD 375
+redeyesdarknessmetaldrago: 40,974 rated points across 4 classes
+  bullet: peak 2336 (2026-10-03), now 2126, -210 below peak, max DD 375
   blitz: peak 2201 (2025-12-31), now 2046, -155 below peak, max DD 557
   rapid: peak 2071 (2025-05-19), now 2006, -65 below peak, max DD 125
   daily: peak 1309 (2023-03-10), now 1273, -36 below peak, max DD 636
+
+### redeyesdarknessmetaldrago — Journey
+
+| Class | Points | First | Last | Peak | Max DD | Current | vs peak |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| bullet | 33,427 | 524 (2021-10-13) | 2126 (2026-12-02) | 2336 (2026-10-03) | 375 | 2126 | -210 |
+| blitz | 6,652 | 553 (2021-10-14) | 2046 (2026-10-12) | 2201 (2025-12-31) | 557 | 2046 | -155 |
+| rapid | 825 | 577 (2021-10-18) | 2006 (2026-11-01) | 2071 (2025-05-19) | 125 | 2006 | -65 |
+| daily | 70 | 400 (2022-01-02) | 1273 (2023-07-31) | 1309 (2023-03-10) | 636 | 1273 | -36 |
+
+
+### Milestones
+
+| Rating | Class | Reached |
+| --- | --- | --- |
+| 1,200 | bullet | 2021-10-13 |
+| 1,500 | bullet | 2021-10-21 |
+| 1,800 | bullet | 2023-03-04 |
+| 2,000 | bullet | 2024-01-23 |
+| 2,200 | bullet | 2026-02-12 |
+| 1,200 | blitz | 2021-10-14 |
+| 1,500 | blitz | 2021-10-14 |
+| 1,800 | blitz | 2022-09-12 |
+| 2,000 | blitz | 2023-04-14 |
+| 2,200 | blitz | 2025-12-31 |
+| 1,200 | rapid | 2022-01-06 |
+| 1,500 | rapid | 2022-10-21 |
+| 1,800 | rapid | 2023-03-18 |
+| 2,000 | rapid | 2025-02-07 |
+| 1,200 | daily | 2022-01-20 |
+
+()
 ```
 
 ## How it works
