@@ -1,6 +1,8 @@
 node_modules/
 .next/
 out/
+.turbo/
+target/
+
 .DS_Store
 *.tsbuildinfo
-.turbo
