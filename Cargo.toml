@@ -14,7 +14,7 @@ anyhow = "=1.0.105"
 clap = { version = "=4.6.10", features = ["derive", "env"] }
 serde = { version = "=1.0.229", features = ["derive"] }
 serde_json = { version = "=1.0.154", features = ["preserve_order"] }
-ureq = { version = "=2.12.1", features = ["json"] }
+ureq = { version = "=3.5.2", features = ["json"] }
 wasm-bindgen = "=0.2.130"
 
 [profile.release]
