@@ -110,12 +110,16 @@ engine analysis on `lichess.org/analysis` is the supported alternative.
   `chess-unlocked:*` runtime messages; preferences persist in
   `chrome.storage.sync` under `chessUnlocked.settings`.
 
-## Packages
+## Repository layout
 
 ```text
 packages/
   landing/              # Next.js static site → GitHub Pages at /chess.com
   extensions/browsers/   # Chess Unlocked (Vite + TypeScript, MV2 + MV3)
+crates/                 # Rust workspace — chess.com Wrapped analysis
+  chess-com-core/       # public-API game parsing + Wrapped report (wasm-portable)
+  chess-com-cli/        # `chess-com` binary (analyze/json/report/export/doctor)
+  chess-com-wasm/       # wasm-bindgen wrapper for in-browser analysis
 ```
 
 - `packages/landing` — marketing page, downloads page, and Markdown articles
