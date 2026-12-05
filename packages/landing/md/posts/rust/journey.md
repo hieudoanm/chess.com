@@ -1577,8 +1577,8 @@ Classes with data: 4
   "generated": "2026-12-03T01:24:43+00:00"
 }
 Series classes: 4
-/Users/hieudoan/git/github.com/hieudoanm/chess.com/packages/landing/mars/posts/rust/data/redeyesdarknessmetaldrago_journey.json
-/Users/hieudoan/git/github.com/hieudoanm/chess.com/packages/landing/mars/posts/rust/data/redeyesdarknessmetaldrago_journey_summary.json
+/Users/hieudoan/git/github.com/hieudoanm/companion.chess.com/packages/landing/mars/posts/rust/data/redeyesdarknessmetaldrago_journey.json
+/Users/hieudoan/git/github.com/hieudoanm/companion.chess.com/packages/landing/mars/posts/rust/data/redeyesdarknessmetaldrago_journey_summary.json
 ```
 
 ## Results summary
@@ -1904,8 +1904,8 @@ Classes with data: 4
   "generated": "2026-12-03T01:24:54+00:00"
 }
 Series classes: 4
-/Users/hieudoan/git/github.com/hieudoanm/chess.com/packages/landing/mars/posts/rust/data/redeyesdarknessmetaldrago_journey.json
-/Users/hieudoan/git/github.com/hieudoanm/chess.com/packages/landing/mars/posts/rust/data/redeyesdarknessmetaldrago_journey_summary.json
+/Users/hieudoan/git/github.com/hieudoanm/companion.chess.com/packages/landing/mars/posts/rust/data/redeyesdarknessmetaldrago_journey.json
+/Users/hieudoan/git/github.com/hieudoanm/companion.chess.com/packages/landing/mars/posts/rust/data/redeyesdarknessmetaldrago_journey_summary.json
 redeyesdarknessmetaldrago: 40,974 rated points across 4 classes
   bullet: peak 2336 (2026-10-03), now 2126, -210 below peak, max DD 375
   blitz: peak 2201 (2025-12-31), now 2046, -155 below peak, max DD 557

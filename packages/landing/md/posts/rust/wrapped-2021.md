@@ -985,7 +985,7 @@ Games in 2021: 1888
     "top_month": "2021-12"
   }
 }
-Wrote /Users/hieudoan/git/github.com/hieudoanm/chess.com/packages/landing/mars/posts/data/redeyesdarknessmetaldrago_wrapped_2021.json and /Users/hieudoan/git/github.com/hieudoanm/chess.com/packages/landing/mars/posts/data/redeyesdarknessmetaldrago_wrapped_2021_summary.json
+Wrote /Users/hieudoan/git/github.com/hieudoanm/companion.chess.com/packages/landing/mars/posts/data/redeyesdarknessmetaldrago_wrapped_2021.json and /Users/hieudoan/git/github.com/hieudoanm/companion.chess.com/packages/landing/mars/posts/data/redeyesdarknessmetaldrago_wrapped_2021_summary.json
 ```
 
 ## Results summary
@@ -1204,7 +1204,7 @@ Games in 2021: 1888
     "top_month": "2021-12"
   }
 }
-Wrote /Users/hieudoan/git/github.com/hieudoanm/chess.com/packages/landing/mars/posts/data/redeyesdarknessmetaldrago_wrapped_2021.json and /Users/hieudoan/git/github.com/hieudoanm/chess.com/packages/landing/mars/posts/data/redeyesdarknessmetaldrago_wrapped_2021_summary.json
+Wrote /Users/hieudoan/git/github.com/hieudoanm/companion.chess.com/packages/landing/mars/posts/data/redeyesdarknessmetaldrago_wrapped_2021.json and /Users/hieudoan/git/github.com/hieudoanm/companion.chess.com/packages/landing/mars/posts/data/redeyesdarknessmetaldrago_wrapped_2021_summary.json
 ================ chess.com Wrapped 2021 ================
 redeyesdarknessmetaldrago played 1888 games
   1012 wins / 122 draws / 754 losses

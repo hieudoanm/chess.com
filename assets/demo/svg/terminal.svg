@@ -15,6 +15,6 @@
     <text x="44" y="286" fill="#9ca3af">→ top rival: nemesis_87 · 61 games · 38% score</text>
     <text x="44" y="318"><tspan fill="#ff8a5c">$</tspan> <tspan fill="#e5e5e5">pnpm --filter landing build</tspan></text>
     <text x="44" y="350" fill="#9ca3af">→ static export · 14 routes · out/</text>
-    <text x="44" y="382" fill="#7dd3a8">deployed → hieudoanm.github.io/chess.com</text>
+    <text x="44" y="382" fill="#7dd3a8">deployed → hieudoanm.github.io/companion.chess.com</text>
   </g>
 </svg>

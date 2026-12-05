@@ -1,6 +1,6 @@
-# chess.com
+# companion.chess.com
 
-[![CI](https://github.com/hieudoanm/chess.com/actions/workflows/ci.yaml/badge.svg?branch=master)](https://github.com/hieudoanm/chess.com/actions/workflows/ci.yaml?branch=master) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![CI](https://github.com/hieudoanm/companion.chess.com/actions/workflows/ci.yaml/badge.svg?branch=master)](https://github.com/hieudoanm/companion.chess.com/actions/workflows/ci.yaml?branch=master) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 Topics: `chess`, `browser-extension`, `lichess`, `webextension`, `typescript`, `vite`
 
@@ -11,13 +11,13 @@ injected directly into the Chess.com interface.
 Use Chess.com for playing; use Lichess for analysis, training, statistics and
 learning.
 
-![chess.com — Chess Unlocked](assets/branding/png/og.png)
+![companion.chess.com — Chess Unlocked](assets/branding/png/og.png)
 
-**Live demo:** <https://hieudoanm.github.io/chess.com/>
+**Live demo:** <https://hieudoanm.github.io/companion.chess.com/>
 
 ## Table of Contents
 
-- [chess.com](#chesscom)
+- [companion.chess.com](#companionchesscom)
   - [Table of Contents](#table-of-contents)
   - [Features](#features)
   - [Get Started](#get-started)
@@ -52,10 +52,10 @@ learning.
 ### Install the extension
 
 Prebuilt packages are attached to
-[GitHub Releases](https://github.com/hieudoanm/chess.com/releases):
+[GitHub Releases](https://github.com/hieudoanm/companion.chess.com/releases):
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/hieudoanm/chess.com/master/scripts/install.sh | sh
+curl -fsSL https://raw.githubusercontent.com/hieudoanm/companion.chess.com/master/scripts/install.sh | sh
 ```
 
 Or build and load it unpacked:
@@ -114,7 +114,7 @@ engine analysis on `lichess.org/analysis` is the supported alternative.
 
 ```text
 packages/
-  landing/              # Next.js static site → GitHub Pages at /chess.com
+  landing/              # Next.js static site → GitHub Pages at /companion.chess.com
   extensions/browsers/   # Chess Unlocked (Vite + TypeScript, MV2 + MV3)
 crates/                 # Rust workspace — chess.com Wrapped analysis
   chess-com-core/       # public-API game parsing + Wrapped report (wasm-portable)
@@ -124,7 +124,7 @@ crates/                 # Rust workspace — chess.com Wrapped analysis
 
 - `packages/landing` — marketing page, downloads page, and Markdown articles
   (`md/posts/`) plus executable `.mars` notebooks (`mars/posts/`). Static
-  export only; `basePath`/`assetPrefix` are `/chess.com` in production.
+  export only; `basePath`/`assetPrefix` are `/companion.chess.com` in production.
 - `packages/extensions/browsers` — the extension itself (see its
   [`README.md`](packages/extensions/browsers/README.md) and `AGENTS.md`).
 
@@ -134,7 +134,7 @@ Landing site (pnpm 12 + Turborepo from the repo root):
 
 ```bash
 pnpm install
-pnpm dev            # landing on :3000 with basePath /chess.com
+pnpm dev            # landing on :3000 with basePath /companion.chess.com
 pnpm build          # → packages/landing/out/
 pnpm typecheck && pnpm lint && pnpm test
 ```

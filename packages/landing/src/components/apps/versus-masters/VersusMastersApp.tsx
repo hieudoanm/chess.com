@@ -24,11 +24,11 @@ const stats = data as VersusMastersData;
 const SCRIPT_URLS = [
   {
     label: 'Python',
-    href: 'https://github.com/hieudoanm/chess.com/blob/master/packages/landing/mars/posts/python/versus-masters.mars',
+    href: 'https://github.com/hieudoanm/companion.chess.com/blob/master/packages/landing/mars/posts/python/versus-masters.mars',
   },
   {
     label: 'Rust',
-    href: 'https://github.com/hieudoanm/chess.com/blob/master/packages/landing/mars/posts/rust/versus-masters.mars',
+    href: 'https://github.com/hieudoanm/companion.chess.com/blob/master/packages/landing/mars/posts/rust/versus-masters.mars',
   },
 ];
 

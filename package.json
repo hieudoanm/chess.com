@@ -1,8 +1,8 @@
 {
-  "name": "@chess.com/workspace",
+  "name": "@companion.chess.com/workspace",
   "version": "0.0.1",
   "private": true,
-  "description": "chess.com — personal chess stats, mini-apps, and tools",
+  "description": "companion.chess.com — personal chess stats, mini-apps, and tools",
   "license": "MIT",
   "author": {
     "name": "hieudoanm",

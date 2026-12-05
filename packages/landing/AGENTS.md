@@ -1,8 +1,9 @@
 # AGENTS.md — packages/landing
 
 Next.js 16 (App Router) static-export landing page + Tailwind CSS v4 + DaisyUI
-5, deployed to GitHub Pages at `https://hieudoanm.github.io/chess.com/` (project
-site — `basePath: "/chess.com"`, `assetPrefix` likewise in production).
+5, deployed to GitHub Pages at
+`https://hieudoanm.github.io/companion.chess.com/` (project site —
+`basePath: "/companion.chess.com"`, `assetPrefix` likewise in production).
 
 ## Commands
 
@@ -28,16 +29,16 @@ pnpm run typecheck
 - `src/app/globals.css` — Tailwind v4 imports + the custom DaisyUI `chesscom`
   light/dark themes.
 - `public/` — `favicon.ico`, `favicon.svg`, `logo.*`, `og.png`/`og.svg`,
-  `robots.txt`, `llms.txt`, `humans.txt`, served under `/chess.com/` in
-  production.
+  `robots.txt`, `llms.txt`, `humans.txt`, served under `/companion.chess.com/`
+  in production.
 
 ## Conventions
 
 - Keep `output: "export"` in `next.config.ts` — the site must build to static
   HTML in `out/`; no server features or API routes.
-- `basePath`/`assetPrefix` are `/chess.com` in production builds; `next/link`
-  and metadata get it automatically, raw `<img src>` paths must include it (see
-  the `LOGO` constant in `layout.tsx`).
+- `basePath`/`assetPrefix` are `/companion.chess.com` in production builds;
+  `next/link` and metadata get it automatically, raw `<img src>` paths must
+  include it (see the `LOGO` constant in `layout.tsx`).
 - Themes are `data-theme="chesscom-light"`/`"chesscom-dark"` on `<html>`; the
   init script in `layout.tsx` must stay in sync with `ThemeToggle`'s storage key
   (`chesscom-theme`) and theme names.

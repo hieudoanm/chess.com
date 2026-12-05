@@ -1,5 +1,5 @@
 {
-  "name": "@chess.com/landing",
+  "name": "@companion.chess.com/landing",
   "version": "0.0.1",
   "private": true,
   "packageManager": "pnpm@12.26.0",

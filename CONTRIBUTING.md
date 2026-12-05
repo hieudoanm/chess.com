@@ -1,6 +1,6 @@
 # Contributing
 
-Thanks for helping improve chess.com tools. The repo is a pnpm + Turborepo
+Thanks for helping improve companion.chess.com tools. The repo is a pnpm + Turborepo
 monorepo: a browser extension (`packages/extensions/browsers`) and a
 static-export landing page (`packages/landing`).
 
@@ -18,7 +18,7 @@ Run these before opening a PR — CI runs the same commands:
 pnpm typecheck
 pnpm lint
 pnpm test
-pnpm build            # or scoped: pnpm --filter @chess.com/browser build
+pnpm build            # or scoped: pnpm --filter @companion.chess.com/browser build
 ```
 
 Git hooks (installed by `pnpm install` via `prepare`): `.husky/pre-commit`
@@ -37,7 +37,7 @@ commits must follow Conventional Commits (`feat:`, `fix:`, `docs:`, …).
   (see `packages/extensions/browsers/Makefile` and the landing downloads
   page) — keep CI, `scripts/install*.sh`, and the downloads page in sync.
 - `packages/landing` is a static export (`output: "export"`); `basePath`
-  is `/chess.com` in production.
+  is `/companion.chess.com` in production.
 - Respect the scope restrictions in the extension spec: no account
   bypasses, no gameplay assistance, no backend.
 

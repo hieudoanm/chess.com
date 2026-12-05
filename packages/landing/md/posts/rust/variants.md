@@ -1350,8 +1350,8 @@ Chess sections: 5, trainers: 2
   ],
   "generated": "2026-12-03T01:31:02+00:00"
 }
-/Users/hieudoan/git/github.com/hieudoanm/chess.com/packages/landing/mars/posts/rust/data/redeyesdarknessmetaldrago_variants.json
-/Users/hieudoan/git/github.com/hieudoanm/chess.com/packages/landing/mars/posts/rust/data/redeyesdarknessmetaldrago_variants_summary.json
+/Users/hieudoan/git/github.com/hieudoanm/companion.chess.com/packages/landing/mars/posts/rust/data/redeyesdarknessmetaldrago_variants.json
+/Users/hieudoan/git/github.com/hieudoanm/companion.chess.com/packages/landing/mars/posts/rust/data/redeyesdarknessmetaldrago_variants_summary.json
 ```
 
 ## Results summary
@@ -1657,8 +1657,8 @@ Chess sections: 5, trainers: 2
   ],
   "generated": "2026-12-03T01:31:02+00:00"
 }
-/Users/hieudoan/git/github.com/hieudoanm/chess.com/packages/landing/mars/posts/rust/data/redeyesdarknessmetaldrago_variants.json
-/Users/hieudoan/git/github.com/hieudoanm/chess.com/packages/landing/mars/posts/rust/data/redeyesdarknessmetaldrago_variants_summary.json
+/Users/hieudoan/git/github.com/hieudoanm/companion.chess.com/packages/landing/mars/posts/rust/data/redeyesdarknessmetaldrago_variants.json
+/Users/hieudoan/git/github.com/hieudoanm/companion.chess.com/packages/landing/mars/posts/rust/data/redeyesdarknessmetaldrago_variants_summary.json
 redeyesdarknessmetaldrago: 2 variants, 5 sections
   chess bullet: 2126
   chess blitz: 2046

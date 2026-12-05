@@ -2658,8 +2658,8 @@ Games analysed: 40974
   },
   "generated": "2026-12-03T09:37:43+00:00"
 }
-/Users/hieudoan/git/github.com/hieudoanm/chess.com/packages/landing/mars/posts/data/redeyesdarknessmetaldrago_endings.json
-/Users/hieudoan/git/github.com/hieudoanm/chess.com/packages/landing/mars/posts/data/redeyesdarknessmetaldrago_endings_summary.json
+/Users/hieudoan/git/github.com/hieudoanm/companion.chess.com/packages/landing/mars/posts/data/redeyesdarknessmetaldrago_endings.json
+/Users/hieudoan/git/github.com/hieudoanm/companion.chess.com/packages/landing/mars/posts/data/redeyesdarknessmetaldrago_endings_summary.json
 ```
 
 ## Results summary
@@ -3295,8 +3295,8 @@ Games analysed: 40974
   },
   "generated": "2026-12-03T09:37:54+00:00"
 }
-/Users/hieudoan/git/github.com/hieudoanm/chess.com/packages/landing/mars/posts/data/redeyesdarknessmetaldrago_endings.json
-/Users/hieudoan/git/github.com/hieudoanm/chess.com/packages/landing/mars/posts/data/redeyesdarknessmetaldrago_endings_summary.json
+/Users/hieudoan/git/github.com/hieudoanm/companion.chess.com/packages/landing/mars/posts/data/redeyesdarknessmetaldrago_endings.json
+/Users/hieudoan/git/github.com/hieudoanm/companion.chess.com/packages/landing/mars/posts/data/redeyesdarknessmetaldrago_endings_summary.json
 redeyesdarknessmetaldrago: 40,974 games, 92.4% decisive
   mate: 7,247 (17.7%)
   resign: 16,304 (39.8%)

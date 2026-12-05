@@ -14,11 +14,11 @@ const rivalries = data as RivalriesData;
 const SCRIPT_URLS = [
   {
     label: 'Python',
-    href: 'https://github.com/hieudoanm/chess.com/blob/master/packages/landing/mars/posts/python/rivalries.mars',
+    href: 'https://github.com/hieudoanm/companion.chess.com/blob/master/packages/landing/mars/posts/python/rivalries.mars',
   },
   {
     label: 'Rust',
-    href: 'https://github.com/hieudoanm/chess.com/blob/master/packages/landing/mars/posts/rust/rivalries.mars',
+    href: 'https://github.com/hieudoanm/companion.chess.com/blob/master/packages/landing/mars/posts/rust/rivalries.mars',
   },
 ];
 

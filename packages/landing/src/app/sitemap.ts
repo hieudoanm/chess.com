@@ -4,7 +4,7 @@ import { getArticles } from '@/lib/articles';
 
 export const dynamic = 'force-static';
 
-const SITE_URL = 'https://hieudoanm.github.io/chess.com/';
+const SITE_URL = 'https://hieudoanm.github.io/companion.chess.com/';
 
 const sitemap = (): MetadataRoute.Sitemap => [
   { url: `${SITE_URL}`, changeFrequency: 'weekly', priority: 1 },

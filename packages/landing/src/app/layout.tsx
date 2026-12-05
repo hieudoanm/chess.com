@@ -9,12 +9,15 @@ const THEME_INIT_SCRIPT = `(function(){try{var t=localStorage.getItem('chesscom-
 
 const inter = Inter({ subsets: ['latin'] });
 
-const GITHUB = 'https://github.com/hieudoanm/chess.com';
+const GITHUB = 'https://github.com/hieudoanm/companion.chess.com';
 const PROFILE = 'https://www.chess.com/member/RedEyesDarknessMetalDrago';
-const BASE = process.env.NODE_ENV === 'production' ? '/chess.com' : '';
+const BASE =
+  process.env.NODE_ENV === 'production' ? '/companion.chess.com' : '';
 // next/image with unoptimized does not apply basePath — mirror next.config.ts.
 const LOGO =
-  process.env.NODE_ENV === 'production' ? '/chess.com/logo.svg' : '/logo.svg';
+  process.env.NODE_ENV === 'production'
+    ? '/companion.chess.com/logo.svg'
+    : '/logo.svg';
 
 const NAV_LINKS = [
   { label: 'Apps', href: '/apps/' },
@@ -26,10 +29,10 @@ const DESCRIPTION =
   'A personal chess hub — live stats, rivalries, and records against titled players, scraped from public chess.com data and served as a static site. Plus Chess Unlocked, a browser extension that unlocks Chess.com premium features via Lichess.';
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://hieudoanm.github.io/chess.com/'),
+  metadataBase: new URL('https://hieudoanm.github.io/companion.chess.com/'),
   title: {
-    default: 'chess.com — personal chess stats & mini-apps',
-    template: '%s — chess.com',
+    default: 'companion.chess.com — personal chess stats & mini-apps',
+    template: '%s — companion.chess.com',
   },
   description: DESCRIPTION,
   keywords: [
@@ -44,11 +47,11 @@ export const metadata: Metadata = {
   authors: [{ name: 'Hieu Doan', url: PROFILE }],
   category: 'personal',
   openGraph: {
-    siteName: 'chess.com',
+    siteName: 'companion.chess.com',
     type: 'website',
-    title: 'chess.com — personal chess stats & mini-apps',
+    title: 'companion.chess.com — personal chess stats & mini-apps',
     description: DESCRIPTION,
-    url: 'https://hieudoanm.github.io/chess.com/',
+    url: 'https://hieudoanm.github.io/companion.chess.com/',
     images: ['/og.png'],
   },
   twitter: { card: 'summary_large_image', images: ['/og.png'] },
@@ -65,8 +68,8 @@ const JSON_LD = {
   '@graph': [
     {
       '@type': 'WebSite',
-      name: 'chess.com',
-      url: 'https://hieudoanm.github.io/chess.com/',
+      name: 'companion.chess.com',
+      url: 'https://hieudoanm.github.io/companion.chess.com/',
       description: DESCRIPTION,
     },
     {
@@ -82,7 +85,7 @@ const JSON_LD = {
       operatingSystem: 'Chrome, Edge, Firefox',
       description:
         'Open-source browser extension that replaces Chess.com premium features with free Lichess.org alternatives.',
-      codeRepository: 'https://github.com/hieudoanm/chess.com',
+      codeRepository: 'https://github.com/hieudoanm/companion.chess.com',
       offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
     },
   ],
@@ -107,14 +110,14 @@ const RootLayout: FC<RootLayoutProps> = ({ children }) => (
         dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD) }}
       />
       <Navbar
-        name="chess.com"
+        name="companion.chess.com"
         logoSrc={LOGO}
         links={NAV_LINKS}
         githubUrl={GITHUB}
       />
       {children}
       <Footer
-        name="chess.com"
+        name="companion.chess.com"
         tagline="Personal chess stats · MIT licensed"
         githubUrl={GITHUB}
       />

@@ -21,11 +21,11 @@ const stats = data as InsightsData;
 const SCRIPT_URLS = [
   {
     label: 'Python',
-    href: 'https://github.com/hieudoanm/chess.com/blob/master/packages/landing/mars/posts/python/insights.mars',
+    href: 'https://github.com/hieudoanm/companion.chess.com/blob/master/packages/landing/mars/posts/python/insights.mars',
   },
   {
     label: 'Rust',
-    href: 'https://github.com/hieudoanm/chess.com/blob/master/packages/landing/mars/posts/rust/insights.mars',
+    href: 'https://github.com/hieudoanm/companion.chess.com/blob/master/packages/landing/mars/posts/rust/insights.mars',
   },
 ];
 

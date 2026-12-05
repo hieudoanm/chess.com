@@ -985,7 +985,7 @@ Games in 2026: 13714
     "top_month": "2026-06"
   }
 }
-Wrote /Users/hieudoan/git/github.com/hieudoanm/chess.com/packages/landing/mars/posts/data/redeyesdarknessmetaldrago_wrapped_2026.json and /Users/hieudoan/git/github.com/hieudoanm/chess.com/packages/landing/mars/posts/data/redeyesdarknessmetaldrago_wrapped_2026_summary.json
+Wrote /Users/hieudoan/git/github.com/hieudoanm/companion.chess.com/packages/landing/mars/posts/data/redeyesdarknessmetaldrago_wrapped_2026.json and /Users/hieudoan/git/github.com/hieudoanm/companion.chess.com/packages/landing/mars/posts/data/redeyesdarknessmetaldrago_wrapped_2026_summary.json
 ```
 
 ## Results summary
@@ -1204,7 +1204,7 @@ Games in 2026: 13714
     "top_month": "2026-06"
   }
 }
-Wrote /Users/hieudoan/git/github.com/hieudoanm/chess.com/packages/landing/mars/posts/data/redeyesdarknessmetaldrago_wrapped_2026.json and /Users/hieudoan/git/github.com/hieudoanm/chess.com/packages/landing/mars/posts/data/redeyesdarknessmetaldrago_wrapped_2026_summary.json
+Wrote /Users/hieudoan/git/github.com/hieudoanm/companion.chess.com/packages/landing/mars/posts/data/redeyesdarknessmetaldrago_wrapped_2026.json and /Users/hieudoan/git/github.com/hieudoanm/companion.chess.com/packages/landing/mars/posts/data/redeyesdarknessmetaldrago_wrapped_2026_summary.json
 ================ chess.com Wrapped 2026 ================
 redeyesdarknessmetaldrago played 13714 games
   6549 wins / 1086 draws / 6079 losses

@@ -32,11 +32,11 @@ const wrapped = data as WrappedData;
 const SCRIPT_URLS = [
   {
     label: 'Python',
-    href: 'https://github.com/hieudoanm/chess.com/blob/master/packages/landing/mars/posts/python/wrapped-2021.mars',
+    href: 'https://github.com/hieudoanm/companion.chess.com/blob/master/packages/landing/mars/posts/python/wrapped-2021.mars',
   },
   {
     label: 'Rust',
-    href: 'https://github.com/hieudoanm/chess.com/blob/master/packages/landing/mars/posts/rust/wrapped-2021.mars',
+    href: 'https://github.com/hieudoanm/companion.chess.com/blob/master/packages/landing/mars/posts/rust/wrapped-2021.mars',
   },
 ];
 

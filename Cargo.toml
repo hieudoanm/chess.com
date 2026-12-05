@@ -7,7 +7,7 @@ version = "0.0.1"
 edition = "2024"
 license = "MIT"
 authors = ["hieudoanm <hieu.doan.professional@gmail.com>"]
-repository = "https://github.com/hieudoanm/chess.com"
+repository = "https://github.com/hieudoanm/companion.chess.com"
 
 [workspace.dependencies]
 anyhow = "=1.0.105"

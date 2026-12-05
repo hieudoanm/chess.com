@@ -1,7 +1,7 @@
 /* TEAM */
-Project: chess.com — personal chess stats & mini-apps
-Site: https://hieudoanm.github.io/chess.com/
-Source: https://github.com/hieudoanm/chess.com
+Project: companion.chess.com — personal chess stats & mini-apps
+Site: https://hieudoanm.github.io/companion.chess.com/
+Source: https://github.com/hieudoanm/companion.chess.com
 
 /* SITE */
 Last update: 2026/11/29

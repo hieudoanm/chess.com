@@ -1,4 +1,4 @@
-# AGENTS.md — chess.com
+# AGENTS.md — companion.chess.com
 
 Personal chess hub: a static Next.js site with interactive chess.com stats
 mini-apps and Markdown articles, plus **Chess Unlocked** — an open-source
@@ -33,7 +33,7 @@ Run from the repo root (pnpm 12 + Node 26, Turborepo):
 
 ```bash
 pnpm install
-pnpm dev            # turbo dev (landing on :3000 with basePath /chess.com)
+pnpm dev            # turbo dev (landing on :3000 with basePath /companion.chess.com)
 pnpm build          # turbo build → packages/landing/out/
 pnpm typecheck      # tsc --noEmit per package
 pnpm lint           # eslint per package
@@ -72,7 +72,7 @@ make -C crates/chess-com-wasm build-wasm   # → crates/chess-com-wasm/pkg/
 - **Static export only.** `output: "export"` stays in `next.config.ts`; no
   server features, API routes, or client data fetching. Everything prerenders
   into `out/`.
-- **`basePath`/`assetPrefix` are `/chess.com`** in production; `next/link` and
+- **`basePath`/`assetPrefix` are `/companion.chess.com`** in production; `next/link` and
   metadata handle it, raw asset URLs must include it (see `LOGO` in
   `layout.tsx`).
 - **Shared molecules are byte-identical** across `hieudoanm/*/packages/landing`

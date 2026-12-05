@@ -1579,8 +1579,8 @@ Finished without details: 1
   ]
 }
 Live/registered: 0
-/Users/hieudoan/git/github.com/hieudoanm/chess.com/packages/landing/mars/posts/data/redeyesdarknessmetaldrago_arenas.json
-/Users/hieudoan/git/github.com/hieudoanm/chess.com/packages/landing/mars/posts/data/redeyesdarknessmetaldrago_arenas_summary.json
+/Users/hieudoan/git/github.com/hieudoanm/companion.chess.com/packages/landing/mars/posts/data/redeyesdarknessmetaldrago_arenas.json
+/Users/hieudoan/git/github.com/hieudoanm/companion.chess.com/packages/landing/mars/posts/data/redeyesdarknessmetaldrago_arenas_summary.json
 ```
 
 ## Results summary
@@ -1918,8 +1918,8 @@ Finished without details: 1
   ]
 }
 Live/registered: 0
-/Users/hieudoan/git/github.com/hieudoanm/chess.com/packages/landing/mars/posts/data/redeyesdarknessmetaldrago_arenas.json
-/Users/hieudoan/git/github.com/hieudoanm/chess.com/packages/landing/mars/posts/data/redeyesdarknessmetaldrago_arenas_summary.json
+/Users/hieudoan/git/github.com/hieudoanm/companion.chess.com/packages/landing/mars/posts/data/redeyesdarknessmetaldrago_arenas.json
+/Users/hieudoan/git/github.com/hieudoanm/companion.chess.com/packages/landing/mars/posts/data/redeyesdarknessmetaldrago_arenas_summary.json
 redeyesdarknessmetaldrago: 21 finished arenas, 98 points, record 69W-9D-57L
 Podium: 4, top-10%: 7, median placement pct: 15.2%
 

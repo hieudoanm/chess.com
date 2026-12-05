@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   alternates: { canonical: '/downloads/' },
 };
 
-const REPO = 'https://github.com/hieudoanm/chess.com';
+const REPO = 'https://github.com/hieudoanm/companion.chess.com';
 const RELEASES = `${REPO}/releases/latest/download`;
 const EXTENSION = `${REPO}/tree/master/packages/extensions/browsers`;
 

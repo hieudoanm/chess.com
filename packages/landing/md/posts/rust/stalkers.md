@@ -1273,7 +1273,7 @@ println!("{}", out.display());
 Player: redeyesdarknessmetaldrago (Hieu Doan)  ratings={'daily': 1273, 'rapid': 2006, 'bullet': 2126, 'blitz': 2046}
 Archives to scan: 55
 Games analysed: 40974
-/Users/hieudoan/git/github.com/hieudoanm/chess.com/packages/landing/mars/posts/rust/data/redeyesdarknessmetaldrago_stalkers.json
+/Users/hieudoan/git/github.com/hieudoanm/companion.chess.com/packages/landing/mars/posts/rust/data/redeyesdarknessmetaldrago_stalkers.json
 ```
 
 ## Results summary
@@ -1453,7 +1453,7 @@ if !ne_rows.is_empty() {
 Player: redeyesdarknessmetaldrago (Hieu Doan)  ratings={'daily': 1273, 'rapid': 2006, 'bullet': 2126, 'blitz': 2046}
 Archives to scan: 55
 Games analysed: 40974
-/Users/hieudoan/git/github.com/hieudoanm/chess.com/packages/landing/mars/posts/rust/data/redeyesdarknessmetaldrago_stalkers.json
+/Users/hieudoan/git/github.com/hieudoanm/companion.chess.com/packages/landing/mars/posts/rust/data/redeyesdarknessmetaldrago_stalkers.json
 redeyesdarknessmetaldrago: 40,974 games, score 52.5% (19952W 3125D 17897L)
 Ratings: {'daily': 1273, 'rapid': 2006, 'bullet': 2126, 'blitz': 2046}
 

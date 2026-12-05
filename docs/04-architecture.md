@@ -47,7 +47,7 @@ user settings ← chrome.storage.sync (per-feature toggles)
 ## Landing architecture
 
 - Static export only (`output: "export"`, `basePath/assetPrefix:
-/chess.com`).
+/companion.chess.com`).
 - Content as data: Markdown → `lib/articles.ts`; mini-app payloads are
   committed JSON under `src/components/apps/`; `.mars` notebooks generate
   data consumed at build time.

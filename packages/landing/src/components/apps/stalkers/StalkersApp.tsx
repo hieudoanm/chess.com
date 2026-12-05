@@ -25,11 +25,11 @@ const stalkers = data as StalkersData;
 const SCRIPT_URLS = [
   {
     label: 'Python',
-    href: 'https://github.com/hieudoanm/chess.com/blob/master/packages/landing/mars/posts/python/stalkers.mars',
+    href: 'https://github.com/hieudoanm/companion.chess.com/blob/master/packages/landing/mars/posts/python/stalkers.mars',
   },
   {
     label: 'Rust',
-    href: 'https://github.com/hieudoanm/chess.com/blob/master/packages/landing/mars/posts/rust/stalkers.mars',
+    href: 'https://github.com/hieudoanm/companion.chess.com/blob/master/packages/landing/mars/posts/rust/stalkers.mars',
   },
 ];
 

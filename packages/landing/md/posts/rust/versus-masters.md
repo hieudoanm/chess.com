@@ -834,7 +834,7 @@ Player: redeyesdarknessmetaldrago (Hieu Doan)
 Archives to scan: 55
 Games vs titled players: 187
 (128, {"games":187,"wins":93,"draws":18,"losses":76,"score":0.5455})
-/Users/hieudoan/git/github.com/hieudoanm/chess.com/packages/landing/mars/posts/rust/data/redeyesdarknessmetaldrago_stats.json
+/Users/hieudoan/git/github.com/hieudoanm/companion.chess.com/packages/landing/mars/posts/rust/data/redeyesdarknessmetaldrago_stats.json
 ```
 
 ## Results summary
@@ -1051,7 +1051,7 @@ Player: redeyesdarknessmetaldrago (Hieu Doan)
 Archives to scan: 55
 Games vs titled players: 187
 (128, {"games":187,"wins":93,"draws":18,"losses":76,"score":0.5455})
-/Users/hieudoan/git/github.com/hieudoanm/chess.com/packages/landing/mars/posts/rust/data/redeyesdarknessmetaldrago_stats.json
+/Users/hieudoan/git/github.com/hieudoanm/companion.chess.com/packages/landing/mars/posts/rust/data/redeyesdarknessmetaldrago_stats.json
 redeyesdarknessmetaldrago: 187 games vs titled players, score 54.5%
 128 distinct titled opponents
 

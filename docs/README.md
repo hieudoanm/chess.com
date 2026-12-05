@@ -1,4 +1,4 @@
-# chess.com — Product Specification
+# companion.chess.com — Product Specification
 
 Product strategy · Functional requirements · Architecture · Data model ·
 Delivery roadmap

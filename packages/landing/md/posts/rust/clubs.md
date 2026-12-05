@@ -1090,8 +1090,8 @@ Rows: 5
   "2023": 1,
   "2025": 1
 }
-/Users/hieudoan/git/github.com/hieudoanm/chess.com/packages/landing/mars/posts/data/redeyesdarknessmetaldrago_clubs.json
-/Users/hieudoan/git/github.com/hieudoanm/chess.com/packages/landing/mars/posts/data/redeyesdarknessmetaldrago_clubs_summary.json
+/Users/hieudoan/git/github.com/hieudoanm/companion.chess.com/packages/landing/mars/posts/data/redeyesdarknessmetaldrago_clubs.json
+/Users/hieudoan/git/github.com/hieudoanm/companion.chess.com/packages/landing/mars/posts/data/redeyesdarknessmetaldrago_clubs_summary.json
 ```
 
 ## Results summary
@@ -1327,8 +1327,8 @@ Rows: 5
   "2023": 1,
   "2025": 1
 }
-/Users/hieudoan/git/github.com/hieudoanm/chess.com/packages/landing/mars/posts/data/redeyesdarknessmetaldrago_clubs.json
-/Users/hieudoan/git/github.com/hieudoanm/chess.com/packages/landing/mars/posts/data/redeyesdarknessmetaldrago_clubs_summary.json
+/Users/hieudoan/git/github.com/hieudoanm/companion.chess.com/packages/landing/mars/posts/data/redeyesdarknessmetaldrago_clubs.json
+/Users/hieudoan/git/github.com/hieudoanm/companion.chess.com/packages/landing/mars/posts/data/redeyesdarknessmetaldrago_clubs_summary.json
 redeyesdarknessmetaldrago: 5 clubs, 254,367 members total, 2 active
 Largest: Chess.com Community (207,581 members, avg daily 0)
 

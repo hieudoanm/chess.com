@@ -1331,8 +1331,8 @@ Active days: 1266
   }
 }
 Daily rows: 400
-/Users/hieudoan/git/github.com/hieudoanm/chess.com/packages/landing/mars/posts/rust/data/redeyesdarknessmetaldrago_streaks.json
-/Users/hieudoan/git/github.com/hieudoanm/chess.com/packages/landing/mars/posts/rust/data/redeyesdarknessmetaldrago_streaks_summary.json
+/Users/hieudoan/git/github.com/hieudoanm/companion.chess.com/packages/landing/mars/posts/rust/data/redeyesdarknessmetaldrago_streaks.json
+/Users/hieudoan/git/github.com/hieudoanm/companion.chess.com/packages/landing/mars/posts/rust/data/redeyesdarknessmetaldrago_streaks_summary.json
 ```
 
 ## Results summary
@@ -1627,8 +1627,8 @@ Active days: 1266
   }
 }
 Daily rows: 400
-/Users/hieudoan/git/github.com/hieudoanm/chess.com/packages/landing/mars/posts/rust/data/redeyesdarknessmetaldrago_streaks.json
-/Users/hieudoan/git/github.com/hieudoanm/chess.com/packages/landing/mars/posts/rust/data/redeyesdarknessmetaldrago_streaks_summary.json
+/Users/hieudoan/git/github.com/hieudoanm/companion.chess.com/packages/landing/mars/posts/rust/data/redeyesdarknessmetaldrago_streaks.json
+/Users/hieudoan/git/github.com/hieudoanm/companion.chess.com/packages/landing/mars/posts/rust/data/redeyesdarknessmetaldrago_streaks_summary.json
 redeyesdarknessmetaldrago: 40,974 games over 1,266 active days (67.44805540756526% of 1,877-day span)
 Current streak: 24 days (alive)
 Longest streak: 148 days (2026-03-27 → 2026-08-21)

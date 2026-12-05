@@ -626,7 +626,7 @@ out
 RedEyesDarknessMetalDrago: 55 archives
 RedEyesDarknessMetalDrago: 40974 games total
 (24730, 1066)
-"/Users/hieudoan/git/github.com/hieudoanm/chess.com/packages/landing/mars/posts/data/redeyesdarknessmetaldrago_rivalries.json"
+"/Users/hieudoan/git/github.com/hieudoanm/companion.chess.com/packages/landing/mars/posts/data/redeyesdarknessmetaldrago_rivalries.json"
 ```
 
 ## Results summary

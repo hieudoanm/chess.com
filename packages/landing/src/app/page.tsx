@@ -21,7 +21,7 @@ export const metadata: Metadata = {
   alternates: { canonical: '/' },
 };
 
-const GITHUB = 'https://github.com/hieudoanm/chess.com';
+const GITHUB = 'https://github.com/hieudoanm/companion.chess.com';
 const PROFILE = 'https://www.chess.com/member/RedEyesDarknessMetalDrago';
 
 const APPS = [

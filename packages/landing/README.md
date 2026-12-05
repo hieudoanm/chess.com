@@ -1,7 +1,7 @@
 # packages/landing
 
-Static landing page for chess.com — Next.js 16 (App Router) static export,
-Tailwind CSS v4 + DaisyUI 5.
+Static landing page for companion.chess.com — Next.js 16 (App Router) static
+export, Tailwind CSS v4 + DaisyUI 5.
 
 ## Commands
 
@@ -16,5 +16,5 @@ pnpm run typecheck
 ## Deployment
 
 CI deploys `out/` to GitHub Pages on pushes to `master` — the site lives at
-<https://hieudoanm.github.io/chess.com/> (`basePath: /chess.com` in production
-builds).
+<https://hieudoanm.github.io/companion.chess.com/>
+(`basePath: /companion.chess.com` in production builds).

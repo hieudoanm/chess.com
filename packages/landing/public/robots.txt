@@ -30,4 +30,4 @@ Allow: /
 User-agent: CCBot
 Allow: /
 
-Sitemap: https://hieudoanm.github.io/chess.com/sitemap.xml
+Sitemap: https://hieudoanm.github.io/companion.chess.com/sitemap.xml
